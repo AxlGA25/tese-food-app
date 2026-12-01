@@ -1600,6 +1600,7 @@ class _PildoraEstadoIngrediente extends StatelessWidget {
     required this.colorFondoActivo,
     required this.onTap,
   });
+  //jkashdkjsahdjkashdkjas
 
   @override
   Widget build(BuildContext context) {
