@@ -30,20 +30,6 @@ class _PantallaPerfilState extends State<PantallaPerfil> {
     'Vegano 🌱',
   ];
 
-  final List<String> _carrerasTese = [
-    'Ingeniería en Sistemas Computacionales',
-    'Ingeniería en Computación',
-    'Ingeniería en Informática',
-    'Ingeniería Industrial',
-    'Ingeniería Mecatrónica',
-    'Ingeniería Electrónica',
-    'Ingeniería Química',
-    'Ingeniería Bioquímica',
-    'Ingeniería Aeronáutica',
-    'Ingeniería en Gestión Empresarial',
-    'Licenciatura en Contaduría',
-  ];
-
   Future<void> _subirFotoPerfil(String uid, ImageSource origen) async {
     final XFile? img = await _picker.pickImage(
       source: origen,
@@ -436,19 +422,56 @@ class _PantallaPerfilState extends State<PantallaPerfil> {
     );
   }
 
-  void _abrirEditarDatosAcademicos(
-    String uid,
-    String nombreActual,
-    String matriculaActual,
-    String carreraActual,
-  ) {
-    final nombreCtrl = TextEditingController(text: nombreActual);
-    final matriculaCtrl = TextEditingController(text: matriculaActual);
-    String carreraSel =
-        _carrerasTese.contains(carreraActual)
-            ? carreraActual
-            : _carrerasTese.first;
-    bool guardando = false;
+  DateTime? _extraerFechaPedido(Map<String, dynamic> data) {
+    final dynamic raw =
+        data['fechaEntrega'] ??
+        data['fecha'] ??
+        data['fechaCreacion'] ??
+        data['timestamp'];
+    if (raw is Timestamp) return raw.toDate();
+    if (raw is DateTime) return raw;
+    if (raw is String) return DateTime.tryParse(raw);
+    return null;
+  }
+
+  String _formatearFechaCorta(DateTime? dt) {
+    if (dt == null) return 'Fecha registrada';
+    final d = dt.day.toString().padLeft(2, '0');
+    final m = dt.month.toString().padLeft(2, '0');
+    final y = dt.year;
+    final hh = dt.hour.toString().padLeft(2, '0');
+    final mm = dt.minute.toString().padLeft(2, '0');
+    return '$d/$m/$y · $hh:$mm';
+  }
+
+  void _abrirInformacionAlumno({
+    required String nombre,
+    required String matricula,
+    required String carrera,
+    required String correo,
+    required int saldoPuntos,
+    required int ptsGanadosPedidos,
+    required int totalPatosUnicos,
+    required List<QueryDocumentSnapshot> docsPedidos,
+  }) {
+    HapticFeedback.selectionClick();
+
+    // Ordenamos los pedidos completados en memoria (más recientes primero)
+    final List<QueryDocumentSnapshot> pedidosOrdenados = List.from(docsPedidos)
+      ..sort((a, b) {
+        final fA = _extraerFechaPedido(a.data() as Map<String, dynamic>);
+        final fB = _extraerFechaPedido(b.data() as Map<String, dynamic>);
+        if (fA == null && fB == null) return 0;
+        if (fA == null) return 1;
+        if (fB == null) return -1;
+        return fB.compareTo(fA);
+      });
+
+    double totalInvertido = 0;
+    for (final d in pedidosOrdenados) {
+      final m = d.data() as Map<String, dynamic>;
+      totalInvertido += ((m['total'] ?? 0) as num).toDouble();
+    }
 
     showModalBottomSheet(
       context: context,
@@ -458,136 +481,322 @@ class _PantallaPerfilState extends State<PantallaPerfil> {
         borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
       ),
       builder:
-          (ctx) => StatefulBuilder(
-            builder: (contextModal, setStateModal) {
-              return Padding(
-                padding: EdgeInsets.only(
-                  left: 20,
-                  right: 20,
-                  top: 16,
-                  bottom: MediaQuery.of(contextModal).viewInsets.bottom + 24,
-                ),
-                child: SingleChildScrollView(
+          (ctx) => DraggableScrollableSheet(
+            initialChildSize: 0.78,
+            minChildSize: 0.5,
+            maxChildSize: 0.92,
+            expand: false,
+            builder:
+                (_, scrollCtrl) => SingleChildScrollView(
+                  controller: scrollCtrl,
+                  padding: const EdgeInsets.fromLTRB(20, 14, 20, 28),
                   child: Column(
-                    mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      Center(
+                        child: Container(
+                          width: 44,
+                          height: 5,
+                          decoration: BoxDecoration(
+                            color: Colors.grey.shade300,
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 14),
                       Text(
-                        'Editar Credencial TESE 🎓',
+                        'Información del Alumno 🎓',
                         style: GoogleFonts.poppins(
-                          fontSize: 17,
+                          fontSize: 18,
                           fontWeight: FontWeight.w900,
                           color: colorTextoOscuro,
                         ),
                       ),
-                      const SizedBox(height: 12),
-                      TextField(
-                        controller: nombreCtrl,
-                        decoration: InputDecoration(
-                          labelText: 'Nombre completo',
-                          filled: true,
-                          fillColor: colorFondoCrema,
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(14),
-                            borderSide: BorderSide.none,
-                          ),
+                      Text(
+                        'Datos institucionales verificados y resumen de tu actividad en TESE Hambreados.',
+                        style: GoogleFonts.poppins(
+                          fontSize: 12,
+                          color: colorTextoGris,
                         ),
                       ),
-                      const SizedBox(height: 10),
-                      TextField(
-                        controller: matriculaCtrl,
-                        keyboardType: TextInputType.number,
-                        decoration: InputDecoration(
-                          labelText: 'Matrícula TESE',
-                          filled: true,
-                          fillColor: colorFondoCrema,
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(14),
-                            borderSide: BorderSide.none,
-                          ),
+                      const SizedBox(height: 14),
+
+                      // FICHA DE SOLO LECTURA
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(14),
+                        decoration: BoxDecoration(
+                          color: colorFondoCrema,
+                          borderRadius: BorderRadius.circular(18),
+                          border: Border.all(color: Colors.grey.shade200),
                         ),
-                      ),
-                      const SizedBox(height: 10),
-                      DropdownButtonFormField<String>(
-                        value: carreraSel,
-                        isExpanded: true,
-                        decoration: InputDecoration(
-                          labelText: 'Carrera',
-                          filled: true,
-                          fillColor: colorFondoCrema,
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(14),
-                            borderSide: BorderSide.none,
-                          ),
+                        child: Column(
+                          children: [
+                            _FilaDatoAlumno(
+                              icono: Icons.person_outline_rounded,
+                              etiqueta: 'Nombre completo',
+                              valor: nombre,
+                            ),
+                            const Divider(height: 18),
+                            _FilaDatoAlumno(
+                              icono: Icons.badge_outlined,
+                              etiqueta: 'Matrícula TESE',
+                              valor: matricula,
+                            ),
+                            const Divider(height: 18),
+                            _FilaDatoAlumno(
+                              icono: Icons.school_outlined,
+                              etiqueta: 'Carrera',
+                              valor: carrera,
+                            ),
+                            if (correo.isNotEmpty) ...[
+                              const Divider(height: 18),
+                              _FilaDatoAlumno(
+                                icono: Icons.mail_outline_rounded,
+                                etiqueta: 'Correo registrado',
+                                valor: correo,
+                              ),
+                            ],
+                          ],
                         ),
-                        items:
-                            _carrerasTese
-                                .map(
-                                  (c) => DropdownMenuItem(
-                                    value: c,
-                                    child: Text(
-                                      c,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: GoogleFonts.poppins(fontSize: 13),
-                                    ),
-                                  ),
-                                )
-                                .toList(),
-                        onChanged: (v) {
-                          if (v != null) {
-                            setStateModal(() => carreraSel = v);
-                          }
-                        },
                       ),
                       const SizedBox(height: 16),
-                      SizedBox(
-                        width: double.infinity,
-                        height: 48,
-                        child: ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: colorVerdeTese,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(14),
+
+                      // RESUMEN DE ACTIVIDAD
+                      Text(
+                        'Resumen de Actividad',
+                        style: GoogleFonts.poppins(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w800,
+                          color: colorTextoOscuro,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: _TarjetaResumenAlumno(
+                              valor: '${pedidosOrdenados.length}',
+                              etiqueta: 'Pedidos\nentregados',
+                              color: colorVerdeTese,
                             ),
                           ),
-                          onPressed:
-                              guardando
-                                  ? null
-                                  : () async {
-                                    if (nombreCtrl.text.trim().isEmpty) {
-                                      return;
-                                    }
-                                    setStateModal(() => guardando = true);
-                                    await FirebaseFirestore.instance
-                                        .collection('Usuarios')
-                                        .doc(uid)
-                                        .set({
-                                          'nombre_completo':
-                                              nombreCtrl.text.trim(),
-                                          'identificador':
-                                              matriculaCtrl.text.trim(),
-                                          'carrera_area': carreraSel,
-                                        }, SetOptions(merge: true));
-
-                                    if (ctx.mounted) {
-                                      Navigator.pop(ctx);
-                                    }
-                                  },
-                          child: Text(
-                            guardando ? 'Guardando...' : 'Guardar Cambios',
-                            style: GoogleFonts.poppins(
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: _TarjetaResumenAlumno(
+                              valor: '$ptsGanadosPedidos',
+                              etiqueta: 'Puntos\nganados',
+                              color: const Color(0xFFD97706),
                             ),
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: _TarjetaResumenAlumno(
+                              valor: '\$${totalInvertido.toStringAsFixed(0)}',
+                              etiqueta: 'Total en\npedidos',
+                              color: const Color(0xFF0284C7),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 8,
+                        ),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFE8F5E9),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Text(
+                          'Saldo actual: $saldoPuntos pts · Colección: $totalPatosUnicos/${catalogoPatos.length} patitos',
+                          textAlign: TextAlign.center,
+                          style: GoogleFonts.poppins(
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w700,
+                            color: colorVerdeTese,
                           ),
                         ),
                       ),
+                      const SizedBox(height: 18),
+
+                      // HISTORIAL DE PEDIDOS ENTREGADOS
+                      Text(
+                        'Historial de Pedidos (${pedidosOrdenados.length})',
+                        style: GoogleFonts.poppins(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w800,
+                          color: colorTextoOscuro,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      if (pedidosOrdenados.isEmpty)
+                        Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.all(18),
+                          decoration: BoxDecoration(
+                            color: colorFondoCrema,
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          child: Text(
+                            'Aún no tienes pedidos entregados. Cuando completes tu primera orden aparecerá aquí.',
+                            textAlign: TextAlign.center,
+                            style: GoogleFonts.poppins(
+                              fontSize: 12,
+                              color: colorTextoGris,
+                            ),
+                          ),
+                        )
+                      else
+                        ...pedidosOrdenados.map((doc) {
+                          final m = doc.data() as Map<String, dynamic>;
+                          final String codigo =
+                              (m['codigoOrden'] ??
+                                      m['codigo'] ??
+                                      m['folio'] ??
+                                      '#${doc.id.substring(0, doc.id.length >= 6 ? 6 : doc.id.length).toUpperCase()}')
+                                  .toString();
+                          final String local =
+                              (m['nombreLocal'] ??
+                                      m['local'] ??
+                                      m['cafeteria'] ??
+                                      'Cafetería TESE')
+                                  .toString();
+                          final double total =
+                              ((m['total'] ?? 0) as num).toDouble();
+                          final int pts =
+                              ((m['puntosGanados'] ?? 0) as num).toInt();
+                          final DateTime? fecha = _extraerFechaPedido(m);
+
+                          return Container(
+                            margin: const EdgeInsets.only(bottom: 8),
+                            padding: const EdgeInsets.all(12),
+                            decoration: BoxDecoration(
+                              color: colorFondoCrema,
+                              borderRadius: BorderRadius.circular(16),
+                              border: Border.all(color: Colors.grey.shade200),
+                            ),
+                            child: Row(
+                              children: [
+                                Container(
+                                  padding: const EdgeInsets.all(9),
+                                  decoration: const BoxDecoration(
+                                    color: Color(0xFFE8F5E9),
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: const Icon(
+                                    Icons.receipt_long_rounded,
+                                    color: colorVerdeTese,
+                                    size: 19,
+                                  ),
+                                ),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        '$local · $codigo',
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: GoogleFonts.poppins(
+                                          fontSize: 12.5,
+                                          fontWeight: FontWeight.w800,
+                                          color: colorTextoOscuro,
+                                        ),
+                                      ),
+                                      Text(
+                                        _formatearFechaCorta(fecha),
+                                        style: GoogleFonts.poppins(
+                                          fontSize: 11,
+                                          color: colorTextoGris,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.end,
+                                  children: [
+                                    Text(
+                                      '\$${total.toStringAsFixed(2)}',
+                                      style: GoogleFonts.poppins(
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w900,
+                                        color: colorVerdeTese,
+                                      ),
+                                    ),
+                                    if (pts > 0)
+                                      Text(
+                                        '+$pts pts',
+                                        style: GoogleFonts.poppins(
+                                          fontSize: 10.5,
+                                          fontWeight: FontWeight.w700,
+                                          color: const Color(0xFFD97706),
+                                        ),
+                                      ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          );
+                        }),
                     ],
                   ),
                 ),
-              );
-            },
           ),
+    );
+  }
+
+  void _abrirGachapon(
+    String uid,
+    int saldoPuntos,
+    Map<String, dynamic> coleccion,
+  ) {
+    HapticFeedback.mediumImpact();
+
+    final Map<String, int> coleccionInt = coleccion.map(
+      (k, v) => MapEntry(k, (v as num?)?.toInt() ?? 0),
+    );
+    coleccionInt.putIfAbsent('estudiante', () => 1);
+
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder:
+            (_) => PantallaGachapon(
+              puntos: saldoPuntos,
+              costoTirada: 50,
+              coleccionInicial: coleccionInt,
+              onPuntosCambian: (_) async {
+                await FirebaseFirestore.instance
+                    .collection('Usuarios_Perfil')
+                    .doc(uid)
+                    .set({
+                      'puntosGastados': FieldValue.increment(50),
+                    }, SetOptions(merge: true));
+              },
+              onPatoObtenido: (pato, veces) async {
+                await FirebaseFirestore.instance
+                    .collection('Usuarios_Perfil')
+                    .doc(uid)
+                    .set({
+                      'coleccionPatos': {pato.id: veces},
+                      if (veces == 1) 'patoEquipadoId': pato.id,
+                    }, SetOptions(merge: true));
+
+                if (veces == 1) {
+                  await FirebaseFirestore.instance
+                      .collection('Usuarios')
+                      .doc(uid)
+                      .set({'usarFotoReal': false}, SetOptions(merge: true));
+                }
+              },
+            ),
+      ),
     );
   }
 
@@ -748,37 +957,14 @@ class _PantallaPerfilState extends State<PantallaPerfil> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          // TÍTULO SUPERIOR
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                'Mi Perfil TESE 🎓',
-                                style: GoogleFonts.poppins(
-                                  fontSize: 21,
-                                  fontWeight: FontWeight.w900,
-                                  color: colorVerdeTese,
-                                ),
-                              ),
-                              IconButton(
-                                tooltip: 'Editar credencial',
-                                style: IconButton.styleFrom(
-                                  backgroundColor: Colors.white,
-                                ),
-                                onPressed:
-                                    () => _abrirEditarDatosAcademicos(
-                                      uid,
-                                      nombre,
-                                      matricula,
-                                      carrera,
-                                    ),
-                                icon: const Icon(
-                                  Icons.edit_outlined,
-                                  color: colorVerdeTese,
-                                  size: 20,
-                                ),
-                              ),
-                            ],
+                          // TÍTULO SUPERIOR (SIN BOTÓN DE EDICIÓN)
+                          Text(
+                            'Mi Perfil TESE 🎓',
+                            style: GoogleFonts.poppins(
+                              fontSize: 21,
+                              fontWeight: FontWeight.w900,
+                              color: colorVerdeTese,
+                            ),
                           ),
                           const SizedBox(height: 12),
 
@@ -946,30 +1132,164 @@ class _PantallaPerfilState extends State<PantallaPerfil> {
                                   Row(
                                     children: [
                                       Expanded(
-                                        child: _MiniStatCredencial(
-                                          icono: Icons.stars_rounded,
-                                          valor: '$saldoPuntos pts',
-                                          etiqueta: 'Saldo Gachapón',
+                                        child: GestureDetector(
+                                          onTap:
+                                              () => _abrirGachapon(
+                                                uid,
+                                                saldoPuntos,
+                                                coleccion,
+                                              ),
+                                          child: _MiniStatCredencial(
+                                            icono: Icons.stars_rounded,
+                                            valor: '$saldoPuntos pts',
+                                            etiqueta: 'Saldo Gachapón',
+                                          ),
                                         ),
                                       ),
                                       const SizedBox(width: 8),
                                       Expanded(
-                                        child: _MiniStatCredencial(
-                                          icono: Icons.catching_pokemon_rounded,
-                                          valor:
-                                              '$totalPatosUnicos/${catalogoPatos.length}',
-                                          etiqueta: 'Patitos',
+                                        child: GestureDetector(
+                                          onTap:
+                                              () => _abrirGachapon(
+                                                uid,
+                                                saldoPuntos,
+                                                coleccion,
+                                              ),
+                                          child: _MiniStatCredencial(
+                                            icono:
+                                                Icons.catching_pokemon_rounded,
+                                            valor:
+                                                '$totalPatosUnicos/${catalogoPatos.length}',
+                                            etiqueta: 'Patitos',
+                                          ),
                                         ),
                                       ),
                                       const SizedBox(width: 8),
                                       Expanded(
-                                        child: _MiniStatCredencial(
-                                          icono: Icons.fastfood_rounded,
-                                          valor: '${docsPedidos.length}',
-                                          etiqueta: 'Pedidos',
+                                        child: GestureDetector(
+                                          onTap:
+                                              () => _abrirInformacionAlumno(
+                                                nombre: nombre,
+                                                matricula: matricula,
+                                                carrera: carrera,
+                                                correo: correo,
+                                                saldoPuntos: saldoPuntos,
+                                                ptsGanadosPedidos:
+                                                    ptsGanadosPedidos,
+                                                totalPatosUnicos:
+                                                    totalPatosUnicos,
+                                                docsPedidos: docsPedidos,
+                                              ),
+                                          child: _MiniStatCredencial(
+                                            icono: Icons.fastfood_rounded,
+                                            valor: '${docsPedidos.length}',
+                                            etiqueta: 'Pedidos',
+                                          ),
                                         ),
                                       ),
                                     ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 18),
+
+                          // BOTÓN DEL MULTIVERSO GACHAPÓN
+                          GestureDetector(
+                            onTap:
+                                () =>
+                                    _abrirGachapon(uid, saldoPuntos, coleccion),
+                            child: Container(
+                              width: double.infinity,
+                              padding: const EdgeInsets.all(16),
+                              decoration: BoxDecoration(
+                                gradient: const LinearGradient(
+                                  colors: [
+                                    Color(0xFF2E1760),
+                                    Color(0xFF4C1D95),
+                                  ],
+                                  begin: Alignment.topLeft,
+                                  end: Alignment.bottomRight,
+                                ),
+                                borderRadius: BorderRadius.circular(22),
+                                border: Border.all(
+                                  color: colorAmarilloTese.withValues(
+                                    alpha: 0.75,
+                                  ),
+                                  width: 1.6,
+                                ),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: const Color(
+                                      0xFF2E1760,
+                                    ).withValues(alpha: 0.28),
+                                    blurRadius: 14,
+                                    offset: const Offset(0, 6),
+                                  ),
+                                ],
+                              ),
+                              child: Row(
+                                children: [
+                                  Container(
+                                    padding: const EdgeInsets.all(11),
+                                    decoration: BoxDecoration(
+                                      color: colorAmarilloTese.withValues(
+                                        alpha: 0.18,
+                                      ),
+                                      shape: BoxShape.circle,
+                                    ),
+                                    child: const Icon(
+                                      Icons.egg_alt_rounded,
+                                      color: colorAmarilloTese,
+                                      size: 26,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 14),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          'Multiverso Gachapón 🦆',
+                                          style: GoogleFonts.poppins(
+                                            fontSize: 15,
+                                            fontWeight: FontWeight.w900,
+                                            color: Colors.white,
+                                          ),
+                                        ),
+                                        Text(
+                                          saldoPuntos >= 50
+                                              ? '¡Tienes $saldoPuntos pts! Abre una cápsula'
+                                              : 'Colección: $totalPatosUnicos/${catalogoPatos.length} patitos · 50 pts/tirada',
+                                          style: GoogleFonts.poppins(
+                                            fontSize: 11.5,
+                                            color: Colors.white.withValues(
+                                              alpha: 0.85,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 10,
+                                      vertical: 6,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: colorAmarilloTese,
+                                      borderRadius: BorderRadius.circular(12),
+                                    ),
+                                    child: Text(
+                                      'Jugar',
+                                      style: GoogleFonts.poppins(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w900,
+                                        color: const Color(0xFF150A30),
+                                      ),
+                                    ),
                                   ),
                                 ],
                               ),
@@ -1141,17 +1461,22 @@ class _PantallaPerfilState extends State<PantallaPerfil> {
                           const SizedBox(height: 10),
 
                           _TarjetaOpcionPerfil(
-                            icono: Icons.badge_outlined,
+                            icono: Icons.assignment_ind_rounded,
                             colorFondoIcono: const Color(0xFFE0F2FE),
                             colorIcono: const Color(0xFF0284C7),
-                            titulo: 'Editar Nombre, Matrícula o Carrera',
-                            subtitulo: 'Mantén actualizada tu ficha de entrega',
+                            titulo: 'Información del Alumno',
+                            subtitulo:
+                                '${docsPedidos.length} pedido(s) entregados · Ficha e historial',
                             onTap:
-                                () => _abrirEditarDatosAcademicos(
-                                  uid,
-                                  nombre,
-                                  matricula,
-                                  carrera,
+                                () => _abrirInformacionAlumno(
+                                  nombre: nombre,
+                                  matricula: matricula,
+                                  carrera: carrera,
+                                  correo: correo,
+                                  saldoPuntos: saldoPuntos,
+                                  ptsGanadosPedidos: ptsGanadosPedidos,
+                                  totalPatosUnicos: totalPatosUnicos,
+                                  docsPedidos: docsPedidos,
                                 ),
                           ),
                           const SizedBox(height: 22),
@@ -1192,6 +1517,101 @@ class _PantallaPerfilState extends State<PantallaPerfil> {
             );
           },
         ),
+      ),
+    );
+  }
+}
+
+class _FilaDatoAlumno extends StatelessWidget {
+  final IconData icono;
+  final String etiqueta;
+  final String valor;
+
+  const _FilaDatoAlumno({
+    required this.icono,
+    required this.etiqueta,
+    required this.valor,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(icono, size: 19, color: colorVerdeTese),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                etiqueta,
+                style: GoogleFonts.poppins(
+                  fontSize: 10.5,
+                  color: colorTextoGris,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              Text(
+                valor,
+                style: GoogleFonts.poppins(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w800,
+                  color: colorTextoOscuro,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _TarjetaResumenAlumno extends StatelessWidget {
+  final String valor;
+  final String etiqueta;
+  final Color color;
+
+  const _TarjetaResumenAlumno({
+    required this.valor,
+    required this.etiqueta,
+    required this.color,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
+      decoration: BoxDecoration(
+        color: colorFondoCrema,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: Colors.grey.shade200),
+      ),
+      child: Column(
+        children: [
+          Text(
+            valor,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: GoogleFonts.poppins(
+              fontSize: 17,
+              fontWeight: FontWeight.w900,
+              color: color,
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            etiqueta,
+            textAlign: TextAlign.center,
+            style: GoogleFonts.poppins(
+              fontSize: 10,
+              height: 1.2,
+              fontWeight: FontWeight.w600,
+              color: colorTextoGris,
+            ),
+          ),
+        ],
       ),
     );
   }
