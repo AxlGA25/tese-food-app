@@ -769,26 +769,23 @@ class _PantallaPerfilState extends State<PantallaPerfil> {
         builder:
             (_) => PantallaGachapon(
               puntos: saldoPuntos,
-              costoTirada: 50,
               coleccionInicial: coleccionInt,
-              onPuntosCambian: (_) async {
+              onTiradaCompletada: (
+                gastoNeto,
+                coleccionActualizada,
+                nuevoParaEquipar,
+              ) async {
                 await FirebaseFirestore.instance
                     .collection('Usuarios_Perfil')
                     .doc(uid)
                     .set({
-                      'puntosGastados': FieldValue.increment(50),
-                    }, SetOptions(merge: true));
-              },
-              onPatoObtenido: (pato, veces) async {
-                await FirebaseFirestore.instance
-                    .collection('Usuarios_Perfil')
-                    .doc(uid)
-                    .set({
-                      'coleccionPatos': {pato.id: veces},
-                      if (veces == 1) 'patoEquipadoId': pato.id,
+                      'puntosGastados': FieldValue.increment(gastoNeto),
+                      'coleccionPatos': coleccionActualizada,
+                      if (nuevoParaEquipar != null)
+                        'patoEquipadoId': nuevoParaEquipar.id,
                     }, SetOptions(merge: true));
 
-                if (veces == 1) {
+                if (nuevoParaEquipar != null) {
                   await FirebaseFirestore.instance
                       .collection('Usuarios')
                       .doc(uid)
