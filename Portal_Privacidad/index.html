@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Prototipo del portal de privacidad de TESE Hambreados.">
+  <title>Privacidad y Legal | TESE Hambreados</title>
+  <style>
+    :root {
+      --fondo: #0b1830;
+      --tarjeta: #152747;
+      --texto: #edf5ff;
+      --secundario: #b8c9dc;
+      --turquesa: #34d5e5;
+      --amarillo: #ffcf64;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.65;
+      background: var(--fondo);
+      color: var(--texto);
+    }
+    .contenedor { width: min(960px, 92%); margin: auto; }
+    header {
+      padding: 42px 0 28px;
+      background: linear-gradient(135deg, #102e60, #0b1830);
+      border-bottom: 1px solid #284768;
+    }
+    .etiqueta { color: var(--turquesa); font-weight: bold; letter-spacing: .06em; }
+    h1 { margin: 8px 0 12px; font-size: clamp(1.9rem, 5vw, 3rem); color: var(--amarillo); }
+    h2 { margin-top: 0; color: var(--amarillo); font-size: 1.4rem; }
+    p { color: var(--secundario); }
+    nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    nav a {
+      display: inline-block; padding: 9px 14px;
+      color: var(--texto); text-decoration: none;
+      background: #21466b; border: 1px solid #39739a; border-radius: 10px;
+    }
+    nav a:hover, nav a:focus-visible { background: #30658e; outline-color: var(--turquesa); }
+    main { padding: 26px 0 48px; }
+    section {
+      margin: 18px 0; padding: 24px;
+      border: 1px solid #315476; border-radius: 18px;
+      background: var(--tarjeta);
+    }
+    .aviso {
+      padding: 14px 18px; border-left: 4px solid var(--turquesa);
+      border-radius: 8px; background: #112f4d;
+    }
+    .aviso strong { color: var(--texto); }
+    ul { color: var(--secundario); padding-left: 22px; }
+    a { color: var(--turquesa); }
+    footer { padding: 25px 0; border-top: 1px solid #284768; text-align: center; }
+    footer p { margin: 0; font-size: .92rem; }
+    @media (max-width: 600px) {
+      header { padding-top: 30px; }
+      section { padding: 18px; }
+      nav a { flex: 1 1 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="contenedor">
+      <div class="etiqueta">TESE HAMBREADOS · PROTOTIPO WEB</div>
+      <h1>Centro de Privacidad</h1>
+      <p>Consulta de forma clara la información sobre privacidad y tratamiento de datos de la aplicación.</p>
+      <nav aria-label="Secciones del portal">
+        <a href="#aviso">Aviso de privacidad</a>
+        <a href="#politica">Política de privacidad</a>
+        <a href="#derechos">Derechos y contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <div class="aviso" role="note">
+      <strong>Versión de desarrollo.</strong> El contenido es provisional y deberá revisarse antes de publicar este portal como aviso oficial.
+    </div>
+
+    <section id="aviso" aria-labelledby="titulo-aviso">
+      <h2 id="titulo-aviso">Aviso de privacidad</h2>
+      <p>Esta sección identificará a la persona u organización responsable de los datos, los datos tratados y las finalidades de su uso en TESE Hambreados.</p>
+      <p><strong>Estado:</strong> pendiente de confirmar responsable, datos de contacto y finalidades reales.</p>
+    </section>
+
+    <section id="politica" aria-labelledby="titulo-politica">
+      <h2 id="titulo-politica">Política de privacidad</h2>
+      <p>Aquí se explicará de manera detallada cómo funciona el tratamiento de información en la aplicación, incluyendo los servicios externos que se utilicen.</p>
+      <ul>
+        <li>Información necesaria para cuentas y pedidos.</li>
+        <li>Almacenamiento, acceso y protección de datos.</li>
+        <li>Conservación, actualización y eliminación de información.</li>
+        <li>Servicios de terceros, únicamente después de su verificación.</li>
+      </ul>
+      <p><strong>Estado:</strong> contenido técnico y legal pendiente de validación.</p>
+    </section>
+
+    <section id="derechos" aria-labelledby="titulo-derechos">
+      <h2 id="titulo-derechos">Derechos de las personas usuarias</h2>
+      <p>Este apartado explicará cómo solicitar acceso, rectificación, cancelación u oposición al tratamiento de datos, cuando corresponda, además de señalar un medio de contacto real.</p>
+      <p><strong>Contacto:</strong> pendiente de designación por el equipo responsable del proyecto.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      <p>TESE Hambreados · Propuesta académica, fase 2: estructura visual y navegación.</p>
+    </div>
+  </footer>
+</body>
+</html>
