@@ -597,6 +597,7 @@
 
     .section-block {
       padding-top: 96px;
+      scroll-margin-top: 108px;
     }
 
     .section-head {
@@ -1448,6 +1449,7 @@
         padding: 12px 14px;
       }
       .hash-link { justify-self: start; }
+      .reveal { opacity: 1 !important; transform: none !important; }
       .site-footer { padding: 22px 16px 36px; flex-direction: column; align-items: flex-start; }
       .hide-xs { display: none; }
     }
@@ -1772,7 +1774,7 @@
       <!-- ================================================================
            4. BITÁCORA TERMINAL EN VIVO
            ================================================================ -->
-      <section class="section-block reveal" id="bitacora">
+      <section class="section-block" id="bitacora">
         <div class="section-head">
           <div>
             <span class="section-kicker">// 04. git_log --audit</span>
@@ -3013,7 +3015,7 @@
             io.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.08 });
+      }, { threshold: 0, rootMargin: '0px 0px -20px 0px' });
       els.forEach(el => io.observe(el));
     }
 
