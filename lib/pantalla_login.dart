@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -7,9 +6,9 @@ import 'package:animate_do/animate_do.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:google_sign_in/google_sign_in.dart';
-import 'package:image_picker/image_picker.dart';
 import 'colores.dart';
 import 'pantalla_menu.dart';
+import 'pantalla_onboarding_estudiante.dart';
 
 const List<String> kCarrerasTese = [
   'Ing. en Computación',
@@ -38,6 +37,21 @@ Future<bool> verificarConexionInternet() async {
   }
 }
 
+Future<bool> _necesitaOnboarding(String uid) async {
+  final doc =
+      await FirebaseFirestore.instance.collection('Usuarios').doc(uid).get();
+  final data = doc.data();
+  final String? idActual = data?['identificador'] as String?;
+  final bool? completadoFlag = data?['perfilCompletado'] as bool?;
+  return !doc.exists ||
+      completadoFlag == false ||
+      (completadoFlag == null &&
+          (idActual == null ||
+              idActual.trim().length < 4 ||
+              idActual == 'Sin Matrícula' ||
+              idActual == 'Google Auth'));
+}
+
 class LoginEstudianteScreen extends StatefulWidget {
   const LoginEstudianteScreen({super.key});
 
@@ -63,6 +77,21 @@ class _LoginEstudianteScreenState extends State<LoginEstudianteScreen> {
     Navigator.push(
       context,
       MaterialPageRoute(builder: (context) => const RegistroEstudianteScreen()),
+    );
+  }
+
+  void _irSegunEstadoPerfil(User user, bool necesitaOnboarding) {
+    if (!mounted) return;
+    Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute(
+        builder:
+            (_) =>
+                necesitaOnboarding
+                    ? OnboardingEstudianteScreen(user: user)
+                    : const NavegacionEstudiante(),
+      ),
+      (route) => false,
     );
   }
 
@@ -222,217 +251,6 @@ class _LoginEstudianteScreenState extends State<LoginEstudianteScreen> {
     );
   }
 
-  void _mostrarModalObligatorioGoogle(User user, bool yaTeniaPerfil) {
-    final TextEditingController matriculaCtrl = TextEditingController();
-    String carreraElegida = kCarrerasTese[0];
-    bool guardandoDatos = false;
-
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder:
-          (ctx) => StatefulBuilder(
-            builder: (contextDialog, setStateDialog) {
-              return PopScope(
-                canPop: false,
-                child: AlertDialog(
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(24),
-                  ),
-                  title: Row(
-                    children: [
-                      const Icon(Icons.school, color: colorVerdeTese, size: 26),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          '¡Casi listo! Datos TESE',
-                          style: GoogleFonts.poppins(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 17,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  content: SingleChildScrollView(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Para entregarte tus pedidos en ventanilla sin confusiones, registra tu matrícula y carrera (quedarán fijas en tu credencial):',
-                          style: GoogleFonts.poppins(
-                            fontSize: 12.5,
-                            color: colorTextoGris,
-                          ),
-                        ),
-                        const SizedBox(height: 16),
-                        TextField(
-                          controller: matriculaCtrl,
-                          keyboardType: TextInputType.number,
-                          decoration: InputDecoration(
-                            labelText: 'Matrícula',
-                            hintText: 'Ej. 20240001',
-                            prefixIcon: const Icon(
-                              Icons.badge_outlined,
-                              color: colorVerdeTese,
-                            ),
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(14),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 14),
-                        DropdownButtonFormField<String>(
-                          isExpanded: true,
-                          value: carreraElegida,
-                          decoration: InputDecoration(
-                            labelText: 'Carrera',
-                            prefixIcon: const Icon(
-                              Icons.school_outlined,
-                              color: colorVerdeTese,
-                            ),
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(14),
-                            ),
-                          ),
-                          items:
-                              kCarrerasTese
-                                  .map(
-                                    (c) => DropdownMenuItem(
-                                      value: c,
-                                      child: Text(
-                                        c,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: const TextStyle(fontSize: 13),
-                                      ),
-                                    ),
-                                  )
-                                  .toList(),
-                          onChanged:
-                              (val) =>
-                                  setStateDialog(() => carreraElegida = val!),
-                        ),
-                      ],
-                    ),
-                  ),
-                  actions: [
-                    TextButton(
-                      onPressed:
-                          guardandoDatos
-                              ? null
-                              : () async {
-                                await FirebaseAuth.instance.signOut();
-                                await GoogleSignIn().signOut();
-                                if (ctx.mounted) Navigator.pop(ctx);
-                              },
-                      child: Text(
-                        'Cancelar',
-                        style: GoogleFonts.poppins(
-                          color: Colors.redAccent,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                    ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: colorVerdeTese,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                      onPressed:
-                          guardandoDatos
-                              ? null
-                              : () async {
-                                final mat = matriculaCtrl.text.trim();
-                                if (mat.isEmpty || mat.length < 4) {
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    const SnackBar(
-                                      content: Text(
-                                        'Por favor ingresa una matrícula válida.',
-                                      ),
-                                    ),
-                                  );
-                                  return;
-                                }
-
-                                setStateDialog(() => guardandoDatos = true);
-
-                                if (!await verificarConexionInternet()) {
-                                  setStateDialog(() => guardandoDatos = false);
-                                  _mostrarAlerta(
-                                    '📡 Sin conexión a Internet. Conéctate a una red.',
-                                  );
-                                  return;
-                                }
-
-                                await FirebaseFirestore.instance
-                                    .collection('Usuarios')
-                                    .doc(user.uid)
-                                    .set({
-                                      'uid': user.uid,
-                                      'nombre_completo':
-                                          user.displayName ?? 'Estudiante TESE',
-                                      'rol': 'Estudiante',
-                                      'identificador': mat,
-                                      'carrera_area': carreraElegida,
-                                      'correo': user.email ?? '',
-                                      'fecha_registro':
-                                          FieldValue.serverTimestamp(),
-                                      'alergia':
-                                          'Sin restricciones alimentarias 😋',
-                                    }, SetOptions(merge: true));
-
-                                if (!yaTeniaPerfil) {
-                                  await FirebaseFirestore.instance
-                                      .collection('Usuarios_Perfil')
-                                      .doc(user.uid)
-                                      .set({
-                                        'patoEquipadoId': 'estudiante',
-                                        'usarFotoReal': false,
-                                        'coleccionPatos': {'estudiante': 1},
-                                        'puntosGastadosEnGachapon': 0,
-                                      }, SetOptions(merge: true));
-                                }
-
-                                if (ctx.mounted) Navigator.pop(ctx);
-                                if (!mounted) return;
-                                Navigator.pushReplacement(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder:
-                                        (context) =>
-                                            const NavegacionEstudiante(),
-                                  ),
-                                );
-                              },
-                      child:
-                          guardandoDatos
-                              ? const SizedBox(
-                                height: 18,
-                                width: 18,
-                                child: CircularProgressIndicator(
-                                  color: Colors.white,
-                                  strokeWidth: 2,
-                                ),
-                              )
-                              : Text(
-                                'Confirmar y Entrar',
-                                style: GoogleFonts.poppins(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                    ),
-                  ],
-                ),
-              );
-            },
-          ),
-    );
-  }
-
   Future<void> _iniciarSesionConGoogle() async {
     setState(() => _estaCargando = true);
     if (!await verificarConexionInternet()) {
@@ -465,38 +283,10 @@ class _LoginEstudianteScreenState extends State<LoginEstudianteScreen> {
       final User? user = userCredential.user;
 
       if (user != null) {
-        final userDoc =
-            await FirebaseFirestore.instance
-                .collection('Usuarios')
-                .doc(user.uid)
-                .get();
-        final perfilDoc =
-            await FirebaseFirestore.instance
-                .collection('Usuarios_Perfil')
-                .doc(user.uid)
-                .get();
-
-        final String? idActual = userDoc.data()?['identificador'] as String?;
-        final bool faltaMatricula =
-            !userDoc.exists ||
-            idActual == null ||
-            idActual.isEmpty ||
-            idActual == 'Sin Matrícula' ||
-            idActual == 'Google Auth';
-
-        if (!mounted) return;
-        if (faltaMatricula) {
-          _mostrarModalObligatorioGoogle(user, perfilDoc.exists);
-        } else {
-          Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(
-              builder: (context) => const NavegacionEstudiante(),
-            ),
-          );
-        }
+        final bool faltaPerfil = await _necesitaOnboarding(user.uid);
+        _irSegunEstadoPerfil(user, faltaPerfil);
       }
-    } catch (e) {
+    } catch (_) {
       _mostrarAlerta(
         'Error al iniciar sesión con Google. Verifica tu conexión.',
       );
@@ -533,15 +323,15 @@ class _LoginEstudianteScreenState extends State<LoginEstudianteScreen> {
     }
 
     try {
-      await FirebaseAuth.instance
+      final cred = await FirebaseAuth.instance
           .signInWithEmailAndPassword(email: correo, password: password)
           .timeout(const Duration(seconds: 12));
 
-      if (!mounted) return;
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (context) => const NavegacionEstudiante()),
-      );
+      final user = cred.user;
+      if (user != null) {
+        final bool faltaPerfil = await _necesitaOnboarding(user.uid);
+        _irSegunEstadoPerfil(user, faltaPerfil);
+      }
     } on FirebaseAuthException catch (e) {
       String mensaje = 'Error al iniciar sesión.';
       if (e.code == 'user-not-found') {
@@ -685,9 +475,10 @@ class _LoginEstudianteScreenState extends State<LoginEstudianteScreen> {
               ),
               const SizedBox(height: 2),
               Text(
-                'Ingresa a tu cuenta para pedir sin hacer filas',
+                'Ingresa con tu correo o cuenta Google para pedir sin filas',
+                textAlign: TextAlign.center,
                 style: GoogleFonts.poppins(
-                  fontSize: 13.5,
+                  fontSize: 13.2,
                   color: colorTextoGris,
                 ),
               ),
@@ -720,7 +511,7 @@ class _LoginEstudianteScreenState extends State<LoginEstudianteScreen> {
                       controller: _correoCtrl,
                       keyboardType: TextInputType.emailAddress,
                       decoration: InputDecoration(
-                        labelText: 'Correo Electrónico',
+                        labelText: 'Correo Electrónico o Institucional',
                         hintText: 'ejemplo@gmail.com',
                         prefixIcon: const Icon(
                           Icons.mail_outline,
@@ -890,12 +681,12 @@ class _LoginEstudianteScreenState extends State<LoginEstudianteScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          const Text('🦆', style: TextStyle(fontSize: 20)),
+                          const Text('🥚', style: TextStyle(fontSize: 20)),
                           const SizedBox(width: 8),
                           Text(
-                            '¿Aún no tienes una cuenta?',
+                            '¿Eres nuevo en TESE Hambreados?',
                             style: GoogleFonts.poppins(
-                              fontSize: 15,
+                              fontSize: 14.5,
                               fontWeight: FontWeight.w800,
                               color: colorTextoOscuro,
                             ),
@@ -904,7 +695,7 @@ class _LoginEstudianteScreenState extends State<LoginEstudianteScreen> {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        'Regístrate en 1 minuto, sube tu foto o usa tu Patito Estudiante gratis.',
+                        'Crea tu cuenta en 2 pasos, personaliza tu perfil y abre tu huevito de regalo gratis.',
                         textAlign: TextAlign.center,
                         style: GoogleFonts.poppins(
                           fontSize: 12,
@@ -952,7 +743,7 @@ class _LoginEstudianteScreenState extends State<LoginEstudianteScreen> {
 }
 
 // ==========================================================
-// REGISTRO CON SELECTOR DE FOTO DE PERFIL + VALIDACIÓN RED
+// REGISTRO RÁPIDO (SOLO CREDENCIALES -> PASA AL ONBOARDING)
 // ==========================================================
 class RegistroEstudianteScreen extends StatefulWidget {
   const RegistroEstudianteScreen({super.key});
@@ -963,152 +754,33 @@ class RegistroEstudianteScreen extends StatefulWidget {
 }
 
 class _RegistroEstudianteScreenState extends State<RegistroEstudianteScreen> {
-  final TextEditingController _nombreCtrl = TextEditingController();
-  final TextEditingController _matriculaCtrl = TextEditingController();
   final TextEditingController _correoCtrl = TextEditingController();
-  final TextEditingController _telefonoCtrl = TextEditingController();
   final TextEditingController _passCtrl = TextEditingController();
   final TextEditingController _confirmPassCtrl = TextEditingController();
-
-  String rolSeleccionado = 'Estudiante';
-  final List<String> opcionesRol = ['Estudiante', 'Maestro', 'Directivo'];
-  String areaSeleccionada = kCarrerasTese[0];
-
-  String? _fotoBase64;
-  final ImagePicker _picker = ImagePicker();
 
   bool _estaCargando = false;
   bool _ocultarPass = true;
 
   @override
   void dispose() {
-    _nombreCtrl.dispose();
-    _matriculaCtrl.dispose();
     _correoCtrl.dispose();
-    _telefonoCtrl.dispose();
     _passCtrl.dispose();
     _confirmPassCtrl.dispose();
     super.dispose();
   }
 
-  Future<void> _tomarOSubirFoto(ImageSource source) async {
-    try {
-      final XFile? img = await _picker.pickImage(
-        source: source,
-        maxWidth: 450,
-        maxHeight: 450,
-        imageQuality: 60,
-      );
-      if (img != null) {
-        final bytes = await img.readAsBytes();
-        if (!mounted) return;
-        setState(() => _fotoBase64 = base64Encode(bytes));
-      }
-    } catch (_) {
-      _mostrarAlerta('No se pudo cargar la imagen.');
-    }
-  }
-
-  void _mostrarOpcionesFotoRegistro() {
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: Colors.white,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
-      ),
-      builder:
-          (ctx) => SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 12),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    'Foto para tu Credencial TESE',
-                    style: GoogleFonts.poppins(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 16,
-                      color: colorTextoOscuro,
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  ListTile(
-                    leading: const CircleAvatar(
-                      backgroundColor: colorFondoCrema,
-                      child: Icon(
-                        Icons.camera_alt_rounded,
-                        color: colorVerdeTese,
-                      ),
-                    ),
-                    title: Text(
-                      'Tomarme una foto ahora',
-                      style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
-                    ),
-                    onTap: () {
-                      Navigator.pop(ctx);
-                      _tomarOSubirFoto(ImageSource.camera);
-                    },
-                  ),
-                  ListTile(
-                    leading: const CircleAvatar(
-                      backgroundColor: colorFondoCrema,
-                      child: Icon(
-                        Icons.photo_library_rounded,
-                        color: colorVerdeTese,
-                      ),
-                    ),
-                    title: Text(
-                      'Elegir de mi galería',
-                      style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
-                    ),
-                    onTap: () {
-                      Navigator.pop(ctx);
-                      _tomarOSubirFoto(ImageSource.gallery);
-                    },
-                  ),
-                  if (_fotoBase64 != null)
-                    ListTile(
-                      leading: const CircleAvatar(
-                        backgroundColor: Color(0xFFFFEBEE),
-                        child: Icon(
-                          Icons.delete_outline,
-                          color: Colors.redAccent,
-                        ),
-                      ),
-                      title: Text(
-                        'Quitar foto (Usar Avatar de Patito 🦆)',
-                        style: GoogleFonts.poppins(
-                          fontWeight: FontWeight.w600,
-                          color: Colors.redAccent,
-                        ),
-                      ),
-                      onTap: () {
-                        Navigator.pop(ctx);
-                        setState(() => _fotoBase64 = null);
-                      },
-                    ),
-                ],
-              ),
-            ),
-          ),
-    );
-  }
-
-  Future<void> _registrarUsuario() async {
-    final nombre = _nombreCtrl.text.trim();
-    final matricula = _matriculaCtrl.text.trim();
+  Future<void> _crearCuentaYContinuar() async {
     final correo = _correoCtrl.text.trim().toLowerCase();
-    final telefono = _telefonoCtrl.text.trim();
     final pass = _passCtrl.text.trim();
     final confirmPass = _confirmPassCtrl.text.trim();
 
-    if (nombre.isEmpty || matricula.isEmpty || correo.isEmpty || pass.isEmpty) {
-      _mostrarAlerta('Por favor completa todos los campos obligatorios.');
+    if (correo.isEmpty || pass.isEmpty || confirmPass.isEmpty) {
+      _mostrarAlerta('Completa tu correo y contraseña para continuar.');
       return;
     }
 
     if (!correo.contains('@') || !correo.contains('.')) {
-      _mostrarAlerta('Por favor ingresa un correo electrónico válido.');
+      _mostrarAlerta('Ingresa un correo electrónico válido.');
       return;
     }
 
@@ -1139,9 +811,7 @@ class _RegistroEstudianteScreenState extends State<RegistroEstudianteScreen> {
           .timeout(const Duration(seconds: 12));
 
       final User? user = credencial.user;
-
       if (user != null) {
-        await user.updateDisplayName(nombre);
         try {
           await user.sendEmailVerification();
         } catch (_) {}
@@ -1151,31 +821,21 @@ class _RegistroEstudianteScreenState extends State<RegistroEstudianteScreen> {
             .doc(user.uid)
             .set({
               'uid': user.uid,
-              'nombre_completo': nombre,
-              'rol': rolSeleccionado,
-              'identificador': matricula,
-              'carrera_area': areaSeleccionada,
               'correo': correo,
-              'telefono': telefono,
-              'fotoBase64': _fotoBase64 ?? '',
+              'perfilCompletado': false,
+              'huevoRegaloReclamado': false,
               'fecha_registro': FieldValue.serverTimestamp(),
-              'alergia': 'Sin restricciones alimentarias 😋',
               'puntos': 0,
-            });
+            }, SetOptions(merge: true));
 
-        await FirebaseFirestore.instance
-            .collection('Usuarios_Perfil')
-            .doc(user.uid)
-            .set({
-              'patoEquipadoId': 'estudiante',
-              'usarFotoReal': _fotoBase64 != null && _fotoBase64!.isNotEmpty,
-              'coleccionPatos': {'estudiante': 1},
-              'puntosGastadosEnGachapon': 0,
-            });
-
-        if (mounted) {
-          _mostrarDialogoExito(nombre.split(' ').first);
-        }
+        if (!mounted) return;
+        Navigator.pushAndRemoveUntil(
+          context,
+          MaterialPageRoute(
+            builder: (_) => OnboardingEstudianteScreen(user: user),
+          ),
+          (route) => false,
+        );
       }
     } on FirebaseAuthException catch (e) {
       String msg = 'Error en el registro.';
@@ -1187,83 +847,13 @@ class _RegistroEstudianteScreenState extends State<RegistroEstudianteScreen> {
         msg = 'El formato del correo electrónico no es válido.';
       }
       _mostrarAlerta(msg);
-    } catch (e) {
+    } catch (_) {
       _mostrarAlerta(
         '📡 Error de red al registrar. Verifica tu conexión a Internet.',
       );
     } finally {
       if (mounted) setState(() => _estaCargando = false);
     }
-  }
-
-  void _mostrarDialogoExito(String primerNombre) {
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder:
-          (ctx) => AlertDialog(
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(24),
-            ),
-            title: Row(
-              children: [
-                const Icon(
-                  Icons.celebration_rounded,
-                  color: colorExito,
-                  size: 28,
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text(
-                    '¡Bienvenido, $primerNombre! 🦆',
-                    style: GoogleFonts.poppins(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 18,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            content: Text(
-              'Tu cuenta fue creada con éxito y te regalamos tu primer Patito Estudiante 🎓.\n\n¡Ya puedes pedir tus alimentos sin hacer fila!',
-              style: GoogleFonts.poppins(
-                fontSize: 13.5,
-                color: colorTextoOscuro,
-              ),
-            ),
-            actions: [
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: colorVerdeTese,
-                    minimumSize: const Size(0, 48),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                  ),
-                  onPressed: () {
-                    Navigator.pop(ctx);
-                    Navigator.pushAndRemoveUntil(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => const NavegacionEstudiante(),
-                      ),
-                      (route) => false,
-                    );
-                  },
-                  child: Text(
-                    'Entrar al Menú Ahora 🍔',
-                    style: GoogleFonts.poppins(
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-    );
   }
 
   void _mostrarAlerta(String mensaje) {
@@ -1278,30 +868,8 @@ class _RegistroEstudianteScreenState extends State<RegistroEstudianteScreen> {
     );
   }
 
-  InputDecoration _decoracionCampo(String label, IconData icono) {
-    return InputDecoration(
-      labelText: label,
-      prefixIcon: Icon(icono, color: colorVerdeTese),
-      filled: true,
-      fillColor: colorFondoCrema,
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(15),
-        borderSide: BorderSide.none,
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
-    String labelId =
-        rolSeleccionado == 'Estudiante'
-            ? 'Matrícula (Quedará fija)'
-            : 'No. de Empleado (Quedará fijo)';
-    IconData iconId =
-        rolSeleccionado == 'Estudiante'
-            ? Icons.badge_outlined
-            : Icons.work_outline;
-
     return Scaffold(
       backgroundColor: colorFondoCrema,
       appBar: AppBar(
@@ -1323,266 +891,176 @@ class _RegistroEstudianteScreenState extends State<RegistroEstudianteScreen> {
           onPressed: () => Navigator.pop(context),
         ),
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(22.0),
-        child: Column(
-          children: [
-            // 📸 SELECTOR DE FOTO DE PERFIL OPCIONAL EN REGISTRO
-            GestureDetector(
-              onTap: _mostrarOpcionesFotoRegistro,
-              child: Column(
-                children: [
-                  Stack(
-                    alignment: Alignment.bottomRight,
-                    children: [
-                      Container(
-                        width: 98,
-                        height: 98,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: Colors.white,
-                          border: Border.all(color: colorVerdeTese, width: 3),
-                          boxShadow: [
-                            BoxShadow(
-                              color: colorVerdeTese.withValues(alpha: 0.15),
-                              blurRadius: 12,
-                              offset: const Offset(0, 4),
-                            ),
-                          ],
-                        ),
-                        child: ClipOval(
-                          child:
-                              _fotoBase64 != null
-                                  ? Image.memory(
-                                    base64Decode(_fotoBase64!),
-                                    fit: BoxFit.cover,
-                                  )
-                                  : Padding(
-                                    padding: const EdgeInsets.all(12.0),
-                                    child: Image.asset(
-                                      'assets/patito_login.png',
-                                      fit: BoxFit.contain,
-                                    ),
-                                  ),
-                        ),
-                      ),
-                      Container(
-                        padding: const EdgeInsets.all(7),
-                        decoration: BoxDecoration(
-                          color: colorAmarilloTese,
-                          shape: BoxShape.circle,
-                          border: Border.all(color: Colors.white, width: 2),
-                        ),
-                        child: const Icon(
-                          Icons.camera_alt_rounded,
-                          size: 18,
-                          color: colorVerdeOscuro,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    _fotoBase64 != null
-                        ? 'Foto lista (Toca para cambiar)'
-                        : 'Toca para subir tu foto (Opcional)',
-                    style: GoogleFonts.poppins(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      color: colorVerdeTese,
-                    ),
-                  ),
-                ],
+      body: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(24.0),
+          child: Column(
+            children: [
+              ZoomIn(
+                child: Image.asset(
+                  'assets/patito_login.png',
+                  height: 115,
+                  fit: BoxFit.contain,
+                ),
               ),
-            ),
-            const SizedBox(height: 16),
+              const SizedBox(height: 12),
+              Text(
+                'Primero, tu acceso 🔐',
+                style: GoogleFonts.poppins(
+                  fontSize: 23,
+                  fontWeight: FontWeight.w900,
+                  color: colorVerdeTese,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                'Crea tu correo y contraseña; enseguida personalizamos tu carrera, alergias y abres tu huevito de regalo 🥚',
+                textAlign: TextAlign.center,
+                style: GoogleFonts.poppins(
+                  fontSize: 12.8,
+                  color: colorTextoGris,
+                ),
+              ),
+              const SizedBox(height: 20),
 
-            Container(
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(24),
-                boxShadow: [
-                  BoxShadow(
-                    color: colorVerdeTese.withValues(alpha: 0.08),
-                    blurRadius: 24,
-                    offset: const Offset(0, 10),
-                  ),
-                ],
-              ),
-              child: Column(
-                children: [
-                  DropdownButtonFormField<String>(
-                    isExpanded: true,
-                    decoration: _decoracionCampo(
-                      'Rol en el TESE',
-                      Icons.groups_outlined,
+              Container(
+                padding: const EdgeInsets.all(22),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(24),
+                  boxShadow: [
+                    BoxShadow(
+                      color: colorVerdeTese.withValues(alpha: 0.08),
+                      blurRadius: 24,
+                      offset: const Offset(0, 10),
                     ),
-                    value: rolSeleccionado,
-                    items:
-                        opcionesRol
-                            .map(
-                              (r) => DropdownMenuItem(value: r, child: Text(r)),
-                            )
-                            .toList(),
-                    onChanged: (val) => setState(() => rolSeleccionado = val!),
-                  ),
-                  const SizedBox(height: 14),
-                  TextField(
-                    controller: _nombreCtrl,
-                    textCapitalization: TextCapitalization.words,
-                    decoration: _decoracionCampo(
-                      'Nombre Completo',
-                      Icons.person_outline,
-                    ),
-                  ),
-                  const SizedBox(height: 14),
-                  TextField(
-                    controller: _matriculaCtrl,
-                    keyboardType: TextInputType.number,
-                    decoration: _decoracionCampo(labelId, iconId),
-                  ),
-                  const SizedBox(height: 14),
-                  DropdownButtonFormField<String>(
-                    isExpanded: true,
-                    decoration: _decoracionCampo(
-                      'Carrera / División (Quedará fija)',
-                      Icons.school_outlined,
-                    ),
-                    value: areaSeleccionada,
-                    items:
-                        kCarrerasTese
-                            .map(
-                              (c) => DropdownMenuItem(
-                                value: c,
-                                child: Text(c, overflow: TextOverflow.ellipsis),
-                              ),
-                            )
-                            .toList(),
-                    onChanged:
-                        (val) => setState(
-                          () => areaSeleccionada = val ?? kCarrerasTese[0],
+                  ],
+                ),
+                child: Column(
+                  children: [
+                    TextField(
+                      controller: _correoCtrl,
+                      keyboardType: TextInputType.emailAddress,
+                      decoration: InputDecoration(
+                        labelText: 'Correo Electrónico o Institucional',
+                        hintText: 'ejemplo@gmail.com',
+                        prefixIcon: const Icon(
+                          Icons.alternate_email,
+                          color: colorVerdeTese,
                         ),
-                  ),
-                  const SizedBox(height: 14),
-                  TextField(
-                    controller: _correoCtrl,
-                    keyboardType: TextInputType.emailAddress,
-                    decoration: InputDecoration(
-                      labelText: 'Correo Electrónico',
-                      hintText: 'ejemplo@gmail.com',
-                      prefixIcon: const Icon(
-                        Icons.alternate_email,
-                        color: colorVerdeTese,
-                      ),
-                      filled: true,
-                      fillColor: colorFondoCrema,
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(15),
-                        borderSide: BorderSide.none,
+                        filled: true,
+                        fillColor: colorFondoCrema,
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(15),
+                          borderSide: BorderSide.none,
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 14),
-                  TextField(
-                    controller: _telefonoCtrl,
-                    keyboardType: TextInputType.phone,
-                    maxLength: 10,
-                    decoration: _decoracionCampo(
-                      'Teléfono (10 dígitos, opcional)',
-                      Icons.phone_outlined,
-                    ).copyWith(counterText: ''),
-                  ),
-                  const SizedBox(height: 14),
-                  TextField(
-                    controller: _passCtrl,
-                    obscureText: _ocultarPass,
-                    decoration: InputDecoration(
-                      labelText: 'Contraseña (mínimo 6 caracteres)',
-                      prefixIcon: const Icon(
-                        Icons.lock_outline,
-                        color: colorVerdeTese,
+                    const SizedBox(height: 14),
+                    TextField(
+                      controller: _passCtrl,
+                      obscureText: _ocultarPass,
+                      decoration: InputDecoration(
+                        labelText: 'Contraseña (mínimo 6 caracteres)',
+                        prefixIcon: const Icon(
+                          Icons.lock_outline,
+                          color: colorVerdeTese,
+                        ),
+                        suffixIcon: IconButton(
+                          icon: Icon(
+                            _ocultarPass
+                                ? Icons.visibility_off
+                                : Icons.visibility,
+                            color: colorTextoGris,
+                          ),
+                          onPressed:
+                              () =>
+                                  setState(() => _ocultarPass = !_ocultarPass),
+                        ),
+                        filled: true,
+                        fillColor: colorFondoCrema,
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(15),
+                          borderSide: BorderSide.none,
+                        ),
                       ),
-                      suffixIcon: IconButton(
-                        icon: Icon(
-                          _ocultarPass
-                              ? Icons.visibility_off
-                              : Icons.visibility,
-                          color: colorTextoGris,
+                    ),
+                    const SizedBox(height: 14),
+                    TextField(
+                      controller: _confirmPassCtrl,
+                      obscureText: _ocultarPass,
+                      onSubmitted: (_) => _crearCuentaYContinuar(),
+                      decoration: InputDecoration(
+                        labelText: 'Confirmar Contraseña',
+                        prefixIcon: const Icon(
+                          Icons.lock_clock_outlined,
+                          color: colorVerdeTese,
+                        ),
+                        filled: true,
+                        fillColor: colorFondoCrema,
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(15),
+                          borderSide: BorderSide.none,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 22),
+                    SizedBox(
+                      width: double.infinity,
+                      height: 54,
+                      child: ElevatedButton.icon(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: colorVerdeTese,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(15),
+                          ),
+                          elevation: 4,
                         ),
                         onPressed:
-                            () => setState(() => _ocultarPass = !_ocultarPass),
-                      ),
-                      filled: true,
-                      fillColor: colorFondoCrema,
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(15),
-                        borderSide: BorderSide.none,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 14),
-                  TextField(
-                    controller: _confirmPassCtrl,
-                    obscureText: _ocultarPass,
-                    decoration: _decoracionCampo(
-                      'Confirmar Contraseña',
-                      Icons.lock_clock_outlined,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 24),
-            SizedBox(
-              width: double.infinity,
-              height: 54,
-              child: ElevatedButton.icon(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: colorVerdeTese,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(15),
-                  ),
-                  elevation: 4,
-                ),
-                onPressed: _estaCargando ? null : _registrarUsuario,
-                icon: const Icon(
-                  Icons.check_circle_outline,
-                  color: Colors.white,
-                ),
-                label:
-                    _estaCargando
-                        ? const SizedBox(
-                          height: 22,
-                          width: 22,
-                          child: CircularProgressIndicator(
-                            color: Colors.white,
-                            strokeWidth: 2.5,
-                          ),
-                        )
-                        : Text(
-                          'Crear Cuenta y Entrar',
+                            _estaCargando ? null : _crearCuentaYContinuar,
+                        icon:
+                            _estaCargando
+                                ? const SizedBox(
+                                  height: 20,
+                                  width: 20,
+                                  child: CircularProgressIndicator(
+                                    color: Colors.white,
+                                    strokeWidth: 2.5,
+                                  ),
+                                )
+                                : const Icon(
+                                  Icons.arrow_forward_rounded,
+                                  color: Colors.white,
+                                ),
+                        label: Text(
+                          _estaCargando
+                              ? 'Creando cuenta...'
+                              : 'Crear Cuenta y Personalizar',
                           style: GoogleFonts.poppins(
                             color: Colors.white,
-                            fontSize: 16,
+                            fontSize: 15.5,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
-              ),
-            ),
-            const SizedBox(height: 14),
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: Text(
-                '¿Ya tienes cuenta? Regresar a Iniciar Sesión',
-                style: GoogleFonts.poppins(
-                  color: colorVerdeTese,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 13,
+                      ),
+                    ),
+                  ],
                 ),
               ),
-            ),
-          ],
+              const SizedBox(height: 16),
+              TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: Text(
+                  '¿Ya tienes cuenta? Regresar a Iniciar Sesión',
+                  style: GoogleFonts.poppins(
+                    color: colorVerdeTese,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 13,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

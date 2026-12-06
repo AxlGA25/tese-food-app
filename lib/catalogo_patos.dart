@@ -18,7 +18,7 @@ extension UniversoInfo on UniversoPato {
     UniversoPato.marvel => '🕷️',
     UniversoPato.leyendas => '🎸',
     UniversoPato.especiales => '✨',
-    UniversoPato.temporal => '🏵️',
+    UniversoPato.temporal => '🎄',
   };
 
   Color get colorTema => switch (this) {
@@ -57,7 +57,7 @@ extension RarezaInfo on Rareza {
     Rareza.epica => 17.0,
     Rareza.mitica => 9.9,
     Rareza.legendaria => 4.09,
-    Rareza.jackpot => 0.01, // 🎰 0.01% de probabilidad tipo Lotería
+    Rareza.jackpot => 0.01,
   };
 
   String get etiquetaPorcentaje => switch (this) {
@@ -100,6 +100,17 @@ enum Accesorio {
   panDeMuerto,
   renoNavidad,
   santaNavidad,
+  // Nuevos accesorios
+  ajolote,
+  capibara,
+  taquero,
+  electronica,
+  cazadorDemonios,
+  sombreroPaja,
+  capitanEscudo,
+  munecoNieve,
+  galletaJengibre,
+  estrellaDeseo,
 }
 
 enum EfectoCuerpo { ninguno, galaxia, arcoiris, oro, diamante, jackpotEfecto }
@@ -159,7 +170,7 @@ String obtenerNombreEventoActivo() {
   if (mes == 10 || mes == 11) {
     return '🏵️ ¡EVENTO DÍA DE MUERTOS ACTIVO! Skins exclusivas disponibles';
   } else if (mes == 12) {
-    return '🎄 ¡EVENTO DE NAVIDAD ACTIVO! Skins navideñas disponibles';
+    return '🎄 ¡EVENTO DE NAVIDAD ACTIVO! 4 Skins navideñas disponibles';
   }
   return '🎰 ¡LOTERÍA TESE ACTIVA! Busca el Pato Jackpot Cósmico (0.01%)';
 }
@@ -311,6 +322,30 @@ const List<PatoSkin> catalogoPatos = [
     efecto: EfectoCuerpo.diamante,
     accesorio: Accesorio.casco,
   ),
+  // Nuevos Especiales
+  PatoSkin(
+    id: 'pato_ajolote',
+    nombre: 'Patito Ajolote Rosa',
+    frase: 'Orgullo de Xochimilco: tierno, regenera su hambre en 5 minutos.',
+    rareza: Rareza.mitica,
+    universo: UniversoPato.especiales,
+    cuerpo: Color(0xFFFFC2D9),
+    cuerpo2: Color(0xFFFF85B3),
+    pico: Color(0xFFFF5C93),
+    efecto: EfectoCuerpo.diamante,
+    accesorio: Accesorio.ajolote,
+  ),
+  PatoSkin(
+    id: 'pato_capibara',
+    nombre: 'Patito Capibara Zen',
+    frase: 'Con una mandarina en la cabeza y cero estrés por los exámenes.',
+    rareza: Rareza.rara,
+    universo: UniversoPato.especiales,
+    cuerpo: Color(0xFFC68B59),
+    cuerpo2: Color(0xFF9C6644),
+    pico: Color(0xFF7F4F24),
+    accesorio: Accesorio.capibara,
+  ),
 
   // ── LEYENDAS, ANIME & STREAMERS ──
   PatoSkin(
@@ -370,6 +405,41 @@ const List<PatoSkin> catalogoPatos = [
     cuerpo: Color(0xFF8B5CF6),
     cuerpo2: Color(0xFFEC4899),
     accesorio: Accesorio.streamerRgb,
+  ),
+  // Nuevos Anime & Leyendas
+  PatoSkin(
+    id: 'pato_cazador',
+    nombre: 'Pato Cazador de Demonios',
+    frase: 'Respiración del Hambre, Primera Postura: ¡Torta con Aguacate!',
+    rareza: Rareza.epica,
+    universo: UniversoPato.leyendas,
+    cuerpo: Color(0xFF10B981),
+    cuerpo2: Color(0xFF111827),
+    pico: Color(0xFFFBBF24),
+    accesorio: Accesorio.cazadorDemonios,
+  ),
+  PatoSkin(
+    id: 'pato_sombrero_paja',
+    nombre: 'Pato Rey de los Piratas',
+    frase: '¡Voy a ser el Rey de los Chilaquiles del TESE!',
+    rareza: Rareza.legendaria,
+    universo: UniversoPato.leyendas,
+    cuerpo: Color(0xFFEF4444),
+    cuerpo2: Color(0xFF2563EB),
+    efecto: EfectoCuerpo.oro,
+    accesorio: Accesorio.sombreroPaja,
+  ),
+  PatoSkin(
+    id: 'pato_deseo_estrella',
+    nombre: 'Pato Deseo 5 Estrellas',
+    frase: '¡Cayó del cielo en luz dorada! Trae suerte legendaria al receso.',
+    rareza: Rareza.legendaria,
+    universo: UniversoPato.leyendas,
+    cuerpo: Color(0xFFFFF3B0),
+    cuerpo2: Color(0xFFFFB703),
+    pico: Color(0xFFFF7A00),
+    efecto: EfectoCuerpo.oro,
+    accesorio: Accesorio.estrellaDeseo,
   ),
 
   // ── UNIVERSO HÉROES & CÓMICS ──
@@ -450,6 +520,18 @@ const List<PatoSkin> catalogoPatos = [
     cuerpo2: Color(0xFF7E22CE),
     accesorio: Accesorio.ninja,
   ),
+  // Nuevo Marvel
+  PatoSkin(
+    id: 'capitan_pato',
+    nombre: 'Capi-Pato Escudo',
+    frase: '¡Patitos, reúnanse! Defiende el último lugar libre de la mesa.',
+    rareza: Rareza.epica,
+    universo: UniversoPato.marvel,
+    cuerpo: Color(0xFF2563EB),
+    cuerpo2: Color(0xFF1E3A8A),
+    pico: Color(0xFFEF4444),
+    accesorio: Accesorio.capitanEscudo,
+  ),
 
   // ── CARRERAS DEL TESE ──
   PatoSkin(
@@ -504,6 +586,29 @@ const List<PatoSkin> catalogoPatos = [
     cuerpo: Color(0xFFFDE047),
     cuerpo2: Color(0xFFEAB308),
     accesorio: Accesorio.lentes,
+  ),
+  // Nuevos TESE
+  PatoSkin(
+    id: 'ing_electronica',
+    nombre: 'Pato Ing. Electrónico',
+    frase: 'Nunca quema un LED y su protoboard siempre está impecable.',
+    rareza: Rareza.rara,
+    universo: UniversoPato.tese,
+    cuerpo: Color(0xFF38BDF8),
+    cuerpo2: Color(0xFF0369A1),
+    pico: Color(0xFFFACC15),
+    accesorio: Accesorio.electronica,
+  ),
+  PatoSkin(
+    id: 'pato_taquero',
+    nombre: 'Pato Taquero Programador',
+    frase:
+        'En la mañana hace apps en Flutter y en la tarde sirve tacos de pastor.',
+    rareza: Rareza.epica,
+    universo: UniversoPato.tese,
+    cuerpo: Color(0xFFFFE5B4),
+    cuerpo2: Color(0xFFF59E0B),
+    accesorio: Accesorio.taquero,
   ),
 
   // ── 🏵️🎄 EXCLUSIVOS DE TEMPORADA (DÍA DE MUERTOS: OCT-NOV | NAVIDAD: DIC) ──
@@ -568,6 +673,38 @@ const List<PatoSkin> catalogoPatos = [
     mesInicio: 12,
     mesFin: 12,
   ),
+  // Nuevos Navidad Diciembre
+  PatoSkin(
+    id: 'pato_muneco_nieve',
+    nombre: 'Patito Muñeco de Nieve',
+    frase:
+        'Exclusivo de Diciembre: Bien abrigado con su bufanda para el frío de las 7 AM.',
+    rareza: Rareza.epica,
+    universo: UniversoPato.temporal,
+    cuerpo: Color(0xFFF8FAFC),
+    cuerpo2: Color(0xFFBAE6FD),
+    pico: Color(0xFFFF7A00),
+    efecto: EfectoCuerpo.diamante,
+    accesorio: Accesorio.munecoNieve,
+    esTemporada: true,
+    mesInicio: 12,
+    mesFin: 12,
+  ),
+  PatoSkin(
+    id: 'pato_jengibre',
+    nombre: 'Patito Galleta Jengibre',
+    frase:
+        'Exclusivo de Diciembre: Recién horneado con glaseado dulce y espíritu navideño.',
+    rareza: Rareza.rara,
+    universo: UniversoPato.temporal,
+    cuerpo: Color(0xFFC2783B),
+    cuerpo2: Color(0xFF9A5524),
+    pico: Color(0xFFEF4444),
+    accesorio: Accesorio.galletaJengibre,
+    esTemporada: true,
+    mesInicio: 12,
+    mesFin: 12,
+  ),
 
   // ── 🎰 EL JACKPOT SUPREMO (0.01% LOTERÍA TESE) ──
   PatoSkin(
@@ -590,7 +727,7 @@ Color ajustarLuzPato(Color c, double delta) {
   return hsl.withLightness(luz).toColor();
 }
 
-// ═════════════════════ EL PATITO HD CON ANIMACIÓN VIVA ═════════════════════
+// ═════════════════════ EL PATITO HD KAWAII CON ANIMACIÓN VIVA ═════════════════════
 
 class PatoVista extends StatelessWidget {
   final PatoSkin skin;
@@ -638,10 +775,10 @@ class _PintorPato extends CustomPainter {
   ];
 
   static const List<Offset> _brillitos = [
-    Offset(24, 42),
-    Offset(178, 56),
-    Offset(18, 138),
-    Offset(184, 148),
+    Offset(22, 40),
+    Offset(180, 52),
+    Offset(16, 136),
+    Offset(186, 146),
     Offset(100, 8),
   ];
 
@@ -651,96 +788,152 @@ class _PintorPato extends CustomPainter {
     final bool animado = reloj != kAlwaysCompleteAnimation;
 
     final double ondaResp = animado ? math.sin(t * 2 * math.pi) : 0.0;
-    final double ondaAla = animado ? math.sin(t * 4 * math.pi) * 0.14 : 0.0;
-    final bool parpadeando = animado && (t > 0.90 && t < 0.96);
+    final double ondaAla = animado ? math.sin(t * 4 * math.pi) * 0.18 : 0.0;
+    final double inclinacion =
+        animado ? math.sin(t * 2 * math.pi) * 0.038 : 0.0;
+    final double rebotePata = animado ? math.sin(t * 4 * math.pi) * 1.4 : 0.0;
+    final bool parpadeando = animado && (t > 0.89 && t < 0.96);
 
     canvas.save();
     canvas.scale(size.width / 200, size.height / 200);
     const area = Rect.fromLTWH(0, 0, 200, 200);
 
+    // Aura celestial giratoria para Mítica, Legendaria y Jackpot
+    if (skin.rareza.index >= Rareza.mitica.index) {
+      _dibujarAuraRareza(canvas, t);
+    }
+
+    // Sombra suave con halo de rareza
     final colorRareza = skin.rareza.color;
     canvas.drawOval(
       Rect.fromCenter(
-        center: const Offset(100, 192),
-        width: 128 - ondaResp * 6,
-        height: 16,
+        center: const Offset(100, 191),
+        width: 132 - ondaResp * 7,
+        height: 17,
       ),
-      Paint()..color = colorRareza.withValues(alpha: 0.28),
+      Paint()..color = colorRareza.withValues(alpha: 0.30),
     );
     canvas.drawOval(
       Rect.fromCenter(
-        center: const Offset(100, 192),
-        width: 112 - ondaResp * 4,
+        center: const Offset(100, 191),
+        width: 110 - ondaResp * 5,
         height: 11,
       ),
-      Paint()..color = Colors.black.withValues(alpha: 0.28),
+      Paint()..color = Colors.black.withValues(alpha: 0.25),
     );
 
+    // Patitas con leve rebote alternado
     final pataPaint = Paint()..color = skin.pico;
     final pataBorde =
         Paint()
           ..style = PaintingStyle.stroke
-          ..strokeWidth = 2.2
-          ..color = ajustarLuzPato(skin.pico, -0.2);
-    for (final px in const [74.0, 126.0]) {
-      final rectPata = Rect.fromCenter(
-        center: Offset(px, 187),
-        width: 32,
-        height: 15,
+          ..strokeWidth = 2.4
+          ..color = ajustarLuzPato(skin.pico, -0.22);
+    final rectPataIzq = Rect.fromCenter(
+      center: Offset(73, 186 - rebotePata.clamp(0, 2)),
+      width: 34,
+      height: 16,
+    );
+    final rectPataDer = Rect.fromCenter(
+      center: Offset(127, 186 - (-rebotePata).clamp(0, 2)),
+      width: 34,
+      height: 16,
+    );
+    for (final rp in [rectPataIzq, rectPataDer]) {
+      canvas.drawOval(rp, pataPaint);
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: rp.center.translate(0, -2.5),
+          width: 18,
+          height: 5,
+        ),
+        Paint()..color = Colors.white.withValues(alpha: 0.30),
       );
-      canvas.drawOval(rectPata, pataPaint);
-      canvas.drawOval(rectPata, pataBorde);
+      canvas.drawOval(rp, pataBorde);
     }
 
+    // Bloque animado principal (respiración + ligera inclinación kawaii)
     canvas.save();
-    canvas.translate(0, -ondaResp * 2.8);
+    canvas.translate(100, 150 - ondaResp * 3.2);
+    canvas.rotate(inclinacion);
+    canvas.translate(-100, -150);
 
     final relleno = _relleno(area, t);
     final contorno =
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = 3.2
-          ..color = ajustarLuzPato(skin.cuerpo, -0.25);
-    final alaPintura = Paint()..color = ajustarLuzPato(skin.cuerpo, -0.05);
+          ..strokeJoin = StrokeJoin.round
+          ..color = ajustarLuzPato(skin.cuerpo, -0.28);
+    final alaPintura = Paint()..color = ajustarLuzPato(skin.cuerpo, -0.04);
 
     canvas.saveLayer(area, Paint());
 
+    // Cuerpo pachoncito con squash & stretch sutil
     final cuerpo = Rect.fromCenter(
-      center: const Offset(100, 140),
-      width: 142 + ondaResp * 2,
-      height: 100 - ondaResp * 1.5,
+      center: const Offset(100, 141),
+      width: 146 + ondaResp * 3,
+      height: 100 - ondaResp * 2,
     );
     canvas.drawOval(cuerpo, relleno);
+
+    // Pancita iluminada suave
     canvas.drawOval(
-      Rect.fromCenter(center: const Offset(100, 147), width: 92, height: 66),
-      Paint()..color = Colors.white.withValues(alpha: 0.22),
+      Rect.fromCenter(center: const Offset(100, 148), width: 96, height: 68),
+      Paint()
+        ..shader = RadialGradient(
+          colors: [
+            Colors.white.withValues(alpha: 0.34),
+            Colors.white.withValues(alpha: 0.0),
+          ],
+        ).createShader(
+          Rect.fromCenter(
+            center: const Offset(100, 148),
+            width: 96,
+            height: 68,
+          ),
+        ),
     );
     canvas.drawOval(cuerpo, contorno);
 
-    _ala(canvas, const Offset(39, 141), -0.45 + ondaAla, alaPintura, contorno);
-    _ala(canvas, const Offset(161, 141), 0.45 - ondaAla, alaPintura, contorno);
+    // Alitas con movimiento juguetón
+    _ala(canvas, const Offset(37, 141), -0.42 + ondaAla, alaPintura, contorno);
+    _ala(canvas, const Offset(163, 141), 0.42 - ondaAla, alaPintura, contorno);
 
-    final cabeza = Rect.fromCircle(center: const Offset(100, 82), radius: 62);
+    // Sombra suave bajo la barbilla para dar volumen 3D
+    canvas.drawOval(
+      Rect.fromCenter(center: const Offset(100, 127), width: 76, height: 22),
+      Paint()..color = Colors.black.withValues(alpha: 0.12),
+    );
+
+    // Cabecita kawaii ligeramente más ancha y esponjosa
+    final cabeza = Rect.fromCenter(
+      center: const Offset(100, 82),
+      width: 128,
+      height: 120,
+    );
     canvas.drawOval(cabeza, relleno);
 
+    // Brillo superior de peluche (rim highlight)
     canvas.save();
-    canvas.translate(74, 46);
-    canvas.rotate(-0.45);
+    canvas.translate(72, 46);
+    canvas.rotate(-0.42);
     canvas.drawOval(
-      Rect.fromCenter(center: Offset.zero, width: 34, height: 16),
-      Paint()..color = Colors.white.withValues(alpha: 0.30),
+      Rect.fromCenter(center: Offset.zero, width: 38, height: 17),
+      Paint()..color = Colors.white.withValues(alpha: 0.36),
     );
     canvas.restore();
 
     canvas.drawOval(cabeza, contorno);
 
+    // Mechoncito esponjoso en la coronilla
     final mechon =
         Path()
-          ..moveTo(94, 22)
-          ..quadraticBezierTo(86, 3, 107, 4)
-          ..quadraticBezierTo(102, 12, 108, 22)
-          ..quadraticBezierTo(116, 8, 122, 14)
-          ..quadraticBezierTo(114, 20, 106, 25)
+          ..moveTo(92, 23)
+          ..quadraticBezierTo(84, 3, 106, 4)
+          ..quadraticBezierTo(101, 13, 108, 22)
+          ..quadraticBezierTo(118, 7, 124, 15)
+          ..quadraticBezierTo(115, 22, 106, 26)
           ..close();
     canvas.drawPath(mechon, relleno);
     canvas.drawPath(mechon, contorno);
@@ -752,7 +945,7 @@ class _PintorPato extends CustomPainter {
     if (skin.brilla) _brilloBarrido(canvas, t);
     canvas.restore();
 
-    _cara(canvas, parpadeando);
+    _cara(canvas, parpadeando, t);
     _accesorio(canvas, t);
 
     canvas.restore();
@@ -761,6 +954,46 @@ class _PintorPato extends CustomPainter {
       _destellos(canvas, t);
     }
     canvas.restore();
+  }
+
+  void _dibujarAuraRareza(Canvas canvas, double t) {
+    final c = skin.rareza.color;
+    final pulso = 0.5 + 0.5 * math.sin(t * 2 * math.pi);
+    final centro = const Offset(100, 106);
+
+    canvas.drawCircle(
+      centro,
+      78 + pulso * 6,
+      Paint()
+        ..shader = RadialGradient(
+          colors: [
+            c.withValues(alpha: 0.28 + pulso * 0.12),
+            c.withValues(alpha: 0.0),
+          ],
+        ).createShader(Rect.fromCircle(center: centro, radius: 86)),
+    );
+
+    if (skin.rareza == Rareza.legendaria || skin.rareza == Rareza.jackpot) {
+      canvas.save();
+      canvas.translate(centro.dx, centro.dy);
+      canvas.rotate(t * 2 * math.pi);
+      final aroPaint =
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 2.0
+            ..color = c.withValues(alpha: 0.45);
+      for (int i = 0; i < 6; i++) {
+        final ang = i * (math.pi / 3);
+        canvas.drawArc(
+          Rect.fromCircle(center: Offset.zero, radius: 84),
+          ang,
+          0.42,
+          false,
+          aroPaint,
+        );
+      }
+      canvas.restore();
+    }
   }
 
   Paint _relleno(Rect area, double t) {
@@ -782,14 +1015,14 @@ class _PintorPato extends CustomPainter {
       p.shader = LinearGradient(
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
-        colors: [ajustarLuzPato(skin.cuerpo, 0.08), skin.cuerpo, skin.cuerpo2!],
+        colors: [ajustarLuzPato(skin.cuerpo, 0.10), skin.cuerpo, skin.cuerpo2!],
       ).createShader(area);
     } else {
       p.shader = LinearGradient(
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
         colors: [
-          ajustarLuzPato(skin.cuerpo, 0.12),
+          ajustarLuzPato(skin.cuerpo, 0.14),
           skin.cuerpo,
           ajustarLuzPato(skin.cuerpo, -0.10),
         ],
@@ -810,6 +1043,10 @@ class _PintorPato extends CustomPainter {
     canvas.rotate(giro);
     final r = Rect.fromCenter(center: Offset.zero, width: 32, height: 58);
     canvas.drawOval(r, relleno);
+    canvas.drawOval(
+      Rect.fromCenter(center: const Offset(0, -10), width: 16, height: 22),
+      Paint()..color = Colors.white.withValues(alpha: 0.22),
+    );
     canvas.drawOval(r, contorno);
     canvas.restore();
   }
@@ -848,7 +1085,7 @@ class _PintorPato extends CustomPainter {
   void _destellos(Canvas canvas, double t) {
     for (var i = 0; i < _brillitos.length; i++) {
       final fase = 0.5 + 0.5 * math.sin(t * 2 * math.pi + i * 1.3);
-      final r = 5 + 8 * fase;
+      final r = 5 + 9 * fase;
       final c = _brillitos[i];
       final estrella =
           Path()
@@ -860,53 +1097,89 @@ class _PintorPato extends CustomPainter {
             ..close();
       canvas.drawPath(
         estrella,
-        Paint()..color = Colors.white.withValues(alpha: 0.35 + 0.65 * fase),
+        Paint()
+          ..color = (i.isEven ? Colors.white : skin.rareza.color).withValues(
+            alpha: 0.35 + 0.65 * fase,
+          ),
       );
     }
   }
 
-  void _cara(Canvas canvas, bool parpadeando) {
+  void _cara(Canvas canvas, bool parpadeando, double t) {
+    // Mejillas rosadas estilo kawaii con rayitas sutiles
     final rubor =
-        Paint()..color = const Color(0xFFFF7597).withValues(alpha: 0.55);
+        Paint()..color = const Color(0xFFFF7597).withValues(alpha: 0.52);
     canvas.drawOval(
-      Rect.fromCenter(center: const Offset(56, 99), width: 22, height: 13),
+      Rect.fromCenter(center: const Offset(54, 99), width: 24, height: 14),
       rubor,
     );
     canvas.drawOval(
-      Rect.fromCenter(center: const Offset(144, 99), width: 22, height: 13),
+      Rect.fromCenter(center: const Offset(146, 99), width: 24, height: 14),
       rubor,
     );
+    final rayitaRubor =
+        Paint()
+          ..color = const Color(0xFFFF4D8D).withValues(alpha: 0.45)
+          ..strokeWidth = 1.6
+          ..strokeCap = StrokeCap.round;
+    for (final bx in const [49.0, 55.0, 141.0, 147.0]) {
+      canvas.drawLine(Offset(bx, 102), Offset(bx + 3, 96), rayitaRubor);
+    }
 
+    // Ojos grandes y expresivos
     final ojoNegro = Paint()..color = const Color(0xFF14141F);
     final luzBlanca = Paint()..color = Colors.white;
-    for (final c in const [Offset(74, 80), Offset(126, 80)]) {
-      if (parpadeando) {
+    final brilloDorado =
+        Paint()
+          ..color = const Color(
+            0xFFFFE57F,
+          ).withValues(alpha: 0.7 + 0.3 * math.sin(t * 4 * math.pi));
+
+    for (final c in const [Offset(73, 80), Offset(127, 80)]) {
+      if (parpadeando || skin.accesorio == Accesorio.capibara) {
         final arcoOjo =
             Paint()
               ..color = const Color(0xFF14141F)
               ..style = PaintingStyle.stroke
-              ..strokeWidth = 3.5
+              ..strokeWidth = 3.6
               ..strokeCap = StrokeCap.round;
         canvas.drawArc(
-          Rect.fromCenter(center: c, width: 16, height: 10),
+          Rect.fromCenter(center: c.translate(0, 2), width: 17, height: 11),
           math.pi,
           math.pi,
           false,
           arcoOjo,
         );
       } else {
-        canvas.drawCircle(c, 8.8, ojoNegro);
-        canvas.drawCircle(c.translate(-2.6, -2.8), 3.2, luzBlanca);
-        canvas.drawCircle(c.translate(2.4, 2.6), 1.5, luzBlanca);
+        canvas.drawCircle(c, 9.5, ojoNegro);
+        // Reflejo inferior suave de iris
+        canvas.drawArc(
+          Rect.fromCircle(center: c, radius: 7.2),
+          0.35,
+          2.4,
+          false,
+          Paint()
+            ..color = skin.rareza.color.withValues(alpha: 0.38)
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 2.4
+            ..strokeCap = StrokeCap.round,
+        );
+        // Brillos anime
+        canvas.drawCircle(c.translate(-2.8, -3.0), 3.6, luzBlanca);
+        canvas.drawCircle(c.translate(2.8, 2.8), 1.7, luzBlanca);
+        if (skin.rareza.index >= Rareza.legendaria.index) {
+          canvas.drawCircle(c.translate(-1.0, 3.6), 1.4, brilloDorado);
+        }
       }
     }
 
+    // Pico 3D con sonrisa sutil
     final picoInf = Rect.fromCenter(
-      center: const Offset(100, 104),
+      center: const Offset(100, 105),
       width: 34,
-      height: 18,
+      height: 17,
     );
-    canvas.drawOval(picoInf, Paint()..color = ajustarLuzPato(skin.pico, -0.12));
+    canvas.drawOval(picoInf, Paint()..color = ajustarLuzPato(skin.pico, -0.14));
 
     final picoSup = RRect.fromRectAndRadius(
       Rect.fromCenter(center: const Offset(100, 98), width: 48, height: 22),
@@ -918,11 +1191,11 @@ class _PintorPato extends CustomPainter {
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = 2.2
-        ..color = ajustarLuzPato(skin.pico, -0.20),
+        ..color = ajustarLuzPato(skin.pico, -0.22),
     );
     canvas.drawOval(
-      Rect.fromCenter(center: const Offset(95, 92), width: 18, height: 5),
-      Paint()..color = Colors.white.withValues(alpha: 0.45),
+      Rect.fromCenter(center: const Offset(94, 92), width: 18, height: 5),
+      Paint()..color = Colors.white.withValues(alpha: 0.50),
     );
   }
 
@@ -986,6 +1259,26 @@ class _PintorPato extends CustomPainter {
         _renoNavidad(canvas);
       case Accesorio.santaNavidad:
         _santaNavidad(canvas);
+      case Accesorio.ajolote:
+        _ajolote(canvas);
+      case Accesorio.capibara:
+        _capibara(canvas);
+      case Accesorio.taquero:
+        _taquero(canvas);
+      case Accesorio.electronica:
+        _electronica(canvas, t);
+      case Accesorio.cazadorDemonios:
+        _cazadorDemonios(canvas);
+      case Accesorio.sombreroPaja:
+        _sombreroPaja(canvas);
+      case Accesorio.capitanEscudo:
+        _capitanEscudo(canvas);
+      case Accesorio.munecoNieve:
+        _munecoNieve(canvas);
+      case Accesorio.galletaJengibre:
+        _galletaJengibre(canvas);
+      case Accesorio.estrellaDeseo:
+        _estrellaDeseo(canvas, t);
     }
   }
 
@@ -1063,6 +1356,13 @@ class _PintorPato extends CustomPainter {
     canvas.drawLine(const Offset(146, 78), const Offset(162, 74), armazon);
     canvas.drawRRect(izq, Paint()..color = negro);
     canvas.drawRRect(der, Paint()..color = negro);
+    final brillo =
+        Paint()
+          ..color = Colors.white.withValues(alpha: 0.28)
+          ..strokeWidth = 3
+          ..strokeCap = StrokeCap.round;
+    canvas.drawLine(const Offset(62, 73), const Offset(70, 85), brillo);
+    canvas.drawLine(const Offset(114, 73), const Offset(122, 85), brillo);
   }
 
   void _corona(Canvas canvas) {
@@ -1084,6 +1384,13 @@ class _PintorPato extends CustomPainter {
           ..lineTo(140, 46)
           ..close();
     canvas.drawPath(corona, dorado);
+    canvas.drawPath(
+      corona,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.4
+        ..color = const Color(0xFFB45309),
+    );
     canvas.drawCircle(
       const Offset(100, 32),
       5.5,
@@ -1124,6 +1431,11 @@ class _PintorPato extends CustomPainter {
     canvas.drawOval(
       Rect.fromCenter(center: const Offset(100, 46), width: 128, height: 20),
       Paint()..color = const Color(0xFF4B2FC0),
+    );
+    canvas.drawCircle(
+      const Offset(100, 26),
+      5,
+      Paint()..color = colorAmarilloTese,
     );
   }
 
@@ -1516,7 +1828,6 @@ class _PintorPato extends CustomPainter {
   }
 
   void _catrinaMuertos(Canvas canvas) {
-    // Corona de flores de cempasúchil y maquillaje de calavera mexicana
     final coloresFlor = [
       const Color(0xFFFF7A00),
       const Color(0xFFFFB703),
@@ -1539,7 +1850,6 @@ class _PintorPato extends CustomPainter {
   }
 
   void _panDeMuerto(Canvas canvas) {
-    // Huesitos de pan de muerto espolvoreados arriba de la cabecita
     final pan = Paint()..color = const Color(0xFFD97706);
     canvas.drawCircle(const Offset(100, 22), 11, pan);
     canvas.drawRRect(
@@ -1552,7 +1862,6 @@ class _PintorPato extends CustomPainter {
   }
 
   void _renoNavidad(Canvas canvas) {
-    // Astas de reno navideño
     final asta =
         Paint()
           ..color = const Color(0xFF78350F)
@@ -1563,7 +1872,6 @@ class _PintorPato extends CustomPainter {
   }
 
   void _santaNavidad(Canvas canvas) {
-    // Gorrito rojo de Santa Claus con pompón blanco
     final rojo = Paint()..color = const Color(0xFFDC2626);
     final blanco = Paint()..color = Colors.white;
     canvas.drawPath(
@@ -1582,6 +1890,293 @@ class _PintorPato extends CustomPainter {
       blanco,
     );
     canvas.drawCircle(const Offset(154, 34), 11, blanco);
+  }
+
+  // ── NUEVOS ACCESORIOS ──
+
+  void _ajolote(Canvas canvas) {
+    final branquia =
+        Paint()
+          ..color = const Color(0xFFFF4D8D)
+          ..strokeWidth = 7
+          ..strokeCap = StrokeCap.round;
+    // 3 branquias a la izquierda y 3 a la derecha
+    canvas.drawLine(const Offset(42, 68), const Offset(18, 52), branquia);
+    canvas.drawLine(const Offset(38, 82), const Offset(14, 80), branquia);
+    canvas.drawLine(const Offset(42, 96), const Offset(20, 106), branquia);
+
+    canvas.drawLine(const Offset(158, 68), const Offset(182, 52), branquia);
+    canvas.drawLine(const Offset(162, 82), const Offset(186, 80), branquia);
+    canvas.drawLine(const Offset(158, 96), const Offset(180, 106), branquia);
+  }
+
+  void _capibara(Canvas canvas) {
+    // Mandarina naranja con hojita verde sobre la cabeza
+    canvas.drawCircle(
+      const Offset(100, 26),
+      16,
+      Paint()..color = const Color(0xFFFF8C00),
+    );
+    canvas.drawCircle(
+      const Offset(95, 21),
+      4,
+      Paint()..color = Colors.white.withValues(alpha: 0.35),
+    );
+    final hoja =
+        Path()
+          ..moveTo(100, 11)
+          ..quadraticBezierTo(116, 2, 118, 14)
+          ..quadraticBezierTo(108, 18, 100, 11)
+          ..close();
+    canvas.drawPath(hoja, Paint()..color = const Color(0xFF22C55E));
+  }
+
+  void _taquero(Canvas canvas) {
+    // Gorrito blanco de taquero y bandita roja
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        const Rect.fromLTRB(56, 22, 144, 48),
+        const Radius.circular(10),
+      ),
+      Paint()..color = Colors.white,
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        const Rect.fromLTRB(54, 42, 146, 52),
+        const Radius.circular(5),
+      ),
+      Paint()..color = const Color(0xFFDC2626),
+    );
+    // Moñito rojo en el cuello
+    final lazo = Paint()..color = const Color(0xFFDC2626);
+    canvas.drawOval(
+      Rect.fromCenter(center: const Offset(90, 130), width: 18, height: 12),
+      lazo,
+    );
+    canvas.drawOval(
+      Rect.fromCenter(center: const Offset(110, 130), width: 18, height: 12),
+      lazo,
+    );
+    canvas.drawCircle(
+      const Offset(100, 130),
+      5,
+      Paint()..color = const Color(0xFF991B1B),
+    );
+  }
+
+  void _electronica(Canvas canvas, double t) {
+    // Banda con lupa electrónica y LED parpadeante
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        const Rect.fromLTRB(44, 46, 156, 58),
+        const Radius.circular(6),
+      ),
+      Paint()..color = const Color(0xFF0F172A),
+    );
+    canvas.drawCircle(
+      const Offset(126, 78),
+      16,
+      Paint()..color = const Color(0xFF38BDF8).withValues(alpha: 0.45),
+    );
+    canvas.drawCircle(
+      const Offset(126, 78),
+      16,
+      Paint()
+        ..color = const Color(0xFF0F172A)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3.5,
+    );
+    final brilloLed = 0.4 + 0.6 * (0.5 + 0.5 * math.sin(t * 6 * math.pi));
+    canvas.drawCircle(
+      const Offset(100, 52),
+      5.5,
+      Paint()..color = const Color(0xFF22C55E).withValues(alpha: brilloLed),
+    );
+  }
+
+  void _cazadorDemonios(Canvas canvas) {
+    // Aretes rectangulares y bufanda/haori a cuadros verde y negro
+    final arete = Paint()..color = Colors.white;
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        const Rect.fromLTRB(34, 88, 44, 110),
+        const Radius.circular(3),
+      ),
+      arete,
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        const Rect.fromLTRB(156, 88, 166, 110),
+        const Radius.circular(3),
+      ),
+      arete,
+    );
+    canvas.drawCircle(
+      const Offset(39, 95),
+      3,
+      Paint()..color = const Color(0xFFEF4444),
+    );
+    canvas.drawCircle(
+      const Offset(161, 95),
+      3,
+      Paint()..color = const Color(0xFFEF4444),
+    );
+    // Cuadritos en el pecho
+    for (int i = 0; i < 4; i++) {
+      canvas.drawRect(
+        Rect.fromLTWH(64.0 + i * 18, 134, 18, 16),
+        Paint()
+          ..color =
+              i.isEven ? const Color(0xFF10B981) : const Color(0xFF111827),
+      );
+    }
+  }
+
+  void _sombreroPaja(Canvas canvas) {
+    final paja = Paint()..color = const Color(0xFFFACC15);
+    final pajaBorde =
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2.6
+          ..color = const Color(0xFFB45309);
+    // Ala del sombrero
+    final ala = Rect.fromCenter(
+      center: const Offset(100, 44),
+      width: 152,
+      height: 26,
+    );
+    canvas.drawOval(ala, paja);
+    canvas.drawOval(ala, pajaBorde);
+    // Copa
+    final copa = Rect.fromCenter(
+      center: const Offset(100, 32),
+      width: 86,
+      height: 44,
+    );
+    canvas.drawArc(copa, math.pi, math.pi, true, paja);
+    canvas.drawArc(copa, math.pi, math.pi, false, pajaBorde);
+    // Cinta roja icónica
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        const Rect.fromLTRB(58, 34, 142, 43),
+        const Radius.circular(4),
+      ),
+      Paint()..color = const Color(0xFFDC2626),
+    );
+  }
+
+  void _capitanEscudo(Canvas canvas) {
+    // Casco azul con 'A' blanca y escudo circular en el pecho
+    canvas.drawArc(
+      Rect.fromCircle(center: const Offset(100, 74), radius: 64),
+      math.pi * 1.05,
+      math.pi * 0.90,
+      true,
+      Paint()..color = const Color(0xFF1D4ED8),
+    );
+    // Escudo en la pancita
+    const c = Offset(100, 146);
+    canvas.drawCircle(c, 21, Paint()..color = const Color(0xFFDC2626));
+    canvas.drawCircle(c, 15, Paint()..color = Colors.white);
+    canvas.drawCircle(c, 10, Paint()..color = const Color(0xFF1D4ED8));
+    canvas.drawCircle(c, 4.5, Paint()..color = Colors.white);
+  }
+
+  void _munecoNieve(Canvas canvas) {
+    // Sombrero de copa negro con cinta roja y bufanda navideña
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        const Rect.fromLTRB(66, 8, 134, 44),
+        const Radius.circular(6),
+      ),
+      Paint()..color = const Color(0xFF18181B),
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        const Rect.fromLTRB(50, 38, 150, 48),
+        const Radius.circular(5),
+      ),
+      Paint()..color = const Color(0xFF18181B),
+    );
+    canvas.drawRect(
+      const Rect.fromLTRB(66, 32, 134, 39),
+      Paint()..color = const Color(0xFFDC2626),
+    );
+    // Bufanda roja
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        const Rect.fromLTRB(56, 120, 144, 135),
+        const Radius.circular(8),
+      ),
+      Paint()..color = const Color(0xFFDC2626),
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        const Rect.fromLTRB(116, 128, 134, 162),
+        const Radius.circular(6),
+      ),
+      Paint()..color = const Color(0xFF16A34A),
+    );
+  }
+
+  void _galletaJengibre(Canvas canvas) {
+    // Botones de caramelo y moñito verde navideño
+    canvas.drawCircle(
+      const Offset(100, 142),
+      6,
+      Paint()..color = const Color(0xFFEF4444),
+    );
+    canvas.drawCircle(
+      const Offset(100, 160),
+      6,
+      Paint()..color = const Color(0xFF22C55E),
+    );
+    // Glaseado blanco en la cabecita
+    final glaseado =
+        Paint()
+          ..color = Colors.white
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 4.5
+          ..strokeCap = StrokeCap.round;
+    final onda =
+        Path()
+          ..moveTo(56, 44)
+          ..quadraticBezierTo(70, 34, 84, 44)
+          ..quadraticBezierTo(100, 54, 116, 44)
+          ..quadraticBezierTo(130, 34, 144, 44);
+    canvas.drawPath(onda, glaseado);
+  }
+
+  void _estrellaDeseo(Canvas canvas, double t) {
+    // Corona de estrella fugaz dorada flotante
+    final flota = math.sin(t * 4 * math.pi) * 3;
+    final c = Offset(100, 22 + flota);
+    final estrella = Path();
+    for (int i = 0; i < 8; i++) {
+      final r = i.isEven ? 18.0 : 7.5;
+      final a = i * (math.pi / 4) - math.pi / 2;
+      final p = Offset(c.dx + r * math.cos(a), c.dy + r * math.sin(a));
+      if (i == 0) {
+        estrella.moveTo(p.dx, p.dy);
+      } else {
+        estrella.lineTo(p.dx, p.dy);
+      }
+    }
+    estrella.close();
+    canvas.drawPath(
+      estrella,
+      Paint()
+        ..color = const Color(0xFFFFD700).withValues(alpha: 0.45)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8),
+    );
+    canvas.drawPath(estrella, Paint()..color = const Color(0xFFFFF3B0));
+    canvas.drawPath(
+      estrella,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.2
+        ..color = const Color(0xFFFFA000),
+    );
   }
 
   @override

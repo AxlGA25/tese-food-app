@@ -6,9 +6,11 @@ import 'package:animate_do/animate_do.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'colores.dart';
 import 'pantalla_gachapon.dart';
 import 'pantalla_buzon_quejas.dart';
+import 'pantalla_inicio.dart';
 
 class PantallaPerfil extends StatefulWidget {
   const PantallaPerfil({super.key});
@@ -798,7 +800,7 @@ class _PantallaPerfilState extends State<PantallaPerfil> {
   }
 
   Future<void> _confirmarCerrarSesion() async {
-    final salir = await showDialog<bool>(
+    await showDialog<void>(
       context: context,
       builder:
           (ctx) => AlertDialog(
@@ -826,7 +828,23 @@ class _PantallaPerfilState extends State<PantallaPerfil> {
                     borderRadius: BorderRadius.circular(12),
                   ),
                 ),
-                onPressed: () => Navigator.pop(ctx, true),
+                onPressed: () async {
+                  final navigator = Navigator.of(context, rootNavigator: true);
+                  Navigator.pop(ctx);
+                  try {
+                    await FirebaseAuth.instance.signOut();
+                  } catch (_) {}
+                  try {
+                    await GoogleSignIn().signOut().timeout(
+                      const Duration(seconds: 2),
+                    );
+                  } catch (_) {}
+                  if (!navigator.mounted) return;
+                  navigator.pushAndRemoveUntil(
+                    MaterialPageRoute(builder: (_) => const DecisionScreen()),
+                    (route) => false,
+                  );
+                },
                 child: Text(
                   'Cerrar Sesión',
                   style: GoogleFonts.poppins(
@@ -838,13 +856,6 @@ class _PantallaPerfilState extends State<PantallaPerfil> {
             ],
           ),
     );
-
-    if (salir == true) {
-      await FirebaseAuth.instance.signOut();
-      if (mounted) {
-        Navigator.of(context).popUntil((route) => route.isFirst);
-      }
-    }
   }
 
   @override
