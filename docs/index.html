@@ -358,7 +358,7 @@
 
     .hero-headline {
       font-family: var(--font-serif);
-      font-size: clamp(50px, 6.8vw, 86px);
+      font-size: clamp(36px, 8vw, 84px);
       font-weight: 400;
       line-height: 1.0;
       letter-spacing: -0.02em;
@@ -922,7 +922,7 @@
        ========================================================================== */
     .members-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
       gap: 16px;
     }
 
@@ -1297,31 +1297,158 @@
       outline-offset: 2px;
     }
 
+
+    /* Mobile Quick Nav (visible only on <= 960px) */
+    .mobile-subnav {
+      display: none;
+      border-top: 1px solid var(--border-subtle);
+      padding: 8px 16px;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .mobile-subnav::-webkit-scrollbar { display: none; }
+    .mobile-subnav a {
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      text-decoration: none;
+      padding: 5px 11px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      transition: color 150ms ease, border-color 150ms ease;
+    }
+    .mobile-subnav a:hover, .mobile-subnav a:active {
+      color: var(--ink-white);
+      border-color: var(--border-strong);
+    }
+
+    /* Prevent long commit messages or URLs from causing horizontal overflow */
+    .commit-title, .terminal-path, .member-name, .member-role, .member-summary, .hero-meta-mono {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .hero-grid > *, .charts-grid > *, .kpi-grid > *, .members-grid > * {
+      min-width: 0;
+    }
+
     /* ==========================================================================
        RESPONSIVE
        ========================================================================== */
     @media (max-width: 960px) {
-      .hero-grid { grid-template-columns: 1fr; text-align: left; gap: 36px; }
+      .topbar-inner { grid-template-columns: 1fr auto; }
+      .nav-center { display: none; }
+      .mobile-subnav { display: flex; }
+      .hero-grid { grid-template-columns: 1fr; text-align: left; gap: 32px; min-height: auto; }
       .hero-right { order: -1; }
-      .logo-stage { width: 280px; height: 280px; }
-      .logo-3d-frame { width: 224px; height: 224px; padding: 20px; }
+      .logo-stage { width: 260px; height: 260px; }
+      .logo-3d-frame { width: 210px; height: 210px; padding: 18px; }
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
       .kpi-cell:nth-child(2) { border-right: none; }
       .kpi-cell:nth-child(1), .kpi-cell:nth-child(2) { border-bottom: 1px solid var(--border-hairline); }
       .chart-box.span-7, .chart-box.span-5 { grid-column: span 12; }
-      .nav-center { display: none; }
+    }
+
+    /* Responsive Table -> Clean Stacked Cards on Mobile (No horizontal scroll) */
+    @media (max-width: 760px) {
+      table.contrib-table { min-width: 0; }
+      table.contrib-table thead { display: none; }
+      table.contrib-table tbody, table.contrib-table tr, table.contrib-table td { display: block; width: 100%; }
+      table.contrib-table tr {
+        padding: 16px;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+      table.contrib-table tr:last-child { border-bottom: none; }
+      table.contrib-table td {
+        border: none;
+        padding: 6px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        text-align: right;
+      }
+      table.contrib-table td:first-child {
+        display: block;
+        text-align: left;
+        padding-bottom: 10px;
+        margin-bottom: 6px;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+      table.contrib-table td[data-label]::before {
+        content: attr(data-label);
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--ink-dim);
+        text-align: left;
+        flex-shrink: 0;
+      }
+      .inline-bar-wrap { min-width: 115px; max-width: 160px; }
     }
 
     @media (max-width: 640px) {
-      .topbar-inner { grid-template-columns: auto 1fr; padding: 12px 16px; }
-      .hero { padding: 40px 18px 44px; }
-      .kpi-strip, .container { padding-left: 16px; padding-right: 16px; }
-      .kpi-grid { grid-template-columns: 1fr; }
-      .kpi-cell { border-right: none; border-bottom: 1px solid var(--border-hairline); }
-      .kpi-cell:last-child { border-bottom: none; }
-      .section-block { padding-top: 64px; }
-      .chart-box { padding: 20px; }
-      .search-input { width: 100%; margin-left: 0; }
+      .topbar-inner { padding: 10px 16px; gap: 10px; }
+      .brand-mark { font-size: 14.5px; gap: 8px; }
+      .brand-mark img { width: 24px; height: 24px; }
+      .nav-right { gap: 8px; }
+      .btn-ghost { padding: 7px 11px; font-size: 12.5px; }
+      .hero { padding: 28px 16px 36px; }
+      .announce-pill { font-size: 12px; padding: 5px 11px; margin-bottom: 18px; max-width: 100%; }
+      .hero-subtitle { font-size: 14.5px; margin-bottom: 22px; }
+      .hero-actions { gap: 10px 14px; width: 100%; }
+      .btn-ghost.lg { width: 100%; justify-content: center; }
+      .logo-stage { width: 220px; height: 220px; }
+      .logo-3d-frame { width: 176px; height: 176px; padding: 16px; border-radius: 22px; }
+      .kpi-strip, .container { padding-left: 14px; padding-right: 14px; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .kpi-cell { padding: 16px 14px; }
+      .kpi-value { font-size: 24px; }
+      .kpi-sub { font-size: 11px; }
+      .section-block { padding-top: 56px; }
+      .section-title { font-size: 28px; letter-spacing: -0.04em; }
+      .section-sub { font-size: 14px; }
+      .chart-box { padding: 16px; }
+      .stock-num { font-size: 30px; }
+      .range-group { width: 100%; justify-content: space-between; }
+      .range-btn { flex: 1; text-align: center; padding: 7px 8px; }
+      .series-chips {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .series-chips::-webkit-scrollbar { display: none; }
+      .series-chip { flex-shrink: 0; }
+      .chart-canvas-wrap.stock { height: 250px; }
+      .chart-canvas-wrap.mid { height: 245px; }
+      .chart-canvas-wrap.tall { height: 255px; }
+      .member-card { padding: 18px; }
+      .member-top { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .terminal-bar { padding: 12px 14px; }
+      .terminal-body { padding: 16px 14px 20px; }
+      .filters-bar { gap: 10px; }
+      .filter-group {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .filter-group::-webkit-scrollbar { display: none; }
+      .chip-btn { flex-shrink: 0; }
+      .search-input { width: 100%; min-width: 0; margin-left: 0; }
+      .commit-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 12px 14px;
+      }
+      .hash-link { justify-self: start; }
+      .site-footer { padding: 22px 16px 36px; flex-direction: column; align-items: flex-start; }
       .hide-xs { display: none; }
     }
 
@@ -1349,7 +1476,7 @@
         --border-subtle: #e5e7eb;
       }
       body { background: #ffffff !important; color: #0a0a0a !important; }
-      .velvet-beam, .topbar, .filters-bar, .range-group, .site-footer { display: none !important; }
+      .velvet-beam, .topbar, .mobile-subnav, .filters-bar, .range-group, .site-footer { display: none !important; }
       .hero { padding: 16px 0 24px; }
       .hero-grid { min-height: auto; grid-template-columns: 1.3fr 0.7fr; }
       .logo-stage { width: 180px; height: 180px; }
@@ -1392,13 +1519,20 @@
             <span id="themeIcon" aria-hidden="true">☀</span>
             <span class="hide-xs" id="themeLabel">Claro</span>
           </button>
-          <button type="button" class="nav-text-btn" onclick="loadFromGitHub(true)">
+          <button type="button" class="nav-text-btn" onclick="loadFromGitHub(true)" title="Actualizar desde GitHub">
+            <span aria-hidden="true">↻</span>
             <span class="hide-xs">Actualizar</span>
           </button>
           <button type="button" class="btn-ghost" onclick="exportPdfClean()">
-            Guardar PDF
+            PDF
           </button>
         </div>
+      </div>
+      <div class="mobile-subnav" aria-label="Secciones rápidas">
+        <a href="#analitica">01. Analítica</a>
+        <a href="#contribuciones">02. Tabla</a>
+        <a href="#equipo">03. Equipo</a>
+        <a href="#bitacora">04. Bitácora</a>
       </div>
     </nav>
 
@@ -2532,14 +2666,14 @@
                 </div>
               </div>
             </td>
-            <td style="font-size:12.8px;color:var(--ink-muted);">${escapeHtml(m.role)}</td>
-            <td class="mono" style="color:var(--ink-white);font-weight:500;">${m.commits}</td>
-            <td class="mono">
+            <td data-label="rol" style="font-size:12.5px;color:var(--ink-muted);">${escapeHtml(m.role)}</td>
+            <td data-label="commits" class="mono" style="color:var(--ink-white);font-weight:500;">${m.commits}</td>
+            <td data-label="lineas" class="mono">
               <span class="num-add">+${m.additions.toLocaleString('es-MX')}</span>
               <span style="color:var(--ink-dim);"> / </span>
               <span class="num-del">-${m.deletions.toLocaleString('es-MX')}</span>
             </td>
-            <td>
+            <td data-label="% codigo">
               <div class="inline-bar-wrap">
                 <div class="inline-bar-track">
                   <div class="inline-bar-fill" style="width:${Math.max(m.codeShare, 1.5)}%;background:${m.color};"></div>
@@ -2547,8 +2681,8 @@
                 <span class="mono" style="color:var(--ink-body);min-width:44px;text-align:right;">${pctLabel}</span>
               </div>
             </td>
-            <td class="mono" style="color:var(--ink-muted);white-space:nowrap;">${formatShortDate(m.lastDate)}</td>
-            <td>
+            <td data-label="ultima" class="mono" style="color:var(--ink-muted);white-space:nowrap;">${formatShortDate(m.lastDate)}</td>
+            <td data-label="estado">
               <span class="status-inline">
                 <span class="dot" style="background:${m.statusDot};"></span>
                 <span>${m.statusLabel}</span>
