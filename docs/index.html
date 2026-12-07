@@ -1,134 +1,79 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TESE Hambreados — Bitácora en Vivo</title>
+  <title>TESE Hambreados — Bitácora Editorial &amp; Calendario</title>
   <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/AxlGA25/tese-food-app/main/assets/logo_app.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
     /* ==========================================================================
-       DESIGN TOKENS — Resend ("Black Velvet with Violet Neon")
+       DESIGN TOKENS — Monad ("Editorial Tech Journal on Warm Parchment")
        ========================================================================== */
     :root {
-      /* Core Void & Graphite Palette */
-      --color-void-black: #000000;
-      --color-graphite-hairline: #292d30;
-      --color-graphite-hover: #4a5056;
-      --color-white: #ffffff;
-      --color-bone-white: #f0f0f0;
-      --color-ash-gray: #a1a4a5;
-      --color-smoke-gray: #abafb4;
-      --color-iron: #6e727a;
-      --color-charcoal: #464a4d;
+      --color-parchment: #f6f3f1;
+      --color-parchment-light: #fbf9f7;
+      --color-lake-blue: #2b59d1;
+      --color-periwinkle-mist: #cfdaf5;
+      --color-sky-blue: #a0b5eb;
+      --color-mint: #a7fccd;
+      --color-coral: #ff9473;
+      --color-gold: #ecda98;
+      --color-crimson: #f37a0a;
+      --color-off-black: #242424;
+      --color-ink: #000000;
+      --color-graphite: #4e4d4d;
+      --color-smoke: #797776;
+      --color-ash: #cecac8;
 
-      /* Accents (Developer Syntax & Status Data) */
-      --color-iris-violet: #9281f7;
-      --color-iris-violet-glow: #baa7ff;
-      --gradient-iris-violet: linear-gradient(135deg, #9281f7 0%, #9a54dc 100%);
-      --color-signal-blue: #3b9eff;
-      --color-sky-blue: #70b8ff;
-      --color-pulse-green: #3ad389;
-      --color-alarm-red: #ff9592;
-      --color-crimson: #ff6465;
-      --color-amber: #ffca16;
+      --font-serif: 'Newsreader', Georgia, Cambria, "Times New Roman", serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-      /* Semantic Surfaces (Pure Black Default) */
-      --bg-canvas: #000000;
-      --bg-nav: rgba(0, 0, 0, 0.86);
-      --bg-card: #000000;
-      --bg-surface-lift: linear-gradient(180deg, rgba(24, 24, 27, 0.65) 0%, rgba(3, 3, 4, 0.96) 100%);
-      --bg-subtle: #090a0d;
-      --bg-control: #0c0d10;
-      --bg-control-active: #181a1f;
-
-      /* Semantic Ink */
-      --ink-white: #ffffff;
-      --ink-body: #f0f0f0;
-      --ink-muted: #a1a4a5;
-      --ink-caption: #abafb4;
-      --ink-dim: #6e727a;
-
-      /* Borders */
-      --border-hairline: #292d30;
-      --border-subtle: #1c1f22;
-      --border-strong: #555c63;
-
-      /* Strict Two-Value Radius + Pill for Announcement */
-      --radius-sm: 6px;
-      --radius-card: 16px;
-      --radius-panel: 24px;
+      --radius-md: 16px;
+      --radius-card: 32px;
       --radius-pill: 9999px;
+      --radius-btn: 100px;
 
-      /* Typography */
-      --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-
-      /* Status / Type Soft Tints */
-      --tint-green-bg: rgba(58, 211, 137, 0.10);
-      --tint-blue-bg: rgba(59, 158, 255, 0.10);
-      --tint-violet-bg: rgba(146, 129, 247, 0.12);
-      --tint-amber-bg: rgba(255, 202, 22, 0.10);
-      --tint-red-bg: rgba(255, 100, 101, 0.10);
-    }
-
-    /* Optional Light Mode (Lectura de día / Impresión limpia) */
-    [data-theme="light"] {
-      --bg-canvas: #ffffff;
-      --bg-nav: rgba(255, 255, 255, 0.88);
-      --bg-card: #ffffff;
-      --bg-surface-lift: linear-gradient(180deg, #fafafa 0%, #ffffff 100%);
-      --bg-subtle: #f8f9fa;
-      --bg-control: #f3f4f6;
-      --bg-control-active: #e5e7eb;
-
-      --ink-white: #0a0a0a;
-      --ink-body: #1f2328;
-      --ink-muted: #59636e;
-      --ink-caption: #656d76;
-      --ink-dim: #8c959f;
-
-      --border-hairline: #d8dee4;
-      --border-subtle: #eaeef2;
-      --border-strong: #8c959f;
-
-      --color-iris-violet: #6d4aff;
-      --color-pulse-green: #118a52;
-      --color-signal-blue: #0969da;
-      --color-amber: #9a6700;
-      --color-alarm-red: #cf222e;
+      /* High-contrast, unmistakable member colors for Calendar Dots & Charts */
+      --m-axel: #2b59d1;      /* Azul Rey (Lake Blue) */
+      --m-dana: #d93870;      /* Magenta Fuerte */
+      --m-alan: #0f9d58;      /* Verde Esmeralda */
+      --m-antonio: #e67c00;   /* Naranja Vivo */
+      --m-cristian: #7c3aed;  /* Violeta Fuerte */
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: var(--font-sans);
-      background-color: var(--bg-canvas);
-      color: var(--ink-body);
-      line-height: 1.5;
+      font-family: var(--font-mono);
+      background-color: var(--color-parchment);
+      color: var(--color-off-black);
+      line-height: 1.4;
+      letter-spacing: -0.02em;
       overflow-x: hidden;
-      min-height: 100vh;
       -webkit-font-smoothing: antialiased;
-      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    /* Subtle velvet diagonal light beam (echoing Resend hero light floor) */
-    .velvet-beam {
+    /* Atmospheric Pastel Gradient Wash (Monad signature) */
+    .ambient-wash {
       position: fixed;
-      inset: 0;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1300px, 140vw);
+      height: 520px;
       pointer-events: none;
       z-index: 0;
       background:
-        radial-gradient(ellipse 46% 36% at 74% 32%, rgba(255, 255, 255, 0.045), transparent 72%),
-        linear-gradient(168deg, transparent 48%, rgba(255, 255, 255, 0.025) 54%, transparent 60%);
+        radial-gradient(circle at 22% 35%, rgba(255, 148, 115, 0.24), transparent 52%),
+        radial-gradient(circle at 52% 25%, rgba(160, 181, 235, 0.28), transparent 55%),
+        radial-gradient(circle at 80% 40%, rgba(167, 252, 205, 0.24), transparent 50%);
+      filter: blur(64px);
     }
-
-    [data-theme="light"] .velvet-beam { display: none; }
 
     .page-shell {
       position: relative;
@@ -136,20 +81,66 @@
     }
 
     /* ==========================================================================
-       NAVBAR — Pure Black, Minimal Links, Ghost 6px Button
+       TOP ANNOUNCEMENT BAR (#000000 Ink)
+       ========================================================================== */
+    .announce-bar {
+      background: var(--color-ink);
+      color: var(--color-parchment);
+      padding: 9px 20px;
+      font-size: 12.5px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--color-mint);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .live-dot.loading { background: var(--color-gold); }
+    .live-dot.fallback { background: var(--color-coral); }
+
+    .announce-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(246, 243, 241, 0.45);
+      color: var(--color-parchment);
+      border-radius: var(--radius-pill);
+      padding: 2px 11px;
+      font-size: 11px;
+      text-transform: uppercase;
+      text-decoration: none;
+      letter-spacing: 0.03em;
+    }
+
+    .announce-pill:hover {
+      background: var(--color-parchment);
+      color: var(--color-ink);
+    }
+
+    /* ==========================================================================
+       NAVBAR (Parchment + Uppercase Mono Links + Lake Blue Primary Pill)
        ========================================================================== */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: var(--bg-nav);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(246, 243, 241, 0.90);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--color-ash);
     }
 
     .topbar-inner {
-      max-width: 1200px;
+      max-width: 1360px;
       margin: 0 auto;
       padding: 14px 24px;
       display: grid;
@@ -163,18 +154,22 @@
       align-items: center;
       gap: 10px;
       text-decoration: none;
-      color: var(--ink-white);
-      font-size: 16px;
-      font-weight: 600;
+      color: var(--color-off-black);
+      font-size: 15px;
+      font-weight: 500;
+      text-transform: uppercase;
       letter-spacing: -0.02em;
       justify-self: start;
     }
 
     .brand-mark img {
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       object-fit: contain;
-      border-radius: 6px;
+      border-radius: 50%;
+      border: 1px solid var(--color-ash);
+      background: #ffffff;
+      padding: 2px;
     }
 
     .nav-center {
@@ -184,1125 +179,76 @@
     }
 
     .nav-link {
-      color: var(--ink-muted);
+      color: var(--color-off-black);
       text-decoration: none;
-      font-size: 14px;
-      font-weight: 400;
-      transition: color 150ms ease-out;
+      font-size: 13.5px;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      transition: opacity 150ms ease;
     }
 
-    .nav-link:hover { color: var(--ink-white); }
+    .nav-link:hover { opacity: 0.55; }
 
     .nav-right {
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 14px;
-    }
-
-    .nav-text-btn {
-      background: none;
-      border: none;
-      color: var(--ink-muted);
-      font-family: var(--font-sans);
-      font-size: 14px;
-      font-weight: 400;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: color 150ms ease-out;
-    }
-
-    .nav-text-btn:hover { color: var(--ink-white); }
-
-    /* Signature Resend Ghost Button (6px radius, 1px #292d30 border) */
-    .btn-ghost {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: var(--bg-surface-lift);
-      color: var(--ink-white);
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-sm);
-      padding: 8px 15px;
-      font-family: var(--font-sans);
-      font-size: 13.5px;
-      font-weight: 500;
-      text-decoration: none;
-      cursor: pointer;
-      transition: border-color 150ms ease-out, background 150ms ease-out, transform 150ms ease-out;
-      white-space: nowrap;
-    }
-
-    .btn-ghost:hover {
-      border-color: var(--ink-white);
-      transform: translateY(-1px);
-    }
-
-    .btn-ghost.lg {
-      padding: 11px 18px;
-      font-size: 14px;
-    }
-
-    .btn-icon {
-      width: 34px;
-      height: 34px;
-      padding: 0;
-      border-radius: var(--radius-sm);
-      background: transparent;
-      color: var(--ink-muted);
-      border: 1px solid var(--border-hairline);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      text-decoration: none;
-      transition: border-color 150ms ease-out, color 150ms ease-out;
-    }
-
-    .btn-icon:hover {
-      border-color: var(--ink-white);
-      color: var(--ink-white);
-    }
-
-    .text-link-chevron {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      color: var(--ink-muted);
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 500;
-      padding: 10px 6px;
-      transition: color 150ms ease-out;
-    }
-
-    .text-link-chevron:hover { color: var(--ink-white); }
-    .text-link-chevron svg { transition: transform 150ms ease-out; }
-    .text-link-chevron:hover svg { transform: translateX(3px); }
-
-    /* ==========================================================================
-       SPLIT HERO — Editorial Serif Left | Sculptural Giant Logo Stage Right
-       ========================================================================== */
-    .hero {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 76px 24px 64px;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      align-items: center;
-      gap: 48px;
-      min-height: 430px;
-    }
-
-    .hero-left {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
-    /* Hero Announcement Pill (Exact Resend style) */
-    .announce-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 6px 14px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border-hairline);
-      background: rgba(146, 129, 247, 0.05);
-      color: var(--ink-body);
-      font-size: 13px;
-      font-weight: 400;
-      text-decoration: none;
-      margin-bottom: 28px;
-      transition: border-color 150ms ease-out, background 150ms ease-out;
-      animation: heroFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    .announce-pill:hover {
-      border-color: var(--color-iris-violet);
-      background: rgba(146, 129, 247, 0.10);
-    }
-
-    .live-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--color-pulse-green);
-      box-shadow: 0 0 0 3px rgba(58, 211, 137, 0.22);
-      flex-shrink: 0;
-    }
-
-    .live-dot.loading {
-      background: var(--color-amber);
-      box-shadow: 0 0 0 3px rgba(255, 202, 22, 0.22);
-    }
-
-    .live-dot.fallback {
-      background: var(--color-alarm-red);
-      box-shadow: 0 0 0 3px rgba(255, 149, 146, 0.22);
-    }
-
-    .pill-version {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--color-iris-violet-glow);
-    }
-
-    [data-theme="light"] .pill-version { color: var(--color-iris-violet); }
-
-    .hero-headline {
-      font-family: var(--font-serif);
-      font-size: clamp(36px, 8vw, 84px);
-      font-weight: 400;
-      line-height: 1.0;
-      letter-spacing: -0.02em;
-      color: var(--ink-white);
-      margin-bottom: 22px;
-      animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
-    }
-
-    .hero-subtitle {
-      font-size: 16.5px;
-      line-height: 1.58;
-      color: var(--ink-muted);
-      max-width: 500px;
-      margin-bottom: 30px;
-      animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 18px;
-      margin-bottom: 26px;
-      animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
-    }
-
-    .hero-meta-mono {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 14px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--ink-dim);
-      animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
-    }
-
-    .hero-meta-mono .violet { color: var(--color-iris-violet); }
-
-    @keyframes heroFadeUp {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* RIGHT COLUMN — PROMINENT LARGE LOGO SHOWCASE (Interactive 3D Stage) */
-    .hero-right {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      animation: heroFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
-    }
-
-    .logo-stage {
-      position: relative;
-      width: min(390px, 84vw);
-      height: min(390px, 84vw);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      perspective: 1000px;
-      cursor: default;
-    }
-
-    /* Subtle dark architectural orbital rings behind the large logo */
-    .stage-ring {
-      position: absolute;
-      border-radius: 50%;
-      border: 1px solid var(--border-subtle);
-      pointer-events: none;
-    }
-
-    .stage-ring.outer {
-      inset: 6px;
-      border-style: dashed;
-      border-color: rgba(146, 129, 247, 0.16);
-      animation: slowSpin 42s linear infinite;
-    }
-
-    .stage-ring.mid {
-      inset: 34px;
-      border-color: var(--border-hairline);
-    }
-
-    .stage-glow {
-      position: absolute;
-      inset: 44px;
-      border-radius: 50%;
-      background:
-        radial-gradient(circle at 38% 30%, rgba(255, 255, 255, 0.10), transparent 55%),
-        radial-gradient(circle at 65% 70%, rgba(146, 129, 247, 0.16), transparent 62%);
-      filter: blur(26px);
-      pointer-events: none;
-    }
-
-    [data-theme="light"] .stage-glow {
-      background: radial-gradient(circle at 50% 50%, rgba(109, 74, 255, 0.10), transparent 65%);
-    }
-
-    @keyframes slowSpin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    .logo-3d-frame {
-      position: relative;
-      width: 300px;
-      height: 300px;
-      border-radius: 28px;
-      background: radial-gradient(circle at 50% 35%, #16181d 0%, #050608 72%, #000000 100%);
-      border: 1px solid var(--border-hairline);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.14),
-        0 0 0 1px rgba(176, 199, 217, 0.08),
-        0 32px 64px rgba(0, 0, 0, 0.85);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 26px;
-      transform-style: preserve-3d;
-      transition: transform 0.22s ease-out, border-color 0.2s ease;
-      will-change: transform;
-    }
-
-    [data-theme="light"] .logo-3d-frame {
-      background: radial-gradient(circle at 50% 35%, #ffffff 0%, #f5f7fa 100%);
-      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.10);
-    }
-
-    .logo-3d-frame:hover {
-      border-color: var(--border-strong);
-    }
-
-    .logo-3d-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      transform: translateZ(34px);
-      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.65));
-      animation: logoFloat 6.5s ease-in-out infinite;
-    }
-
-    [data-theme="light"] .logo-3d-frame img {
-      filter: drop-shadow(0 14px 22px rgba(15, 23, 42, 0.18));
-    }
-
-    @keyframes logoFloat {
-      0%, 100% { transform: translateZ(34px) translateY(0px); }
-      50% { transform: translateZ(34px) translateY(-7px); }
-    }
-
-    .stage-caption {
-      margin-top: 16px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--ink-dim);
-      padding: 5px 12px;
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
-      background: var(--bg-subtle);
-    }
-
-    .stage-caption .accent { color: var(--color-iris-violet); }
-
-    /* ==========================================================================
-       KPI STRIP — Crisp 1px Graphite Hairline Bento Row
-       ========================================================================== */
-    .kpi-strip {
-      max-width: 1200px;
-      margin: 12px auto 0;
-      padding: 0 24px;
-    }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-card);
-      background: var(--bg-card);
-      overflow: hidden;
-    }
-
-    .kpi-cell {
-      padding: 24px 26px;
-      border-right: 1px solid var(--border-hairline);
-      transition: background 150ms ease-out;
-    }
-
-    .kpi-cell:last-child { border-right: none; }
-    .kpi-cell:hover { background: var(--bg-subtle); }
-
-    .kpi-label {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--ink-muted);
-      margin-bottom: 10px;
-    }
-
-    .mini-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-    }
-
-    .kpi-value {
-      font-family: var(--font-sans);
-      font-size: 32px;
-      font-weight: 500;
-      letter-spacing: -0.04em;
-      color: var(--ink-white);
-      line-height: 1.1;
-      font-variant-numeric: tabular-nums;
-      margin-bottom: 6px;
-    }
-
-    .kpi-sub {
-      font-size: 12.5px;
-      color: var(--ink-dim);
-    }
-
-    /* ==========================================================================
-       MAIN SECTIONS — Compressed Geometric Display Headlines (-0.05em)
-       ========================================================================== */
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 24px 96px;
-    }
-
-    .section-block {
-      padding-top: 96px;
-      scroll-margin-top: 108px;
-    }
-
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 16px;
-      margin-bottom: 32px;
-    }
-
-    .section-kicker {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--color-iris-violet);
-      margin-bottom: 8px;
-      display: block;
-    }
-
-    .section-title {
-      font-family: var(--font-sans);
-      font-size: clamp(32px, 4.2vw, 48px);
-      font-weight: 400;
-      letter-spacing: -0.05em;
-      line-height: 1.12;
-      color: var(--ink-white);
-      margin-bottom: 10px;
-    }
-
-    .section-sub {
-      font-size: 15.5px;
-      color: var(--ink-muted);
-      max-width: 600px;
-      line-height: 1.5;
-    }
-
-    /* Scroll reveal */
-    .reveal {
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.55s ease-out, transform 0.55s ease-out;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Base Resend Card: Pure Black + 1px #292d30 Border + 16px Radius */
-    .rs-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-card);
-      transition: border-color 150ms ease-out;
-    }
-
-    .rs-card:hover {
-      border-color: var(--border-strong);
-    }
-
-    /* ==========================================================================
-       CHARTS GRID
-       ========================================================================== */
-    .charts-grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 16px;
-    }
-
-    .chart-box {
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .chart-box.span-12 { grid-column: span 12; }
-    .chart-box.span-7 { grid-column: span 7; }
-    .chart-box.span-5 { grid-column: span 5; }
-
-    .chart-title {
-      font-size: 16px;
-      font-weight: 500;
-      letter-spacing: -0.02em;
-      color: var(--ink-white);
-      margin-bottom: 3px;
-    }
-
-    .chart-subtitle {
-      font-size: 13px;
-      color: var(--ink-muted);
-      margin-bottom: 18px;
-    }
-
-    .chart-canvas-wrap { position: relative; width: 100%; height: 280px; }
-    .chart-canvas-wrap.stock { height: 340px; }
-    .chart-canvas-wrap.mid { height: 295px; }
-    .chart-canvas-wrap.tall { height: 295px; }
-
-    .stock-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-      margin-bottom: 16px;
-    }
-
-    .stock-figure {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 6px 12px;
-      margin: 4px 0;
-    }
-
-    .stock-num {
-      font-size: 40px;
-      font-weight: 500;
-      letter-spacing: -0.04em;
-      color: var(--ink-white);
-      line-height: 1.05;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .stock-unit {
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      color: var(--ink-muted);
-    }
-
-    .delta-pill {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      padding: 3px 9px;
-      border-radius: var(--radius-sm);
-      background: var(--tint-green-bg);
-      color: var(--color-pulse-green);
-      border: 1px solid rgba(58, 211, 137, 0.25);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .delta-pill.flat {
-      background: var(--bg-control);
-      color: var(--ink-muted);
-      border-color: var(--border-hairline);
-    }
-
-    .stock-head .chart-subtitle { margin-bottom: 0; }
-
-    .range-group {
-      display: inline-flex;
-      gap: 2px;
-      padding: 3px;
-      background: var(--bg-control);
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-sm);
-    }
-
-    .range-btn {
-      border: none;
-      background: transparent;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--ink-muted);
-      padding: 6px 12px;
-      border-radius: 4px;
-      cursor: pointer;
-      transition: background 150ms ease-out, color 150ms ease-out;
-    }
-
-    .range-btn:hover { color: var(--ink-white); }
-    .range-btn[aria-pressed="true"] {
-      background: var(--bg-control-active);
-      color: var(--ink-white);
-    }
-
-    .series-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .series-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      border: 1px solid var(--border-hairline);
-      background: transparent;
-      color: var(--ink-body);
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      padding: 5px 10px;
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      transition: opacity 150ms ease-out, border-color 150ms ease-out;
-    }
-
-    .series-chip:hover { border-color: var(--ink-white); }
-    .series-chip[aria-pressed="false"] { opacity: 0.36; }
-    .series-chip[aria-pressed="false"] .series-dot { background: #555 !important; }
-    .series-dot { width: 7px; height: 7px; border-radius: 50%; }
-
-    /* ==========================================================================
-       COMPARATIVE TABLE
-       ========================================================================== */
-    .table-card { overflow: hidden; }
-    .table-wrap { overflow-x: auto; }
-
-    table.contrib-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13.5px;
-      min-width: 800px;
-    }
-
-    table.contrib-table th, table.contrib-table td {
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 16px 20px;
-      text-align: left;
-      vertical-align: middle;
-    }
-
-    table.contrib-table tbody tr:last-child td { border-bottom: none; }
-
-    table.contrib-table th {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 400;
-      color: var(--ink-dim);
-      background: var(--bg-subtle);
-      border-bottom: 1px solid var(--border-hairline);
-    }
-
-    table.contrib-table tbody tr {
-      transition: background 150ms ease-out;
-    }
-
-    table.contrib-table tbody tr:hover {
-      background: var(--bg-subtle);
-    }
-
-    .user-cell {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .avatar-circle {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      overflow: hidden;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 600;
-      color: #000000;
-      border: 1px solid var(--border-hairline);
-    }
-
-    .avatar-circle.lg { width: 44px; height: 44px; font-size: 14px; }
-    .avatar-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-    .mono {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .handle-violet {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--color-iris-violet);
-    }
-
-    .num-add { color: var(--color-pulse-green); }
-    .num-del { color: var(--color-alarm-red); }
-
-    .inline-bar-wrap {
-      display: flex;
-      align-items: center;
       gap: 10px;
-      min-width: 140px;
     }
 
-    .inline-bar-track {
-      flex: 1;
-      height: 5px;
-      background: var(--border-subtle);
-      border-radius: var(--radius-pill);
-      overflow: hidden;
-    }
-
-    .inline-bar-fill {
-      height: 100%;
-      border-radius: var(--radius-pill);
-    }
-
-    /* Resend inline status dot + Commit Mono text (no heavy pill box) */
-    .status-inline {
+    /* Monad Pill Buttons */
+    .btn {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      justify-content: center;
+      gap: 8px;
+      border-radius: var(--radius-btn);
+      padding: 12px 24px;
       font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--ink-body);
-      white-space: nowrap;
-    }
-
-    .status-inline .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    /* ==========================================================================
-       MEMBER CARDS (Minimal Resend Testimonial/Feature Cards)
-       ========================================================================== */
-    .members-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
-      gap: 16px;
-    }
-
-    .member-card {
-      padding: 26px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .member-card.active-filter {
-      border-color: var(--color-iris-violet);
-      background: var(--bg-subtle);
-    }
-
-    .member-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .member-id-block {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .member-name {
-      font-size: 15.5px;
-      font-weight: 500;
-      color: var(--ink-white);
-      line-height: 1.25;
-    }
-
-    .member-role {
       font-size: 13px;
-      color: var(--ink-muted);
-      margin-bottom: 16px;
-    }
-
-    .metrics-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
-      background: var(--bg-subtle);
-      margin-bottom: 16px;
-    }
-
-    .metric-col {
-      padding: 10px 8px;
-      text-align: center;
-      border-right: 1px solid var(--border-subtle);
-    }
-
-    .metric-col:last-child { border-right: none; }
-
-    .metric-num {
-      font-family: var(--font-mono);
-      font-size: 13.5px;
-      font-weight: 500;
-      color: var(--ink-white);
-    }
-
-    .metric-lbl {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      color: var(--ink-dim);
-      text-transform: uppercase;
-      margin-top: 2px;
-    }
-
-    .member-summary {
-      font-size: 13px;
-      color: var(--ink-muted);
-      line-height: 1.55;
-    }
-
-    /* ==========================================================================
-       TERMINAL AUDIT WINDOW (Signature Resend Code Window for Commit Log)
-       ========================================================================== */
-    .terminal-window {
-      background: var(--bg-card);
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-card);
-      overflow: hidden;
-    }
-
-    .terminal-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 13px 20px;
-      border-bottom: 1px solid var(--border-hairline);
-      background: var(--bg-subtle);
-    }
-
-    .terminal-dots-wrap {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .traffic-dots {
-      display: flex;
-      gap: 7px;
-    }
-
-    .traffic-dots span {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--border-hairline);
-    }
-
-    .terminal-path {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--ink-muted);
-    }
-
-    .terminal-path .accent { color: var(--color-iris-violet); }
-
-    .terminal-body {
-      padding: 22px 24px 26px;
-    }
-
-    .filters-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      padding-bottom: 18px;
-      margin-bottom: 20px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .filter-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .filter-label {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--ink-dim);
-      margin-right: 4px;
-    }
-
-    .chip-btn {
-      border: 1px solid var(--border-hairline);
-      background: transparent;
-      color: var(--ink-muted);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      padding: 5px 11px;
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      transition: border-color 150ms ease-out, color 150ms ease-out, background 150ms ease-out;
-    }
-
-    .chip-btn:hover {
-      border-color: var(--ink-white);
-      color: var(--ink-white);
-    }
-
-    .chip-btn.active {
-      border-color: var(--color-iris-violet);
-      background: var(--tint-violet-bg);
-      color: var(--ink-white);
-    }
-
-    .search-input {
-      margin-left: auto;
-      padding: 7px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-hairline);
-      background: var(--bg-subtle);
-      color: var(--ink-white);
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      min-width: 240px;
-      outline: none;
-      transition: border-color 150ms ease-out;
-    }
-
-    .search-input::placeholder { color: var(--ink-dim); }
-    .search-input:focus { border-color: var(--ink-white); }
-
-    .commit-count-bar {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--ink-dim);
-      margin-bottom: 18px;
-    }
-
-    .timeline-date-group { margin-bottom: 24px; }
-
-    .date-banner {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 10px;
-    }
-
-    .date-label {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--ink-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .date-line {
-      flex: 1;
-      height: 1px;
-      background: var(--border-subtle);
-    }
-
-    .commit-list {
-      display: flex;
-      flex-direction: column;
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      overflow: hidden;
-    }
-
-    .commit-row {
-      padding: 13px 16px;
-      border-bottom: 1px solid var(--border-subtle);
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 14px;
-      align-items: center;
-      transition: background 150ms ease-out;
-    }
-
-    .commit-row:last-child { border-bottom: none; }
-    .commit-row:hover { background: var(--bg-subtle); }
-
-    .commit-title {
-      font-size: 13.8px;
       font-weight: 400;
-      color: var(--ink-body);
-      margin-bottom: 5px;
-    }
-
-    .commit-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--ink-dim);
-    }
-
-    .commit-author {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--ink-muted);
-    }
-
-    .commit-type {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .hash-link {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--color-iris-violet);
-      border: 1px solid var(--border-hairline);
-      padding: 4px 10px;
-      border-radius: var(--radius-sm);
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
       text-decoration: none;
+      cursor: pointer;
       white-space: nowrap;
-      transition: border-color 150ms ease-out, color 150ms ease-out;
+      transition: transform 150ms ease, opacity 150ms ease, background 150ms ease;
     }
 
-    .hash-link:hover {
-      border-color: var(--color-iris-violet);
-      color: var(--ink-white);
+    .btn:active { transform: scale(0.98); }
+
+    .btn-blue {
+      background: var(--color-lake-blue);
+      color: #ffffff;
+      border: 1px solid var(--color-lake-blue);
     }
 
-    /* Footer / Audit Note (Minimal Resend style) */
-    .audit-note {
-      margin-top: 24px;
-      padding: 16px 18px;
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      background: var(--bg-subtle);
-      font-size: 12.8px;
-      color: var(--ink-muted);
-      line-height: 1.6;
+    .btn-blue:hover { opacity: 0.9; }
+
+    .btn-dark {
+      background: var(--color-off-black);
+      color: var(--color-parchment);
+      border: 1px solid var(--color-off-black);
     }
 
-    .audit-note code {
-      font-family: var(--font-mono);
+    .btn-dark:hover { opacity: 0.88; }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--color-off-black);
+      border: 1px solid var(--color-off-black);
+    }
+
+    .btn-ghost:hover { background: rgba(36, 36, 36, 0.06); }
+
+    .btn.sm {
+      padding: 8px 16px;
       font-size: 12px;
-      color: var(--color-iris-violet);
     }
 
-    .footer-sign {
-      margin-top: 28px;
-      padding-top: 24px;
-      border-top: 1px solid var(--border-subtle);
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 28px;
-      font-size: 12.5px;
-      color: var(--ink-dim);
-    }
-
-    .sign-line {
-      margin-top: 32px;
-      border-top: 1px solid var(--border-hairline);
-      padding-top: 8px;
-      color: var(--ink-white);
-      font-weight: 500;
-      font-size: 13.5px;
-    }
-
-    .site-footer {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 28px 24px 48px;
-      border-top: 1px solid var(--border-subtle);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      font-size: 13px;
-      color: var(--ink-dim);
-    }
-
-    .footer-links {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .footer-links a {
-      color: var(--ink-muted);
-      text-decoration: none;
-      transition: color 150ms ease-out;
-    }
-
-    .footer-links a:hover { color: var(--ink-white); }
-
-    .empty-state {
-      text-align: center;
-      padding: 36px;
-      font-family: var(--font-mono);
-      color: var(--ink-dim);
-      font-size: 13px;
-    }
-
-    button:focus-visible, a:focus-visible, input:focus-visible {
-      outline: 2px solid var(--color-iris-violet);
-      outline-offset: 2px;
-    }
-
-
-    /* Mobile Quick Nav (visible only on <= 960px) */
     .mobile-subnav {
       display: none;
-      border-top: 1px solid var(--border-subtle);
+      border-top: 1px solid var(--color-ash);
       padding: 8px 16px;
       gap: 8px;
       overflow-x: auto;
@@ -1312,60 +258,903 @@
     .mobile-subnav::-webkit-scrollbar { display: none; }
     .mobile-subnav a {
       flex-shrink: 0;
-      font-family: var(--font-mono);
       font-size: 11.5px;
-      color: var(--ink-muted);
+      text-transform: uppercase;
+      color: var(--color-off-black);
       text-decoration: none;
-      padding: 5px 11px;
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
-      background: var(--bg-subtle);
-      transition: color 150ms ease, border-color 150ms ease;
-    }
-    .mobile-subnav a:hover, .mobile-subnav a:active {
-      color: var(--ink-white);
-      border-color: var(--border-strong);
-    }
-
-    /* Prevent long commit messages or URLs from causing horizontal overflow */
-    .commit-title, .terminal-path, .member-name, .member-role, .member-summary, .hero-meta-mono {
-      overflow-wrap: anywhere;
-      word-break: break-word;
-    }
-    .hero-grid > *, .charts-grid > *, .kpi-grid > *, .members-grid > * {
-      min-width: 0;
+      padding: 5px 12px;
+      border: 1px solid var(--color-ash);
+      border-radius: var(--radius-pill);
+      background: var(--color-parchment);
     }
 
     /* ==========================================================================
-       RESPONSIVE
+       HERO — Pure Editorial Serif + Mono Subtext + Pipeline Node Strip
+       ========================================================================== */
+    .hero {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 64px 24px 56px;
+      text-align: center;
+    }
+
+    .hero-logo-box {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 24px;
+      border-radius: 26px;
+      border: 1px solid var(--color-ash);
+      background: var(--color-parchment-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .hero-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(42px, 6.2vw, 76px);
+      font-weight: 400;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--color-off-black);
+      max-width: 940px;
+      margin: 0 auto 20px;
+    }
+
+    .hero-sub {
+      font-size: clamp(14.5px, 1.6vw, 18px);
+      color: var(--color-graphite);
+      max-width: 680px;
+      margin: 0 auto 30px;
+      line-height: 1.45;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 44px;
+    }
+
+    /* Pipeline-style KPI Nodes */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      text-align: left;
+    }
+
+    .kpi-node {
+      background: var(--color-parchment-light);
+      border: 1px solid var(--color-ash);
+      border-radius: 24px;
+      padding: 22px 24px;
+    }
+
+    .kpi-node-label {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      color: var(--color-smoke);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .kpi-node-val {
+      font-family: var(--font-serif);
+      font-size: 38px;
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--color-off-black);
+      margin-bottom: 6px;
+    }
+
+    .kpi-node-sub {
+      font-size: 12px;
+      color: var(--color-graphite);
+    }
+
+    /* ==========================================================================
+       MAIN SECTIONS
+       ========================================================================== */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px 88px;
+    }
+
+    .section-block {
+      padding-top: 64px;
+      scroll-margin-top: 90px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .section-kicker {
+      font-size: 12px;
+      text-transform: uppercase;
+      color: var(--color-smoke);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 4.2vw, 48px);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--color-off-black);
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      font-size: 14.5px;
+      color: var(--color-graphite);
+      max-width: 640px;
+    }
+
+    /* ==========================================================================
+       CALENDARIO NORMAL (MES) + VISTA SEMANAL (SEMANA) CON PUNTITOS CLAROS
+       ========================================================================== */
+    .periwinkle-card {
+      background: var(--color-periwinkle-mist);
+      border: 1px solid #b5c5ec;
+      border-radius: var(--radius-card);
+      padding: 32px;
+    }
+
+    .cal-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    /* Toggle Mes / Semana */
+    .view-switcher {
+      display: inline-flex;
+      background: var(--color-parchment);
+      border: 1px solid var(--color-ash);
+      border-radius: var(--radius-pill);
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .view-btn {
+      border: none;
+      background: transparent;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      text-transform: uppercase;
+      color: var(--color-graphite);
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+
+    .view-btn.active {
+      background: var(--color-off-black);
+      color: var(--color-parchment);
+    }
+
+    /* Navegador de Mes (< Diciembre 2026 >) */
+    .month-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--color-parchment);
+      border: 1px solid var(--color-ash);
+      border-radius: var(--radius-pill);
+      padding: 4px 8px;
+    }
+
+    .month-arrow {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--color-ash);
+      background: #ffffff;
+      color: var(--color-off-black);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .month-arrow:hover {
+      background: var(--color-off-black);
+      color: #ffffff;
+      border-color: var(--color-off-black);
+    }
+
+    .month-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--color-off-black);
+      min-width: 175px;
+      text-align: center;
+    }
+
+    /* Leyenda con colores VIVOS y claros para identificar a cada integrante */
+    .cal-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .legend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--color-parchment);
+      border: 1px solid var(--color-ash);
+      border-radius: var(--radius-pill);
+      padding: 6px 13px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--color-off-black);
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+
+    .legend-pill:hover { border-color: var(--color-off-black); }
+    .legend-pill.active {
+      background: var(--color-off-black);
+      color: var(--color-parchment);
+      border-color: var(--color-off-black);
+    }
+
+    .dot-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2);
+      flex-shrink: 0;
+    }
+
+    /* === VISTA MENSUAL: CALENDARIO NORMAL (7 COLUMNAS) === */
+    .cal-surface {
+      background: var(--color-parchment);
+      border: 1px solid var(--color-ash);
+      border-radius: 24px;
+      padding: 20px;
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 500;
+      text-transform: uppercase;
+      color: var(--color-smoke);
+    }
+
+    .cal-month-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+    }
+
+    .cal-day {
+      background: #ffffff;
+      border: 1px solid var(--color-ash);
+      border-radius: 16px;
+      min-height: 92px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      transition: border-color 150ms ease, transform 150ms ease, background 150ms ease;
+    }
+
+    .cal-day:hover {
+      border-color: var(--color-off-black);
+      transform: translateY(-1px);
+    }
+
+    .cal-day.other-month {
+      background: transparent;
+      border-style: dashed;
+      opacity: 0.42;
+      cursor: default;
+    }
+    .cal-day.other-month:hover { transform: none; border-color: var(--color-ash); }
+
+    .cal-day.selected {
+      border: 2px solid var(--color-lake-blue);
+      background: #f4f7ff;
+    }
+
+    .cal-day-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cal-day-num {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-off-black);
+    }
+
+    .cal-day-count {
+      font-size: 10.5px;
+      background: var(--color-off-black);
+      color: #ffffff;
+      padding: 1px 6px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* Puntitos GRANDES y CLAROS con borde blanco */
+    .cal-dots-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .cal-dot-lg {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    /* === VISTA SEMANAL === */
+    .week-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .week-row {
+      background: #ffffff;
+      border: 1px solid var(--color-ash);
+      border-radius: 20px;
+      padding: 16px;
+      cursor: pointer;
+      transition: border-color 150ms ease;
+    }
+
+    .week-row:hover { border-color: var(--color-off-black); }
+    .week-row.selected {
+      border: 2px solid var(--color-lake-blue);
+      background: #f4f7ff;
+    }
+
+    .week-row-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .week-row-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      color: var(--color-off-black);
+    }
+
+    .week-row-badge {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      background: var(--color-parchment);
+      border: 1px solid var(--color-ash);
+      padding: 3px 11px;
+      border-radius: var(--radius-pill);
+    }
+
+    .week-days-strip {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+    }
+
+    .week-day-box {
+      background: var(--color-parchment);
+      border: 1px solid var(--color-ash);
+      border-radius: 12px;
+      padding: 8px 6px;
+      min-height: 68px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .week-day-box.has-data { background: #ffffff; border-color: #9e9b99; }
+
+    .week-day-lbl {
+      font-size: 11px;
+      color: var(--color-smoke);
+    }
+    .week-day-lbl strong { color: var(--color-off-black); }
+
+    /* Panel de detalle del día o semana seleccionada */
+    .cal-inspector {
+      margin-top: 20px;
+      background: var(--color-parchment);
+      border: 1px solid var(--color-ash);
+      border-radius: 22px;
+      padding: 20px 22px;
+    }
+
+    .inspector-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .inspector-title {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--color-off-black);
+    }
+
+    .inspector-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .inspector-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #ffffff;
+      border: 1px solid var(--color-ash);
+      border-radius: var(--radius-pill);
+      padding: 4px 12px;
+      font-size: 12px;
+    }
+
+    .inspector-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .inspector-item {
+      background: #ffffff;
+      border: 1px solid var(--color-ash);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .inspector-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .inspector-msg {
+      color: var(--color-off-black);
+      overflow-wrap: anywhere;
+    }
+
+    .inspector-meta {
+      font-size: 11.5px;
+      color: var(--color-smoke);
+    }
+
+    /* ==========================================================================
+       CARDS & GRÁFICAS (1px Ash Border, 32px Radius, No Drop Shadow)
+       ========================================================================== */
+    .monad-card {
+      background: var(--color-parchment-light);
+      border: 1px solid var(--color-ash);
+      border-radius: var(--radius-card);
+      padding: 28px;
+    }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+
+    .span-12 { grid-column: span 12; }
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+
+    .card-serif-title {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      color: var(--color-off-black);
+      margin-bottom: 4px;
+    }
+
+    .card-sub {
+      font-size: 13px;
+      color: var(--color-smoke);
+      margin-bottom: 18px;
+    }
+
+    .chart-canvas-wrap { position: relative; width: 100%; height: 280px; }
+    .chart-canvas-wrap.stock { height: 315px; }
+
+    .stock-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .stock-num {
+      font-family: var(--font-serif);
+      font-size: 42px;
+      line-height: 1.05;
+      color: var(--color-off-black);
+    }
+
+    .range-group {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      background: var(--color-parchment);
+      border: 1px solid var(--color-ash);
+      border-radius: var(--radius-pill);
+    }
+
+    .range-btn {
+      border: none;
+      background: transparent;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      color: var(--color-graphite);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+    }
+
+    .range-btn[aria-pressed="true"] {
+      background: var(--color-off-black);
+      color: var(--color-parchment);
+    }
+
+    .series-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .series-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid var(--color-ash);
+      background: #ffffff;
+      color: var(--color-off-black);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+    }
+    .series-chip[aria-pressed="false"] { opacity: 0.4; }
+
+    /* ==========================================================================
+       TABLE & MEMBERS
+       ========================================================================== */
+    .table-wrap { overflow-x: auto; }
+
+    table.contrib-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 780px;
+    }
+
+    table.contrib-table th, table.contrib-table td {
+      border-bottom: 1px solid var(--color-ash);
+      padding: 15px 16px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    table.contrib-table tbody tr:last-child td { border-bottom: none; }
+
+    table.contrib-table th {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      color: var(--color-smoke);
+      font-weight: 500;
+    }
+
+    .user-cell {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 1px var(--color-ash);
+    }
+
+    .avatar-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .num-add { color: #0f766e; font-weight: 500; }
+    .num-del { color: #b91c1c; font-weight: 500; }
+
+    .inline-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 135px;
+    }
+
+    .inline-bar-track {
+      flex: 1;
+      height: 6px;
+      background: #e5e1de;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .inline-bar-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+    }
+
+    .status-tag {
+      display: inline-block;
+      font-size: 11px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--color-ash);
+      background: #ffffff;
+      white-space: nowrap;
+    }
+    .status-tag.high { background: #e3fcef; border-color: #8ce9b5; color: #0b5d34; }
+    .status-tag.mid { background: #e8efff; border-color: #adc2f5; color: #1e40af; }
+    .status-tag.low { background: #ffece8; border-color: #f8b4a0; color: #9a2a14; }
+
+    /* ==========================================================================
+       BITÁCORA COMPLETA
+       ========================================================================== */
+    .filters-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--color-ash);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--color-ash);
+      background: #ffffff;
+      color: var(--color-off-black);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+    }
+
+    .chip-btn.active {
+      background: var(--color-off-black);
+      color: var(--color-parchment);
+      border-color: var(--color-off-black);
+    }
+
+    .search-input {
+      margin-left: auto;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--color-ash);
+      background: #ffffff;
+      color: var(--color-off-black);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      min-width: 230px;
+      outline: none;
+    }
+
+    .search-input:focus { border-color: var(--color-off-black); }
+
+    .timeline-date-group { margin-bottom: 20px; }
+
+    .date-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .date-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      color: var(--color-smoke);
+    }
+
+    .date-line { flex: 1; height: 1px; background: var(--color-ash); }
+
+    .commit-list { display: flex; flex-direction: column; gap: 8px; }
+
+    .commit-row {
+      background: #ffffff;
+      border: 1px solid var(--color-ash);
+      border-radius: 16px;
+      padding: 13px 16px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .commit-title {
+      font-size: 13.5px;
+      color: var(--color-off-black);
+      margin-bottom: 4px;
+      overflow-wrap: anywhere;
+    }
+
+    .commit-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--color-smoke);
+    }
+
+    .hash-link {
+      font-size: 11.5px;
+      color: var(--color-off-black);
+      border: 1px solid var(--color-off-black);
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .hash-link:hover { background: var(--color-off-black); color: #ffffff; }
+
+    .footer-sign {
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid var(--color-ash);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      font-size: 12.5px;
+      color: var(--color-smoke);
+    }
+
+    .sign-line {
+      margin-top: 28px;
+      border-top: 1px solid var(--color-ash);
+      padding-top: 8px;
+      color: var(--color-off-black);
+      font-weight: 500;
+    }
+
+    .site-footer {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 24px 48px;
+      border-top: 1px solid var(--color-ash);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-size: 12.5px;
+      color: var(--color-smoke);
+    }
+
+    .footer-links { display: flex; gap: 18px; }
+    .footer-links a { color: var(--color-off-black); text-decoration: none; text-transform: uppercase; }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px;
+      color: var(--color-smoke);
+      font-size: 13px;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE (Mobile & Tablet)
        ========================================================================== */
     @media (max-width: 960px) {
       .topbar-inner { grid-template-columns: 1fr auto; }
       .nav-center { display: none; }
       .mobile-subnav { display: flex; }
-      .hero-grid { grid-template-columns: 1fr; text-align: left; gap: 32px; min-height: auto; }
-      .hero-right { order: -1; }
-      .logo-stage { width: 260px; height: 260px; }
-      .logo-3d-frame { width: 210px; height: 210px; padding: 18px; }
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-      .kpi-cell:nth-child(2) { border-right: none; }
-      .kpi-cell:nth-child(1), .kpi-cell:nth-child(2) { border-bottom: 1px solid var(--border-hairline); }
-      .chart-box.span-7, .chart-box.span-5 { grid-column: span 12; }
+      .span-7, .span-5 { grid-column: span 12; }
     }
 
-    /* Responsive Table -> Clean Stacked Cards on Mobile (No horizontal scroll) */
     @media (max-width: 760px) {
       table.contrib-table { min-width: 0; }
       table.contrib-table thead { display: none; }
       table.contrib-table tbody, table.contrib-table tr, table.contrib-table td { display: block; width: 100%; }
       table.contrib-table tr {
-        padding: 16px;
-        border-bottom: 1px solid var(--border-hairline);
+        padding: 16px 0;
+        border-bottom: 1px solid var(--color-ash);
       }
-      table.contrib-table tr:last-child { border-bottom: none; }
       table.contrib-table td {
         border: none;
-        padding: 6px 0;
+        padding: 5px 0;
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -1377,62 +1166,40 @@
         text-align: left;
         padding-bottom: 10px;
         margin-bottom: 6px;
-        border-bottom: 1px solid var(--border-subtle);
+        border-bottom: 1px solid var(--color-ash);
       }
       table.contrib-table td[data-label]::before {
         content: attr(data-label);
-        font-family: var(--font-mono);
         font-size: 11px;
-        color: var(--ink-dim);
+        text-transform: uppercase;
+        color: var(--color-smoke);
         text-align: left;
         flex-shrink: 0;
       }
-      .inline-bar-wrap { min-width: 115px; max-width: 160px; }
     }
 
     @media (max-width: 640px) {
-      .topbar-inner { padding: 10px 16px; gap: 10px; }
-      .brand-mark { font-size: 14.5px; gap: 8px; }
-      .brand-mark img { width: 24px; height: 24px; }
-      .nav-right { gap: 8px; }
-      .btn-ghost { padding: 7px 11px; font-size: 12.5px; }
-      .hero { padding: 28px 16px 36px; }
-      .announce-pill { font-size: 12px; padding: 5px 11px; margin-bottom: 18px; max-width: 100%; }
-      .hero-subtitle { font-size: 14.5px; margin-bottom: 22px; }
-      .hero-actions { gap: 10px 14px; width: 100%; }
-      .btn-ghost.lg { width: 100%; justify-content: center; }
-      .logo-stage { width: 220px; height: 220px; }
-      .logo-3d-frame { width: 176px; height: 176px; padding: 16px; border-radius: 22px; }
-      .kpi-strip, .container { padding-left: 14px; padding-right: 14px; }
-      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-      .kpi-cell { padding: 16px 14px; }
-      .kpi-value { font-size: 24px; }
-      .kpi-sub { font-size: 11px; }
-      .section-block { padding-top: 56px; }
-      .section-title { font-size: 28px; letter-spacing: -0.04em; }
-      .section-sub { font-size: 14px; }
-      .chart-box { padding: 16px; }
-      .stock-num { font-size: 30px; }
+      .topbar-inner { padding: 10px 16px; }
+      .hero { padding: 36px 16px 36px; }
+      .hero-actions { flex-direction: column; width: 100%; }
+      .hero-actions .btn { width: 100%; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .kpi-node { padding: 16px 14px; border-radius: 18px; }
+      .kpi-node-val { font-size: 28px; }
+      .container { padding: 0 14px 64px; }
+      .periwinkle-card, .monad-card { padding: 16px; border-radius: 22px; }
+      .cal-surface { padding: 12px 10px; border-radius: 16px; }
+      .cal-month-grid, .cal-weekdays, .week-days-strip { gap: 4px; }
+      .cal-day { min-height: 68px; padding: 6px 4px; border-radius: 10px; }
+      .cal-day-num { font-size: 12px; }
+      .cal-day-count { display: none; }
+      .cal-dot-lg { width: 11px; height: 11px; border-width: 1.5px; }
+      .cal-dots-wrap { gap: 3px; }
+      .month-title { font-size: 18px; min-width: 140px; }
+      .inspector-item { flex-direction: column; align-items: flex-start; }
       .range-group { width: 100%; justify-content: space-between; }
-      .range-btn { flex: 1; text-align: center; padding: 7px 8px; }
-      .series-chips {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        padding-bottom: 4px;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-      }
-      .series-chips::-webkit-scrollbar { display: none; }
-      .series-chip { flex-shrink: 0; }
-      .chart-canvas-wrap.stock { height: 250px; }
-      .chart-canvas-wrap.mid { height: 245px; }
-      .chart-canvas-wrap.tall { height: 255px; }
-      .member-card { padding: 18px; }
-      .member-top { flex-direction: column; align-items: flex-start; gap: 8px; }
-      .terminal-bar { padding: 12px 14px; }
-      .terminal-body { padding: 16px 14px 20px; }
-      .filters-bar { gap: 10px; }
-      .filter-group {
+      .range-btn { flex: 1; }
+      .series-chips, .filter-group {
         width: 100%;
         flex-wrap: nowrap;
         overflow-x: auto;
@@ -1440,53 +1207,23 @@
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
       }
-      .filter-group::-webkit-scrollbar { display: none; }
-      .chip-btn { flex-shrink: 0; }
+      .series-chips::-webkit-scrollbar, .filter-group::-webkit-scrollbar { display: none; }
+      .series-chip, .chip-btn { flex-shrink: 0; }
       .search-input { width: 100%; min-width: 0; margin-left: 0; }
-      .commit-row {
-        grid-template-columns: 1fr;
-        gap: 10px;
-        padding: 12px 14px;
-      }
+      .commit-row { grid-template-columns: 1fr; }
       .hash-link { justify-self: start; }
-      .reveal { opacity: 1 !important; transform: none !important; }
-      .site-footer { padding: 22px 16px 36px; flex-direction: column; align-items: flex-start; }
       .hide-xs { display: none; }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
-      .reveal { opacity: 1; transform: none; }
-    }
-
-    /* ==========================================================================
-       PRINT / PDF EXPORT (Crisp Black-on-White Sheet)
-       ========================================================================== */
     @media print {
-      :root, [data-theme="dark"], [data-theme="light"] {
-        --bg-canvas: #ffffff;
-        --bg-card: #ffffff;
-        --bg-subtle: #f8f9fa;
-        --ink-white: #0a0a0a;
-        --ink-body: #1f2328;
-        --ink-muted: #59636e;
-        --ink-dim: #656d76;
-        --border-hairline: #d0d7de;
-        --border-subtle: #e5e7eb;
+      .announce-bar, .topbar, .mobile-subnav, .ambient-wash, .filters-bar, .range-group, .view-switcher, .month-nav, .site-footer {
+        display: none !important;
       }
-      body { background: #ffffff !important; color: #0a0a0a !important; }
-      .velvet-beam, .topbar, .mobile-subnav, .filters-bar, .range-group, .site-footer { display: none !important; }
-      .hero { padding: 16px 0 24px; }
-      .hero-grid { min-height: auto; grid-template-columns: 1.3fr 0.7fr; }
-      .logo-stage { width: 180px; height: 180px; }
-      .logo-3d-frame { width: 150px; height: 150px; box-shadow: none !important; }
-      .section-block { padding-top: 28px; }
-      .rs-card, .terminal-window, .kpi-grid, .commit-row { break-inside: avoid; }
-      .reveal { opacity: 1 !important; transform: none !important; }
-      .inline-bar-fill, .avatar-circle, .dot, .mini-dot {
+      body { background: #ffffff !important; }
+      .periwinkle-card, .monad-card, .cal-surface, .kpi-node, .commit-row {
+        break-inside: avoid;
+      }
+      .dot-swatch, .cal-dot-lg, .inline-bar-fill, .avatar-circle, .status-tag {
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
@@ -1494,9 +1231,18 @@
   </style>
 </head>
 <body>
-  <div class="velvet-beam" aria-hidden="true"></div>
+  <div class="ambient-wash" aria-hidden="true"></div>
 
   <div class="page-shell">
+    <!-- TOP ANNOUNCEMENT BAR (#000000) -->
+    <div class="announce-bar">
+      <span class="live-dot loading" id="liveDot"></span>
+      <span id="liveText">SINCRONIZANDO CON GITHUB...</span>
+      <span>·</span>
+      <span>AXLGA25/TESE-FOOD-APP</span>
+      <a href="https://github.com/AxlGA25/tese-food-app/releases/latest" target="_blank" rel="noopener" class="announce-pill" id="heroVersion">v1.4.0 ▸</a>
+    </div>
+
     <!-- NAVBAR -->
     <nav class="topbar" aria-label="Navegación principal">
       <div class="topbar-inner">
@@ -1510,242 +1256,198 @@
         </a>
 
         <div class="nav-center">
-          <a href="#analitica" class="nav-link">Analítica</a>
+          <a href="#calendario" class="nav-link">Calendario</a>
+          <a href="#analitica" class="nav-link">Gráficas</a>
           <a href="#contribuciones" class="nav-link">Tabla</a>
-          <a href="#equipo" class="nav-link">Equipo</a>
           <a href="#bitacora" class="nav-link">Bitácora</a>
         </div>
 
         <div class="nav-right">
-          <button type="button" class="nav-text-btn" id="btnThemeToggle" onclick="toggleTheme()" title="Cambiar tema">
-            <span id="themeIcon" aria-hidden="true">☀</span>
-            <span class="hide-xs" id="themeLabel">Claro</span>
-          </button>
-          <button type="button" class="nav-text-btn" onclick="loadFromGitHub(true)" title="Actualizar desde GitHub">
-            <span aria-hidden="true">↻</span>
+          <button type="button" class="btn btn-ghost sm" onclick="loadFromGitHub(true)" title="Actualizar desde GitHub">
+            <span>↻</span>
             <span class="hide-xs">Actualizar</span>
           </button>
-          <button type="button" class="btn-ghost" onclick="exportPdfClean()">
-            PDF
+          <button type="button" class="btn btn-blue sm" onclick="window.print()">
+            <span>PDF ▸</span>
           </button>
         </div>
       </div>
-      <div class="mobile-subnav" aria-label="Secciones rápidas">
-        <a href="#analitica">01. Analítica</a>
-        <a href="#contribuciones">02. Tabla</a>
-        <a href="#equipo">03. Equipo</a>
-        <a href="#bitacora">04. Bitácora</a>
+
+      <div class="mobile-subnav">
+        <a href="#calendario">Calendario</a>
+        <a href="#analitica">Gráficas</a>
+        <a href="#contribuciones">Tabla</a>
+        <a href="#bitacora">Bitácora</a>
       </div>
     </nav>
 
-    <!-- SPLIT HERO -->
+    <!-- HERO -->
     <header class="hero" id="inicio">
-      <div class="hero-grid">
-        <div class="hero-left">
-          <a
-            href="https://github.com/AxlGA25/tese-food-app/releases/latest"
-            target="_blank"
-            rel="noopener"
-            class="announce-pill"
-          >
-            <span class="live-dot loading" id="liveDot"></span>
-            <span id="liveText">Sincronizando con GitHub</span>
-            <span class="pill-version" id="heroVersion">v1.4.0</span>
-            <span style="color:var(--ink-dim);">›</span>
-          </a>
+      <div class="hero-logo-box">
+        <img
+          src="https://raw.githubusercontent.com/AxlGA25/tese-food-app/main/assets/logo_tesehambreado.png"
+          alt="Emblema oficial TESE Hambreados"
+          onerror="handleLogoFallback(this)"
+        />
+      </div>
 
-          <h1 class="hero-headline">Bitácora para<br />TESE Hambreados</h1>
+      <h1 class="hero-title">Bitácora y calendario de aportes en vivo</h1>
+      <p class="hero-sub">
+        Control de versiones conectado directo a GitHub para auditar las entregas diarias, semanales y mensuales del equipo de TESE Hambreados.
+      </p>
 
-          <p class="hero-subtitle">
-            Control de versiones y trazabilidad en tiempo real del proyecto escolar. Gráficas comparativas, volumen de código y registro verificable de cada integrante conectado directo a GitHub.
-          </p>
+      <div class="hero-actions">
+        <a href="#calendario" class="btn btn-blue">Ver calendario ▸</a>
+        <a href="https://github.com/AxlGA25/tese-food-app/releases/latest/download/TESE-Hambreados.apk" class="btn btn-ghost">Descargar APK</a>
+      </div>
 
-          <div class="hero-actions">
-            <a href="#analitica" class="btn-ghost lg">
-              <span>Ver analítica</span>
-              <span aria-hidden="true">›</span>
-            </a>
-            <a
-              href="https://github.com/AxlGA25/tese-food-app/releases/latest/download/TESE-Hambreados.apk"
-              class="text-link-chevron"
-            >
-              <span>Descargar APK</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-            </a>
-            <a
-              href="https://github.com/AxlGA25/tese-food-app"
-              target="_blank"
-              rel="noopener"
-              class="text-link-chevron"
-            >
-              <span>GitHub</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-            </a>
-          </div>
-
-          <div class="hero-meta-mono">
-            <span>repo: <span class="violet">AxlGA25/tese-food-app</span></span>
-            <span>·</span>
-            <span>corte: <span id="heroUpdated" style="color:var(--ink-body);">Sincronizando...</span></span>
-          </div>
+      <div class="kpi-grid">
+        <div class="kpi-node">
+          <span class="kpi-node-label">Commits auditados</span>
+          <div class="kpi-node-val" id="kpiCommits">105</div>
+          <div class="kpi-node-sub">Equipo vigente sin ruido</div>
         </div>
-
-        <!-- BIG PROMINENT LOGO SHOWCASE (3D Interactive Stage) -->
-        <div class="hero-right">
-          <div class="logo-stage" id="logoStage">
-            <div class="stage-ring outer" aria-hidden="true"></div>
-            <div class="stage-ring mid" aria-hidden="true"></div>
-            <div class="stage-glow" aria-hidden="true"></div>
-            <div class="logo-3d-frame" id="logo3dFrame">
-              <img
-                src="https://raw.githubusercontent.com/AxlGA25/tese-food-app/main/assets/logo_tesehambreado.png"
-                alt="Logo oficial TESE Hambreados"
-                onerror="handleLogoFallback(this)"
-              />
-            </div>
-          </div>
-          <div class="stage-caption">
-            <span>branch:</span>
-            <span class="accent">main</span>
-            <span>·</span>
-            <span>TESE Ingeniería</span>
-          </div>
+        <div class="kpi-node">
+          <span class="kpi-node-label">Líneas agregadas</span>
+          <div class="kpi-node-val" id="kpiLines">+59,800</div>
+          <div class="kpi-node-sub" id="kpiLinesSub">99.5% por Axel y Dana</div>
+        </div>
+        <div class="kpi-node">
+          <span class="kpi-node-label">Integrantes activos</span>
+          <div class="kpi-node-val">5</div>
+          <div class="kpi-node-sub">Auditados en curso</div>
+        </div>
+        <div class="kpi-node">
+          <span class="kpi-node-label">Release actual</span>
+          <div class="kpi-node-val" id="kpiVersion">v1.4.0</div>
+          <div class="kpi-node-sub" id="kpiLastCommitDate">Sincronizado vía GitHub</div>
         </div>
       </div>
     </header>
 
-    <!-- KPI HAIRLINE STRIP -->
-    <section class="kpi-strip" aria-label="Indicadores generales">
-      <div class="kpi-grid">
-        <div class="kpi-cell">
-          <div class="kpi-label">
-            <span class="mini-dot" style="background:var(--color-pulse-green);"></span>
-            <span>commits_auditados</span>
-          </div>
-          <div class="kpi-value" id="kpiCommits">105</div>
-          <div class="kpi-sub">Equipo vigente sin ruido temporal</div>
-        </div>
-
-        <div class="kpi-cell">
-          <div class="kpi-label">
-            <span class="mini-dot" style="background:var(--color-iris-violet);"></span>
-            <span>lineas_agregadas</span>
-          </div>
-          <div class="kpi-value" id="kpiLines">+59,800</div>
-          <div class="kpi-sub" id="kpiLinesSub">99.5% desarrollado por Axel y Dana</div>
-        </div>
-
-        <div class="kpi-cell">
-          <div class="kpi-label">
-            <span class="mini-dot" style="background:var(--color-signal-blue);"></span>
-            <span>integrantes_activos</span>
-          </div>
-          <div class="kpi-value">5</div>
-          <div class="kpi-sub">Miembros vigentes en repositorio</div>
-        </div>
-
-        <div class="kpi-cell">
-          <div class="kpi-label">
-            <span class="mini-dot" style="background:var(--color-amber);"></span>
-            <span>release_produccion</span>
-          </div>
-          <div class="kpi-value" id="kpiVersion">v1.4.0</div>
-          <div class="kpi-sub" id="kpiLastCommitDate">Actualización automática vía GitHub</div>
-        </div>
-      </div>
-    </section>
-
     <main class="container">
       <!-- ================================================================
-           1. ANALÍTICA Y GRÁFICAS
+           1. CALENDARIO (MES NORMAL + VISTA SEMANAL) EN TARJETA PERIWINKLE
            ================================================================ -->
-      <section class="section-block reveal" id="analitica">
+      <section class="section-block" id="calendario">
         <div class="section-head">
           <div>
-            <span class="section-kicker">// 01. analitica_en_vivo</span>
-            <h2 class="section-title">Participación y ritmo de entrega</h2>
+            <span class="section-kicker">01 / Seguimiento temporal</span>
+            <h2 class="section-title">Calendario de contribuciones</h2>
             <p class="section-sub">
-              Evolución acumulada del equipo, conteo de commits, reparto real de código y constancia semanal actualizados directo desde GitHub.
+              Alterna entre vista mensual (calendario completo) y vista semanal. Cada color identifica claramente a un integrante; toca cualquier día o semana para ver el detalle.
+            </p>
+          </div>
+          <span style="font-size:12px;color:var(--color-smoke);">CORTE: <strong id="heroUpdated" style="color:var(--color-off-black);">HOY</strong></span>
+        </div>
+
+        <div class="periwinkle-card">
+          <div class="cal-top-bar">
+            <div class="view-switcher" role="tablist" aria-label="Modo de calendario">
+              <button type="button" class="view-btn active" id="btnViewMonth" onclick="setCalendarMode('month')">Mes</button>
+              <button type="button" class="view-btn" id="btnViewWeek" onclick="setCalendarMode('week')">Semanal</button>
+            </div>
+
+            <div class="month-nav" id="monthNav">
+              <button type="button" class="month-arrow" onclick="shiftMonth(-1)" aria-label="Mes anterior">‹</button>
+              <div class="month-title" id="monthTitle">Diciembre 2026</div>
+              <button type="button" class="month-arrow" onclick="shiftMonth(1)" aria-label="Mes siguiente">›</button>
+            </div>
+          </div>
+
+          <!-- Leyenda de colores claros y distinguibles -->
+          <div class="cal-legend" id="calendarLegend"></div>
+
+          <!-- Superficie del calendario -->
+          <div class="cal-surface" id="calendarBody"></div>
+
+          <!-- Inspector del día o semana seleccionada -->
+          <div class="cal-inspector" id="calendarInspector"></div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           2. GRÁFICAS COMPARATIVAS
+           ================================================================ -->
+      <section class="section-block" id="analitica">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">02 / Analítica en vivo</span>
+            <h2 class="section-title">Gráficas de participación</h2>
+            <p class="section-sub">
+              Avance acumulado del equipo, commits totales por persona y porcentaje real de líneas de código.
             </p>
           </div>
         </div>
 
         <div class="charts-grid">
-          <div class="rs-card chart-box span-12">
+          <div class="monad-card span-12">
             <div class="stock-head">
               <div>
-                <div class="chart-title">Avance acumulado del equipo</div>
-                <div class="stock-figure">
+                <div class="card-serif-title">Avance acumulado del equipo</div>
+                <div style="display:flex;align-items:baseline;gap:10px;margin:4px 0;">
                   <span class="stock-num" id="stockTotal">0</span>
-                  <span class="stock-unit">commits</span>
-                  <span class="delta-pill flat" id="stockDelta">—</span>
+                  <span style="font-size:13px;color:var(--color-smoke);">COMMITS</span>
+                  <span id="stockDelta" class="status-tag high">—</span>
                 </div>
-                <div class="chart-subtitle" id="stockRangeText">Pasa el cursor sobre la gráfica para inspeccionar cada semana.</div>
+                <div class="card-sub" id="stockRangeText" style="margin-bottom:0;">Pasa el cursor para inspeccionar cada semana.</div>
               </div>
-              <div class="range-group" id="rangeGroup" role="group" aria-label="Rango de tiempo">
+              <div class="range-group" id="rangeGroup">
                 <button type="button" class="range-btn" data-range="4" aria-pressed="false">4 sem</button>
                 <button type="button" class="range-btn" data-range="8" aria-pressed="false">8 sem</button>
                 <button type="button" class="range-btn" data-range="all" aria-pressed="true">Todo</button>
               </div>
             </div>
-            <div class="series-chips" id="seriesChips" role="group" aria-label="Series visibles"></div>
+            <div class="series-chips" id="seriesChips"></div>
             <div class="chart-canvas-wrap stock">
-              <canvas id="stockChart" role="img" aria-label="Gráfica de commits acumulados por semana"></canvas>
+              <canvas id="stockChart"></canvas>
             </div>
           </div>
 
-          <div class="rs-card chart-box span-7">
-            <div class="chart-title">Commits totales por integrante</div>
-            <div class="chart-subtitle">Número acumulado de contribuciones registradas en el repositorio</div>
-            <div class="chart-canvas-wrap mid">
-              <canvas id="commitsBarChart" role="img" aria-label="Commits totales por integrante"></canvas>
+          <div class="monad-card span-7">
+            <div class="card-serif-title">Commits por integrante</div>
+            <div class="card-sub">Total acumulado registrado en la rama principal</div>
+            <div class="chart-canvas-wrap">
+              <canvas id="commitsBarChart"></canvas>
             </div>
           </div>
 
-          <div class="rs-card chart-box span-5">
-            <div class="chart-title">Volumen de código (Líneas ++)</div>
-            <div class="chart-subtitle">Porcentaje real de código escrito por cada integrante</div>
-            <div class="chart-canvas-wrap mid">
-              <canvas id="codeDoughnutChart" role="img" aria-label="Distribución de líneas de código"></canvas>
-            </div>
-          </div>
-
-          <div class="rs-card chart-box span-12">
-            <div class="chart-title">Actividad semanal por integrante</div>
-            <div class="chart-subtitle">Constancia de entregas semana a semana (se actualiza con cada push en main)</div>
-            <div class="chart-canvas-wrap tall">
-              <canvas id="weeklyActivityChart" role="img" aria-label="Commits semanales por integrante"></canvas>
+          <div class="monad-card span-5">
+            <div class="card-serif-title">Volumen de código (Líneas ++)</div>
+            <div class="card-sub">Distribución porcentual real</div>
+            <div class="chart-canvas-wrap">
+              <canvas id="codeDoughnutChart"></canvas>
             </div>
           </div>
         </div>
       </section>
 
       <!-- ================================================================
-           2. TABLA COMPARATIVA DE CONTRIBUCIONES
+           3. TABLA COMPARATIVA DE CONTRIBUCIONES
            ================================================================ -->
-      <section class="section-block reveal" id="contribuciones">
+      <section class="section-block" id="contribuciones">
         <div class="section-head">
           <div>
-            <span class="section-kicker">// 02. resumen_contribuciones</span>
+            <span class="section-kicker">03 / Resumen ejecutivo</span>
             <h2 class="section-title">Tabla comparativa</h2>
             <p class="section-sub">
-              Resumen directo de commits, líneas agregadas y eliminadas, fecha de última actividad y estado objetivo de participación.
+              Métricas directas de commits, líneas agregadas/eliminadas, última actividad y nivel de participación.
             </p>
           </div>
         </div>
 
-        <div class="rs-card table-card">
+        <div class="monad-card">
           <div class="table-wrap">
             <table class="contrib-table">
               <thead>
                 <tr>
-                  <th>integrante</th>
-                  <th>rol</th>
-                  <th>commits</th>
-                  <th>lineas ++ / --</th>
-                  <th>% codigo</th>
-                  <th>ultima_actividad</th>
-                  <th>estado</th>
+                  <th>Integrante</th>
+                  <th>Rol Principal</th>
+                  <th>Commits</th>
+                  <th>Líneas ++ / --</th>
+                  <th>% Código</th>
+                  <th>Última</th>
+                  <th>Nivel</th>
                 </tr>
               </thead>
               <tbody id="contribTableBody"></tbody>
@@ -1755,93 +1457,57 @@
       </section>
 
       <!-- ================================================================
-           3. DETALLE POR INTEGRANTE
-           ================================================================ -->
-      <section class="section-block reveal" id="equipo">
-        <div class="section-head">
-          <div>
-            <span class="section-kicker">// 03. equipo_activo</span>
-            <h2 class="section-title">Detalle por integrante</h2>
-            <p class="section-sub">
-              Selecciona cualquier tarjeta para filtrar la bitácora inferior y revisar únicamente las entregas de esa persona.
-            </p>
-          </div>
-        </div>
-
-        <div class="members-grid" id="membersGrid"></div>
-      </section>
-
-      <!-- ================================================================
-           4. BITÁCORA TERMINAL EN VIVO
+           4. BITÁCORA COMPLETA DE COMMITS
            ================================================================ -->
       <section class="section-block" id="bitacora">
         <div class="section-head">
           <div>
-            <span class="section-kicker">// 04. git_log --audit</span>
+            <span class="section-kicker">04 / Historial verificable</span>
             <h2 class="section-title">Bitácora cronológica</h2>
             <p class="section-sub">
-              Historial verificable de commits con enlace directo a la revisión exacta en GitHub.
+              Cada registro enlaza directamente al commit exacto en GitHub para verificar el código.
             </p>
           </div>
         </div>
 
-        <div class="terminal-window">
-          <div class="terminal-bar">
-            <div class="terminal-dots-wrap">
-              <div class="traffic-dots" aria-hidden="true">
-                <span></span><span></span><span></span>
-              </div>
-              <span class="terminal-path">
-                github.com/<span class="accent">AxlGA25/tese-food-app</span>/commits/main
-              </span>
+        <div class="monad-card">
+          <div class="filters-bar">
+            <div class="filter-group" id="authorFilters"></div>
+            <div class="filter-group" id="typeFilters">
+              <button type="button" class="chip-btn active" data-type="all">Todos</button>
+              <button type="button" class="chip-btn" data-type="codigo">Código</button>
+              <button type="button" class="chip-btn" data-type="docs">Docs</button>
+              <button type="button" class="chip-btn" data-type="recursos">Recursos</button>
+              <button type="button" class="chip-btn" data-type="ops">Git/Test</button>
             </div>
-            <span class="mono" style="color:var(--ink-dim);" id="commitCountText">Cargando registros...</span>
+            <input type="text" id="searchInput" class="search-input" placeholder="Buscar mensaje, hash o fecha..." />
           </div>
 
-          <div class="terminal-body">
-            <div class="filters-bar">
-              <div class="filter-group" id="authorFilters"></div>
-              <div class="filter-group" id="typeFilters">
-                <span class="filter-label">tipo:</span>
-                <button type="button" class="chip-btn active" data-type="all">todos</button>
-                <button type="button" class="chip-btn" data-type="codigo">código</button>
-                <button type="button" class="chip-btn" data-type="docs">docs</button>
-                <button type="button" class="chip-btn" data-type="recursos">recursos</button>
-                <button type="button" class="chip-btn" data-type="ops">git/test</button>
-              </div>
-              <input type="text" id="searchInput" class="search-input" placeholder="filtrar mensaje, hash o fecha..." />
+          <div style="font-size:12px;color:var(--color-smoke);margin-bottom:16px;" id="commitCountText">Cargando registros...</div>
+          <div id="timelineContainer"></div>
+
+          <div class="footer-sign">
+            <div>
+              Líder de Proyecto &amp; Arquitectura
+              <div class="sign-line">Axel Guerrero Alonso (@AxlGA25)</div>
+              <div>Ingeniería en Sistemas / Computación — TESE</div>
             </div>
-
-            <div id="timelineContainer"></div>
-
-            <div class="audit-note">
-              <strong>Transparencia técnica:</strong> Este panel consulta en tiempo real la API oficial de GitHub (<code>AxlGA25/tese-food-app</code>) sin requerir bases de datos intermedias. Cada nuevo commit en <code>main</code> aparece automáticamente al recargar. Se omiten archivos temporales de inicialización de carpetas y exintegrantes dados de baja definitiva del equipo.
-            </div>
-
-            <div class="footer-sign">
-              <div>
-                Líder de Proyecto &amp; Arquitectura
-                <div class="sign-line">Axel Guerrero Alonso <span class="handle-violet">@AxlGA25</span></div>
-                <div>Ingeniería en Sistemas / Computación — TESE</div>
-              </div>
-              <div>
-                Co-Desarrollo &amp; Documentación
-                <div class="sign-line">Dana Patricia Calderón García <span class="handle-violet">@danapati3722</span></div>
-                <div>UI/UX &amp; Co-Desarrolladora Flutter — TESE</div>
-              </div>
+            <div>
+              Co-Desarrollo &amp; Documentación
+              <div class="sign-line">Dana Patricia Calderón García (@danapati3722)</div>
+              <div>UI/UX &amp; Co-Desarrolladora Flutter — TESE</div>
             </div>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- MINIMAL RESEND FOOTER -->
     <footer class="site-footer">
-      <span class="mono">TESE Hambreados · Tecnológico de Estudios Superiores de Ecatepec</span>
+      <span>TESE HAMBREADOS · TECNOLÓGICO DE ESTUDIOS SUPERIORES DE ECATEPEC</span>
       <div class="footer-links">
-        <a href="https://github.com/AxlGA25/tese-food-app" target="_blank" rel="noopener">Repositorio</a>
-        <a href="https://github.com/AxlGA25/tese-food-app/releases/latest" target="_blank" rel="noopener">Releases</a>
-        <a href="https://github.com/AxlGA25/tese-food-app/releases/latest/download/TESE-Hambreados.apk">APK Android</a>
+        <a href="https://github.com/AxlGA25/tese-food-app" target="_blank" rel="noopener">GitHub →</a>
+        <a href="https://github.com/AxlGA25/tese-food-app/releases/latest" target="_blank" rel="noopener">Releases →</a>
+        <a href="https://github.com/AxlGA25/tese-food-app/releases/latest/download/TESE-Hambreados.apk">APK →</a>
       </div>
     </footer>
   </div>
@@ -1860,57 +1526,52 @@
       } else {
         img.onerror = null;
         img.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(
-          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" rx="16" fill="#0b0e14" stroke="#292d30" stroke-width="2"/><text x="40" y="48" text-anchor="middle" font-size="26" font-family="Georgia,serif" fill="#ffffff">TH</text></svg>'
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" rx="18" fill="#242424"/><text x="40" y="48" text-anchor="middle" font-size="26" font-family="Georgia,serif" fill="#f6f3f1">TH</text></svg>'
         );
       }
     }
 
-    // Colores de datos tomados directamente del sistema Resend
+    // Colores VIVOS y de alto contraste para distinguir al instante a cada integrante
     const MEMBER_PROFILES = {
       'axlga25': {
         id: 'AxlGA25',
         name: 'Axel Guerrero Alonso',
-        shortName: 'Axel Guerrero',
-        initials: 'AG',
-        color: '#3ad389',
-        role: 'Líder de Proyecto · Full-Stack Flutter, Firebase & Git',
-        summary: 'Arquitectura completa de la app, Firebase Auth/Firestore, KDS, Gachapón HD (47 patitos), Onboarding con regalo, supervisión Admin, releases (v0.0.3–v1.4.0) y reportes semanales.'
+        shortName: 'Axel',
+        initials: 'A',
+        color: '#2b59d1', // Azul Rey
+        role: 'Líder de Proyecto · Full-Stack Flutter, Firebase & Git'
       },
       'danapati3722': {
         id: 'danapati3722',
         name: 'Dana Patricia Calderón García',
-        shortName: 'Dana Calderón',
-        initials: 'DC',
-        color: '#9281f7',
-        role: 'Co-Desarrolladora Flutter · UI/UX & Documentación',
-        summary: 'Rediseño pastel (v1.1.0), Panel Admin, QR 1-dispositivo, Corte de Caja, Buzón de Quejas (v1.2.0), Cajas de Suministros Gachapón (v1.3.2), ícono oficial y documentación.'
+        shortName: 'Dana',
+        initials: 'D',
+        color: '#d93870', // Magenta Fuerte
+        role: 'Co-Desarrolladora Flutter · UI/UX & Documentación'
       },
       'alanaprado11': {
         id: 'AlanAPrado11',
         name: 'Alan Andrés Prado Bravo',
-        shortName: 'Alan Prado',
-        initials: 'AP',
-        color: '#3b9eff',
-        role: 'Módulo Web de Privacidad · Catálogo & Modelo de Producto',
-        summary: 'Implementó modelo_producto.dart con descuentos, aportó 15 imágenes de platillos y desarrolló la estructura HTML y el reporte del portal de privacidad.'
+        shortName: 'Alan',
+        initials: 'Al',
+        color: '#0f9d58', // Verde Esmeralda
+        role: 'Módulo Web de Privacidad · Catálogo & Modelo de Producto'
       },
       'antoniofloresgodinez': {
         id: 'antoniofloresgodinez',
         name: 'Antonio Flores Godínez',
-        shortName: 'Antonio Flores',
-        initials: 'AF',
-        color: '#ffca16',
-        role: 'Documentación y Cargas Web',
-        summary: 'Aportes puntuales vía interfaz web de GitHub (archivos .md y cargas documentales). Sin código integrado en los módulos de la aplicación Flutter.'
+        shortName: 'Antonio',
+        initials: 'An',
+        color: '#e67c00', // Naranja Vivo
+        role: 'Documentación y Cargas Web'
       },
       'cristianortega212002-crypto': {
         id: 'cristianortega212002-crypto',
         name: 'Cristian Ortega Cruz',
-        shortName: 'Cristian Ortega',
-        initials: 'CO',
-        color: '#ff9592',
-        role: 'Documentación y Cargas Web',
-        summary: 'Cargas documentales vía interfaz web (Add files via upload) concentradas al final de noviembre. Sin código aportado en Flutter.'
+        shortName: 'Cristian',
+        initials: 'C',
+        color: '#7c3aed', // Violeta Fuerte
+        role: 'Documentación y Cargas Web'
       }
     };
 
@@ -1920,17 +1581,6 @@
       'alanaprado11': { commits: 7, additions: 271, deletions: 0, lastDate: '2026-12-06' },
       'antoniofloresgodinez': { commits: 8, additions: 3, deletions: 1, lastDate: '2026-11-25' },
       'cristianortega212002-crypto': { commits: 7, additions: 1, deletions: 0, lastDate: '2026-11-29' }
-    };
-
-    const FALLBACK_WEEKLY = {
-      labels: ['Sep 7', 'Sep 14', 'Sep 21', 'Oct 5', 'Oct 19', 'Nov 2', 'Nov 9', 'Nov 16', 'Nov 23', 'Nov 30'],
-      series: {
-        'axlga25': [6, 6, 4, 18, 2, 2, 8, 2, 6, 7],
-        'danapati3722': [8, 0, 0, 0, 4, 0, 4, 1, 1, 4],
-        'alanaprado11': [0, 0, 0, 0, 0, 2, 0, 1, 2, 2],
-        'antoniofloresgodinez': [0, 0, 0, 0, 0, 0, 5, 0, 3, 0],
-        'cristianortega212002-crypto': [0, 0, 0, 0, 0, 0, 0, 0, 7, 0]
-      }
     };
 
     const FALLBACK_COMMITS = [
@@ -1970,104 +1620,36 @@
       { sha: '3f8a973', authorKey: 'danapati3722', dateIso: '2026-10-19T18:00:00Z', message: 'Update README.md' }
     ];
 
-    const TYPE_META = {
-      codigo: { label: 'código', dot: '#3ad389' },
-      docs: { label: 'docs', dot: '#3b9eff' },
-      recursos: { label: 'recursos', dot: '#ffca16' },
-      ops: { label: 'git/test', dot: '#a1a4a5' }
-    };
+    const DAY_NAMES = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
+    const MONTH_NAMES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
 
     let currentMembers = [];
     let currentCommits = [];
-    let currentWeekly = FALLBACK_WEEKLY;
+    let currentWeekly = { labels: [], series: {} };
     let avatarMap = {};
+
+    // Estado del Calendario (Mes / Semanal)
+    let calendarMode = 'month'; // 'month' | 'week'
+    let calYear = 2026;
+    let calMonth = 11; // 0-indexed -> 11 = Diciembre
+    let calendarAuthor = 'all';
+    let selectedDayKey = '2026-12-06';
+    let selectedWeekKey = null;
+
+    // Bitácora
     let selectedAuthor = 'all';
     let selectedType = 'all';
     let searchTerm = '';
 
+    // Gráficas
     let stockChartInst = null;
     let barChartInst = null;
     let doughnutChartInst = null;
-    let weeklyChartInst = null;
-
     let stockRange = 'all';
     let stockView = null;
     let stockLeaveBound = false;
     const stockHidden = new Set();
 
-    // ========================================================================
-    // THEME & PDF EXPORT
-    // ========================================================================
-    function isDark() {
-      return document.documentElement.getAttribute('data-theme') !== 'light';
-    }
-
-    function applyThemeUI(mode) {
-      document.documentElement.setAttribute('data-theme', mode);
-      document.getElementById('themeIcon').textContent = mode === 'dark' ? '☀' : '☾';
-      document.getElementById('themeLabel').textContent = mode === 'dark' ? 'Claro' : 'Oscuro';
-    }
-
-    function toggleTheme() {
-      const next = isDark() ? 'light' : 'dark';
-      applyThemeUI(next);
-      try { localStorage.setItem('tese_resend_theme', next); } catch (_) {}
-      renderCharts(false);
-    }
-
-    function exportPdfClean() {
-      const prev = document.documentElement.getAttribute('data-theme');
-      if (prev !== 'light') {
-        applyThemeUI('light');
-        renderCharts(false);
-      }
-      setTimeout(() => {
-        window.print();
-        if (prev !== 'light') {
-          applyThemeUI(prev);
-          renderCharts(false);
-        }
-      }, 150);
-    }
-
-    function getChartPalette() {
-      if (isDark()) {
-        return {
-          ink: '#ffffff',
-          body: '#f0f0f0',
-          muted: '#a1a4a5',
-          grid: '#181a1d',
-          border: '#292d30',
-          track: '#111316',
-          teamLine: '#ffffff',
-          teamGradTop: 'rgba(255, 255, 255, 0.14)',
-          teamGradBot: 'rgba(255, 255, 255, 0.0)',
-          tooltipBg: '#090a0d',
-          tooltipBorder: '#292d30',
-          crosshair: '#464a4d',
-          pointCenter: '#000000'
-        };
-      }
-      return {
-        ink: '#0a0a0a',
-        body: '#1f2328',
-        muted: '#59636e',
-        grid: '#eaeef2',
-        border: '#d8dee4',
-        track: '#f3f4f6',
-        teamLine: '#0a0a0a',
-        teamGradTop: 'rgba(10, 10, 10, 0.10)',
-        teamGradBot: 'rgba(10, 10, 10, 0.0)',
-        tooltipBg: '#ffffff',
-        tooltipBorder: '#d0d7de',
-        crosshair: '#8c959f',
-        pointCenter: '#ffffff'
-      };
-    }
-
-    // ========================================================================
-    // HELPERS
-    // ========================================================================
     function escapeHtml(str) {
       return String(str)
         .replace(/&/g, '&amp;')
@@ -2080,10 +1662,8 @@
       const login = (commitObj.author && commitObj.author.login) ? commitObj.author.login.toLowerCase() : '';
       if (login && MEMBER_PROFILES[login]) return login;
       if (login && EXCLUDED_USERS.has(login)) return null;
-
       const rawName = ((commitObj.commit && commitObj.commit.author && commitObj.commit.author.name) || '').toLowerCase();
       const rawEmail = ((commitObj.commit && commitObj.commit.author && commitObj.commit.author.email) || '').toLowerCase();
-
       if (rawName.includes('marco') || rawEmail.includes('marco')) return null;
       if (rawName.includes('axel') || rawName.includes('axl') || rawEmail.includes('axel')) return 'axlga25';
       if (rawName.includes('dana') || rawEmail.includes('dana')) return 'danapati3722';
@@ -2102,32 +1682,35 @@
     }
 
     function getStatusForMember(m) {
-      if (m.additions >= 5000 || m.commits >= 20) return { label: 'sobresaliente', dot: '#3ad389' };
-      if (m.additions >= 100) return { label: 'parcial', dot: '#3b9eff' };
-      return { label: 'sin_codigo', dot: '#ff9592' };
+      if (m.additions >= 5000 || m.commits >= 20) return { label: 'Sobresaliente', cls: 'high' };
+      if (m.additions >= 100) return { label: 'Parcial', cls: 'mid' };
+      return { label: 'Sin código', cls: 'low' };
+    }
+
+    function toIsoDate(d) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function getMondayDate(dateObj) {
+      const d = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+      const day = d.getDay();
+      const diff = day === 0 ? -6 : 1 - day;
+      d.setDate(d.getDate() + diff);
+      return d;
     }
 
     function formatDateEs(isoStr) {
       if (!isoStr) return 'Sin registro';
-      const d = new Date(isoStr);
+      const d = new Date(isoStr.length === 10 ? isoStr + 'T12:00:00' : isoStr);
       if (isNaN(d.getTime())) return isoStr;
       return d.toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' });
     }
 
     function formatShortDate(isoStr) {
       if (!isoStr) return '—';
-      const d = new Date(isoStr);
+      const d = new Date(isoStr.length === 10 ? isoStr + 'T12:00:00' : isoStr);
       if (isNaN(d.getTime())) return isoStr;
       return d.toLocaleDateString('es-MX', { day: '2-digit', month: 'short', year: 'numeric' });
-    }
-
-    function getWeekStartKey(dateObj) {
-      const d = new Date(dateObj);
-      const day = d.getDay();
-      const diff = d.getDate() - day + (day === 0 ? -6 : 1);
-      d.setDate(diff);
-      d.setHours(0, 0, 0, 0);
-      return d.toISOString().slice(0, 10);
     }
 
     function formatWeekLabel(isoMonday) {
@@ -2135,31 +1718,13 @@
       return d.toLocaleDateString('es-MX', { day: 'numeric', month: 'short' });
     }
 
-    function avatarHtml(m, sizeClass = '') {
+    function avatarHtml(m) {
       const url = avatarMap[m.key] || `https://github.com/${m.id}.png?size=120`;
       return `
-        <div class="avatar-circle ${sizeClass}" style="background:${m.color}">
+        <div class="avatar-circle" style="background:${m.color}">
           <img src="${url}" alt="${escapeHtml(m.name)}" loading="lazy" onerror="this.remove()" />
           <span>${m.initials}</span>
         </div>`;
-    }
-
-    function animateCounter(el, target, prefix = '') {
-      if (!el) return;
-      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduce) {
-        el.textContent = prefix + target.toLocaleString('es-MX');
-        return;
-      }
-      const duration = 680;
-      const t0 = performance.now();
-      function step(now) {
-        const p = Math.min((now - t0) / duration, 1);
-        const eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = prefix + Math.round(target * eased).toLocaleString('es-MX');
-        if (p < 1) requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
     }
 
     function buildMembersFromStats(statsMap) {
@@ -2177,7 +1742,7 @@
           lastDate: s.lastDate,
           codeShare: share,
           statusLabel: st.label,
-          statusDot: st.dot
+          statusCls: st.cls
         };
       }).sort((a, b) => b.additions - a.additions || b.commits - a.commits);
     }
@@ -2190,126 +1755,305 @@
       for (const c of commitsList) {
         const d = new Date(c.dateIso);
         if (isNaN(d.getTime())) continue;
-        const wk = getWeekStartKey(d);
+        const wk = toIsoDate(getMondayDate(d));
         weekSet.add(wk);
         counts[c.authorKey][wk] = (counts[c.authorKey][wk] || 0) + 1;
       }
 
       const sortedWeeks = Array.from(weekSet).sort().slice(-12);
-      if (sortedWeeks.length < 3) return FALLBACK_WEEKLY;
-
       const series = {};
       Object.keys(MEMBER_PROFILES).forEach(k => {
         series[k] = sortedWeeks.map(wk => counts[k][wk] || 0);
       });
-      return { labels: sortedWeeks.map(formatWeekLabel), series };
+      return { labels: sortedWeeks.map(formatWeekLabel), series, keys: sortedWeeks };
     }
 
-    function renderKPIs(animate = false) {
+    // ========================================================================
+    // CALENDARIO INTERACTIVO (MES NORMAL + VISTA SEMANAL)
+    // ========================================================================
+    function setCalendarMode(mode) {
+      calendarMode = mode;
+      document.getElementById('btnViewMonth').classList.toggle('active', mode === 'month');
+      document.getElementById('btnViewWeek').classList.toggle('active', mode === 'week');
+      document.getElementById('monthNav').style.display = (mode === 'month') ? 'inline-flex' : 'none';
+      renderCalendar();
+    }
+
+    function shiftMonth(delta) {
+      calMonth += delta;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderCalendar();
+    }
+
+    function renderCalendarLegend() {
+      const wrap = document.getElementById('calendarLegend');
+      const allBtn = `<button type="button" class="legend-pill ${calendarAuthor === 'all' ? 'active' : ''}" data-cal-author="all">TODOS</button>`;
+      const items = currentMembers.map(m => `
+        <button type="button" class="legend-pill ${calendarAuthor === m.key ? 'active' : ''}" data-cal-author="${m.key}">
+          <span class="dot-swatch" style="background:${m.color}"></span>
+          <span>${escapeHtml(m.shortName.toUpperCase())}</span>
+        </button>`).join('');
+      wrap.innerHTML = allBtn + items;
+
+      wrap.querySelectorAll('.legend-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          calendarAuthor = btn.getAttribute('data-cal-author');
+          renderCalendarLegend();
+          renderCalendar();
+        });
+      });
+    }
+
+    function renderCalendar() {
+      document.getElementById('monthTitle').textContent = `${MONTH_NAMES[calMonth]} ${calYear}`;
+      if (calendarMode === 'month') {
+        renderMonthCalendar();
+      } else {
+        renderWeekCalendar();
+      }
+    }
+
+    function getFilteredCalCommits() {
+      return currentCommits.filter(c => calendarAuthor === 'all' || c.authorKey === calendarAuthor);
+    }
+
+    function renderMonthCalendar() {
+      const body = document.getElementById('calendarBody');
+      const mapByKey = Object.fromEntries(currentMembers.map(m => [m.key, m]));
+      const filtered = getFilteredCalCommits();
+
+      // Agrupar commits por YYYY-MM-DD
+      const byDay = new Map();
+      for (const c of filtered) {
+        const d = new Date(c.dateIso);
+        if (isNaN(d.getTime())) continue;
+        const key = toIsoDate(d);
+        if (!byDay.has(key)) byDay.set(key, []);
+        byDay.get(key).push(c);
+      }
+
+      const firstOfMonth = new Date(calYear, calMonth, 1);
+      const startOffset = (firstOfMonth.getDay() + 6) % 7; // Lunes = 0
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const totalCells = Math.ceil((startOffset + daysInMonth) / 7) * 7;
+
+      let cellsHtml = '';
+      for (let i = 0; i < totalCells; i++) {
+        const dayNum = i - startOffset + 1;
+        if (dayNum < 1 || dayNum > daysInMonth) {
+          cellsHtml += `<div class="cal-day other-month"></div>`;
+          continue;
+        }
+        const dateObj = new Date(calYear, calMonth, dayNum);
+        const dayKey = toIsoDate(dateObj);
+        const dayCommits = byDay.get(dayKey) || [];
+        const isSelected = dayKey === selectedDayKey;
+
+        // Mostrar un puntito grande y claro por cada integrante único o commit del día (hasta 6)
+        const dotsHtml = dayCommits.slice(0, 6).map(c => {
+          const m = mapByKey[c.authorKey];
+          return `<span class="cal-dot-lg" style="background:${m ? m.color : '#242424'}" title="${escapeHtml(m ? m.name : '')}: ${escapeHtml(c.message.split('\n')[0])}"></span>`;
+        }).join('');
+
+        cellsHtml += `
+          <div class="cal-day ${isSelected ? 'selected' : ''}" data-day="${dayKey}">
+            <div class="cal-day-top">
+              <span class="cal-day-num">${dayNum}</span>
+              ${dayCommits.length > 0 ? `<span class="cal-day-count">${dayCommits.length}</span>` : ''}
+            </div>
+            <div class="cal-dots-wrap">${dotsHtml}</div>
+          </div>`;
+      }
+
+      body.innerHTML = `
+        <div class="cal-weekdays">
+          ${DAY_NAMES.map(d => `<div>${d}</div>`).join('')}
+        </div>
+        <div class="cal-month-grid">${cellsHtml}</div>
+      `;
+
+      body.querySelectorAll('.cal-day[data-day]').forEach(cell => {
+        cell.addEventListener('click', () => {
+          selectedDayKey = cell.getAttribute('data-day');
+          renderMonthCalendar();
+        });
+      });
+
+      renderInspectorForCommits(
+        `Aportes del ${formatDateEs(selectedDayKey)}`,
+        byDay.get(selectedDayKey) || []
+      );
+    }
+
+    function renderWeekCalendar() {
+      const body = document.getElementById('calendarBody');
+      const mapByKey = Object.fromEntries(currentMembers.map(m => [m.key, m]));
+      const filtered = getFilteredCalCommits();
+
+      const weekMap = new Map();
+      for (const c of filtered) {
+        const d = new Date(c.dateIso);
+        if (isNaN(d.getTime())) continue;
+        const monday = getMondayDate(d);
+        const wkKey = toIsoDate(monday);
+        if (!weekMap.has(wkKey)) weekMap.set(wkKey, { wkKey, monday, commits: [] });
+        weekMap.get(wkKey).commits.push(c);
+      }
+
+      const weeks = Array.from(weekMap.values()).sort((a, b) => b.wkKey.localeCompare(a.wkKey));
+      if (weeks.length === 0) {
+        body.innerHTML = `<div class="empty-state">No hay aportes para este filtro.</div>`;
+        renderInspectorForCommits('Detalle semanal', []);
+        return;
+      }
+
+      if (!selectedWeekKey || !weekMap.has(selectedWeekKey)) {
+        selectedWeekKey = weeks[0].wkKey;
+      }
+
+      body.innerHTML = `<div class="week-list">${weeks.map((w, idx) => {
+        const sunday = new Date(w.monday);
+        sunday.setDate(sunday.getDate() + 6);
+        const rango = `${w.monday.toLocaleDateString('es-MX', { day: 'numeric', month: 'short' })} – ${sunday.toLocaleDateString('es-MX', { day: 'numeric', month: 'short' })}`;
+        const isSel = w.wkKey === selectedWeekKey;
+
+        const byDay = Array.from({ length: 7 }, () => []);
+        for (const c of w.commits) {
+          const d = new Date(c.dateIso);
+          byDay[(d.getDay() + 6) % 7].push(c);
+        }
+
+        const daysHtml = byDay.map((dc, dIdx) => {
+          const dt = new Date(w.monday);
+          dt.setDate(dt.getDate() + dIdx);
+          const dots = dc.slice(0, 6).map(c => {
+            const m = mapByKey[c.authorKey];
+            return `<span class="cal-dot-lg" style="background:${m ? m.color : '#242424'}" title="${escapeHtml(m ? m.name : '')}"></span>`;
+          }).join('');
+          return `
+            <div class="week-day-box ${dc.length > 0 ? 'has-data' : ''}">
+              <div class="week-day-lbl">${DAY_NAMES[dIdx]} <strong>${dt.getDate()}</strong></div>
+              <div class="cal-dots-wrap" style="justify-content:center;">${dots}</div>
+            </div>`;
+        }).join('');
+
+        return `
+          <div class="week-row ${isSel ? 'selected' : ''}" data-week="${w.wkKey}">
+            <div class="week-row-head">
+              <div>
+                <span class="week-row-title">Semana ${weeks.length - idx}</span>
+                <span style="font-size:12.5px;color:var(--color-smoke);margin-left:10px;">${rango}</span>
+              </div>
+              <span class="week-row-badge">${w.commits.length} aporte${w.commits.length === 1 ? '' : 's'}</span>
+            </div>
+            <div class="week-days-strip">${daysHtml}</div>
+          </div>`;
+      }).join('')}</div>`;
+
+      body.querySelectorAll('.week-row').forEach(row => {
+        row.addEventListener('click', () => {
+          selectedWeekKey = row.getAttribute('data-week');
+          renderWeekCalendar();
+        });
+      });
+
+      const activeWeek = weekMap.get(selectedWeekKey);
+      const sunday = new Date(activeWeek.monday);
+      sunday.setDate(sunday.getDate() + 6);
+      const rangoActivo = `${activeWeek.monday.toLocaleDateString('es-MX', { day: 'numeric', month: 'long' })} al ${sunday.toLocaleDateString('es-MX', { day: 'numeric', month: 'long' })}`;
+      renderInspectorForCommits(`Semana del ${rangoActivo}`, activeWeek.commits);
+    }
+
+    function renderInspectorForCommits(title, commitsList) {
+      const inspector = document.getElementById('calendarInspector');
+      const mapByKey = Object.fromEntries(currentMembers.map(m => [m.key, m]));
+
+      if (!commitsList || commitsList.length === 0) {
+        inspector.innerHTML = `
+          <div class="inspector-head">
+            <div class="inspector-title">${escapeHtml(title)}</div>
+            <span style="font-size:12px;color:var(--color-smoke);">0 REGISTROS</span>
+          </div>
+          <div class="empty-state" style="padding:14px;">Sin commits registrados en esta fecha. Toca cualquier día con puntitos de color para ver sus entregas.</div>
+        `;
+        return;
+      }
+
+      const counts = {};
+      for (const c of commitsList) counts[c.authorKey] = (counts[c.authorKey] || 0) + 1;
+
+      const pillsHtml = Object.entries(counts)
+        .sort((a, b) => b[1] - a[1])
+        .map(([k, cnt]) => {
+          const m = mapByKey[k];
+          return `
+            <span class="inspector-pill">
+              <span class="dot-swatch" style="background:${m.color}"></span>
+              <strong>${escapeHtml(m.shortName)}</strong>
+              <span style="color:var(--color-smoke);">${cnt} commit${cnt === 1 ? '' : 's'}</span>
+            </span>`;
+        }).join('');
+
+      const listHtml = commitsList.map(c => {
+        const m = mapByKey[c.authorKey];
+        const firstLine = c.message.split('\n')[0];
+        const url = `https://github.com/${REPO_OWNER}/${REPO_NAME}/commit/${c.sha}`;
+        return `
+          <div class="inspector-item">
+            <div class="inspector-item-left">
+              <span class="dot-swatch" style="background:${m.color}"></span>
+              <div>
+                <div class="inspector-msg">${escapeHtml(firstLine)}</div>
+                <div class="inspector-meta">${escapeHtml(m.name)} (@${escapeHtml(m.id)}) · ${formatShortDate(c.dateIso)}</div>
+              </div>
+            </div>
+            <a class="hash-link" href="${url}" target="_blank" rel="noopener">${c.sha.slice(0, 7)} →</a>
+          </div>`;
+      }).join('');
+
+      inspector.innerHTML = `
+        <div class="inspector-head">
+          <div class="inspector-title">${escapeHtml(title)}</div>
+          <span style="font-size:12px;color:var(--color-smoke);">${commitsList.length} COMMIT(S)</span>
+        </div>
+        <div class="inspector-pills">${pillsHtml}</div>
+        <div class="inspector-list">${listHtml}</div>
+      `;
+    }
+
+    // ========================================================================
+    // KPIs & GRÁFICAS
+    // ========================================================================
+    function renderKPIs() {
       const totalCommits = currentMembers.reduce((s, m) => s + m.commits, 0);
       const totalAdd = currentMembers.reduce((s, m) => s + m.additions, 0);
       const topTwoAdd = currentMembers.slice(0, 2).reduce((s, m) => s + m.additions, 0);
       const topTwoPct = totalAdd > 0 ? ((topTwoAdd / totalAdd) * 100).toFixed(1) : '0.0';
 
-      if (animate) {
-        animateCounter(document.getElementById('kpiCommits'), totalCommits);
-        animateCounter(document.getElementById('kpiLines'), totalAdd, '+');
-      } else {
-        document.getElementById('kpiCommits').textContent = totalCommits.toLocaleString('es-MX');
-        document.getElementById('kpiLines').textContent = `+${totalAdd.toLocaleString('es-MX')}`;
-      }
-
-      document.getElementById('kpiLinesSub').textContent = `${topTwoPct}% desarrollado por Axel y Dana`;
+      document.getElementById('kpiCommits').textContent = totalCommits.toLocaleString('es-MX');
+      document.getElementById('kpiLines').textContent = `+${totalAdd.toLocaleString('es-MX')}`;
+      document.getElementById('kpiLinesSub').textContent = `${topTwoPct}% por Axel y Dana`;
       if (currentCommits.length > 0) {
         document.getElementById('kpiLastCommitDate').textContent =
           `Último commit: ${formatShortDate(currentCommits[0].dateIso)}`;
       }
     }
 
-    // ========================================================================
-    // CHART.JS RENDERING (Resend Black Velvet Palette)
-    // ========================================================================
-    const crosshairPlugin = {
-      id: 'crosshair',
-      afterDatasetsDraw(chart) {
-        const tip = chart.tooltip;
-        if (!tip || !tip.getActiveElements().length) return;
-        const x = tip.getActiveElements()[0].element.x;
-        const { top, bottom } = chart.chartArea;
-        const pal = getChartPalette();
-        const c = chart.ctx;
-        c.save();
-        c.beginPath();
-        c.setLineDash([3, 3]);
-        c.moveTo(x, top);
-        c.lineTo(x, bottom);
-        c.lineWidth = 1;
-        c.strokeStyle = pal.crosshair;
-        c.stroke();
-        c.restore();
-      }
-    };
-
     const barValuePlugin = {
       id: 'barValue',
       afterDatasetsDraw(chart) {
         const meta = chart.getDatasetMeta(0);
         const values = chart.data.datasets[0].data;
-        const pal = getChartPalette();
         const c = chart.ctx;
         c.save();
-        c.font = "500 12px 'JetBrains Mono', monospace";
-        c.fillStyle = pal.ink;
+        c.font = "500 12px 'IBM Plex Mono', monospace";
+        c.fillStyle = '#242424';
         c.textBaseline = 'middle';
         meta.data.forEach((bar, i) => c.fillText(String(values[i]), bar.x + 10, bar.y));
         c.restore();
       }
     };
-
-    const doughnutCenterPlugin = {
-      id: 'doughnutCenter',
-      afterDraw(chart) {
-        const area = chart.chartArea;
-        if (!area) return;
-        const pal = getChartPalette();
-        const total = chart.data.datasets[0].data.reduce((a, b) => a + b, 0);
-        const cx = (area.left + area.right) / 2;
-        const cy = (area.top + area.bottom) / 2;
-        const c = chart.ctx;
-        c.save();
-        c.textAlign = 'center';
-        c.textBaseline = 'middle';
-        c.fillStyle = pal.ink;
-        c.font = "500 22px 'JetBrains Mono', monospace";
-        c.fillText('+' + total.toLocaleString('es-MX'), cx, cy - 8);
-        c.fillStyle = pal.muted;
-        c.font = "400 11.5px Inter, sans-serif";
-        c.fillText('líneas agregadas', cx, cy + 14);
-        c.restore();
-      }
-    };
-
-    function applyChartDefaults() {
-      const pal = getChartPalette();
-      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      Chart.defaults.font.family = "'Inter', -apple-system, sans-serif";
-      Chart.defaults.font.size = 12;
-      Chart.defaults.color = pal.muted;
-      Chart.defaults.animation.duration = reduceMotion ? 0 : 600;
-      Object.assign(Chart.defaults.plugins.tooltip, {
-        backgroundColor: pal.tooltipBg,
-        titleColor: pal.ink,
-        bodyColor: pal.body,
-        borderColor: pal.tooltipBorder,
-        borderWidth: 1,
-        padding: 12,
-        cornerRadius: 6,
-        boxPadding: 5,
-        usePointStyle: true,
-        titleFont: { family: "'JetBrains Mono', monospace", weight: '500', size: 12 },
-        bodyFont: { size: 12 }
-      });
-    }
 
     function buildCumulativeSeries() {
       const w = currentWeekly;
@@ -2341,30 +2085,23 @@
       const delta = value - v.base;
 
       document.getElementById('stockTotal').textContent = value.toLocaleString('es-MX');
-      const pill = document.getElementById('stockDelta');
-      pill.textContent = delta > 0 ? `+${delta.toLocaleString('es-MX')} en periodo` : 'sin cambios';
-      pill.classList.toggle('flat', delta <= 0);
-
+      document.getElementById('stockDelta').textContent = delta > 0 ? `+${delta} EN PERIODO` : 'SIN CAMBIOS';
       document.getElementById('stockRangeText').textContent = idx == null
-        ? (v.labels.length > 1
-            ? `Semanas del ${v.labels[0]} al ${v.labels[last]} · Acumulado del periodo`
-            : `Semana del ${v.labels[0]}`)
-        : `Semana del ${v.labels[i]} · Acumulado a la fecha`;
+        ? `Semanas del ${v.labels[0]} al ${v.labels[last]}`
+        : `Semana del ${v.labels[i]}`;
     }
 
     function renderStockChips() {
-      const pal = getChartPalette();
-      const items = [{ key: 'team', label: 'Equipo', color: pal.teamLine }]
+      const items = [{ key: 'team', label: 'Equipo', color: '#242424' }]
         .concat(currentMembers.map(m => ({ key: m.key, label: m.shortName, color: m.color })));
       document.getElementById('seriesChips').innerHTML = items.map(it => `
         <button type="button" class="series-chip" data-key="${escapeHtml(it.key)}" aria-pressed="${!stockHidden.has(it.key)}">
-          <span class="series-dot" style="background:${it.color}"></span>${escapeHtml(it.label)}
+          <span class="dot-swatch" style="background:${it.color};width:10px;height:10px;"></span>${escapeHtml(it.label)}
         </button>`).join('');
     }
 
     function renderStockChart(animate = true) {
       if (typeof Chart === 'undefined') return;
-      const pal = getChartPalette();
       const cum = buildCumulativeSeries();
       const total = cum.labels.length;
       if (!total) return;
@@ -2380,43 +2117,28 @@
       Object.keys(cum.series).forEach(k => { view.series[k] = cum.series[k].slice(start); });
       stockView = view;
 
-      const teamFill = ctx => {
-        const area = ctx.chart.chartArea;
-        if (!area) return pal.teamGradTop;
-        const g = ctx.chart.ctx.createLinearGradient(0, area.top, 0, area.bottom);
-        g.addColorStop(0, pal.teamGradTop);
-        g.addColorStop(1, pal.teamGradBot);
-        return g;
-      };
-
       const datasets = [{
         label: 'Equipo',
         data: view.team,
-        borderColor: pal.teamLine,
-        borderWidth: 2.2,
-        backgroundColor: teamFill,
+        borderColor: '#242424',
+        borderWidth: 2.5,
+        backgroundColor: 'rgba(207, 218, 245, 0.45)',
         fill: true,
         tension: 0.32,
         pointRadius: 0,
-        pointHoverRadius: 4,
-        pointHoverBackgroundColor: pal.pointCenter,
-        pointHoverBorderColor: pal.teamLine,
-        pointHoverBorderWidth: 2,
+        pointHoverRadius: 5,
         hidden: stockHidden.has('team'),
         order: 10
       }].concat(currentMembers.map(m => ({
         label: m.shortName,
         data: view.series[m.key],
         borderColor: m.color,
-        borderWidth: 1.7,
+        borderWidth: 1.8,
         backgroundColor: m.color,
         fill: false,
         tension: 0.32,
         pointRadius: 0,
         pointHoverRadius: 4,
-        pointHoverBackgroundColor: pal.pointCenter,
-        pointHoverBorderColor: m.color,
-        pointHoverBorderWidth: 2,
         hidden: stockHidden.has(m.key),
         order: 1
       })));
@@ -2425,37 +2147,16 @@
       stockChartInst = new Chart(document.getElementById('stockChart'), {
         type: 'line',
         data: { labels: view.labels, datasets },
-        plugins: [crosshairPlugin],
         options: {
           responsive: true,
           maintainAspectRatio: false,
           animation: animate ? undefined : false,
           interaction: { mode: 'index', intersect: false },
-          layout: { padding: { top: 6, right: 4 } },
           onHover: (evt, active) => setStockHeader(active.length ? active[0].index : null),
-          plugins: {
-            legend: { display: false },
-            tooltip: {
-              itemSort: (a, b) => b.parsed.y - a.parsed.y,
-              callbacks: {
-                title: items => `Semana · ${items[0].label}`,
-                label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.y.toLocaleString('es-MX')} commits`
-              }
-            }
-          },
+          plugins: { legend: { display: false } },
           scales: {
-            x: {
-              grid: { display: false },
-              border: { color: pal.border },
-              ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 8, padding: 8, color: pal.muted, font: { family: "'JetBrains Mono', monospace", size: 11 } }
-            },
-            y: {
-              position: 'right',
-              beginAtZero: true,
-              grid: { color: pal.grid },
-              border: { display: false },
-              ticks: { padding: 8, precision: 0, color: pal.muted, font: { family: "'JetBrains Mono', monospace", size: 11 } }
-            }
+            x: { grid: { display: false }, border: { color: '#cecac8' }, ticks: { color: '#797776', maxRotation: 0 } },
+            y: { position: 'right', beginAtZero: true, grid: { color: '#eae6e3' }, border: { display: false }, ticks: { color: '#797776', precision: 0 } }
           }
         }
       });
@@ -2469,8 +2170,8 @@
 
     function renderCharts(animate = true) {
       if (typeof Chart === 'undefined') return;
-      applyChartDefaults();
-      const pal = getChartPalette();
+      Chart.defaults.font.family = "'IBM Plex Mono', monospace";
+      Chart.defaults.color = '#797776';
 
       const labels = currentMembers.map(m => m.shortName);
       const colors = currentMembers.map(m => m.color);
@@ -2487,26 +2188,8 @@
         data: {
           labels,
           datasets: [
-            {
-              label: 'Commits registrados',
-              data: commitData,
-              backgroundColor: colors,
-              borderRadius: 4,
-              borderSkipped: false,
-              barThickness: 18,
-              grouped: false,
-              order: 1
-            },
-            {
-              label: 'Fondo',
-              data: labels.map(() => trackMax),
-              backgroundColor: pal.track,
-              borderRadius: 4,
-              borderSkipped: false,
-              barThickness: 18,
-              grouped: false,
-              order: 2
-            }
+            { label: 'Commits', data: commitData, backgroundColor: colors, borderRadius: 8, borderSkipped: false, barThickness: 20, grouped: false, order: 1 },
+            { label: 'Fondo', data: labels.map(() => trackMax), backgroundColor: '#ebe7e4', borderRadius: 8, borderSkipped: false, barThickness: 20, grouped: false, order: 2 }
           ]
         },
         plugins: [barValuePlugin],
@@ -2516,20 +2199,10 @@
           animation: animate ? undefined : false,
           indexAxis: 'y',
           layout: { padding: { right: 16 } },
-          plugins: {
-            legend: { display: false },
-            tooltip: {
-              filter: item => item.datasetIndex === 0,
-              callbacks: { label: ctx => ` ${ctx.parsed.x} commits` }
-            }
-          },
+          plugins: { legend: { display: false }, tooltip: { filter: i => i.datasetIndex === 0 } },
           scales: {
             x: { display: false, min: 0, max: trackMax },
-            y: {
-              grid: { display: false },
-              border: { display: false },
-              ticks: { color: pal.body, padding: 8, font: { size: 12.5, weight: '500' } }
-            }
+            y: { grid: { display: false }, border: { display: false }, ticks: { color: '#242424', font: { size: 12 } } }
           }
         }
       });
@@ -2539,111 +2212,17 @@
         type: 'doughnut',
         data: {
           labels,
-          datasets: [{
-            data: lineData,
-            backgroundColor: colors,
-            borderWidth: 0,
-            borderRadius: 4,
-            spacing: 3,
-            hoverOffset: 5
-          }]
+          datasets: [{ data: lineData, backgroundColor: colors, borderWidth: 2, borderColor: '#fbf9f7', borderRadius: 4 }]
         },
-        plugins: [doughnutCenterPlugin],
         options: {
           responsive: true,
           maintainAspectRatio: false,
           animation: animate ? undefined : false,
-          cutout: '75%',
-          layout: { padding: 6 },
+          cutout: '70%',
           plugins: {
             legend: {
               position: 'bottom',
-              labels: {
-                usePointStyle: true,
-                pointStyle: 'circle',
-                boxWidth: 7,
-                boxHeight: 7,
-                padding: 14,
-                color: pal.muted,
-                font: { family: "'JetBrains Mono', monospace", size: 11 },
-                generateLabels(chart) {
-                  const ds = chart.data.datasets[0];
-                  const total = ds.data.reduce((a, b) => a + b, 0) || 1;
-                  return chart.data.labels.map((l, i) => {
-                    const pct = (ds.data[i] / total) * 100;
-                    const txt = pct < 0.1 && ds.data[i] > 0 ? '<0.1%' : `${pct.toFixed(1)}%`;
-                    return {
-                      text: `${l} (${txt})`,
-                      fillStyle: ds.backgroundColor[i],
-                      strokeStyle: ds.backgroundColor[i],
-                      fontColor: pal.muted,
-                      lineWidth: 0,
-                      pointStyle: 'circle',
-                      hidden: !chart.getDataVisibility(i),
-                      index: i
-                    };
-                  });
-                }
-              }
-            },
-            tooltip: {
-              callbacks: {
-                label: ctx => {
-                  const total = ctx.dataset.data.reduce((a, b) => a + b, 0) || 1;
-                  const pct = ((ctx.parsed / total) * 100).toFixed(2);
-                  return ` +${ctx.parsed.toLocaleString('es-MX')} líneas (${pct}%)`;
-                }
-              }
-            }
-          }
-        }
-      });
-
-      if (weeklyChartInst) weeklyChartInst.destroy();
-      weeklyChartInst = new Chart(document.getElementById('weeklyActivityChart'), {
-        type: 'bar',
-        data: {
-          labels: currentWeekly.labels,
-          datasets: currentMembers.map(m => ({
-            label: m.shortName,
-            data: currentWeekly.series[m.key] || currentWeekly.labels.map(() => 0),
-            backgroundColor: m.color,
-            borderRadius: 3,
-            borderSkipped: false,
-            borderWidth: 0,
-            barPercentage: 0.68,
-            categoryPercentage: 0.84
-          }))
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          animation: animate ? undefined : false,
-          interaction: { mode: 'index', intersect: false },
-          plugins: {
-            legend: {
-              position: 'top',
-              align: 'start',
-              labels: { usePointStyle: true, pointStyle: 'circle', boxWidth: 7, boxHeight: 7, padding: 16, color: pal.muted, font: { family: "'JetBrains Mono', monospace", size: 11 } }
-            },
-            tooltip: {
-              itemSort: (a, b) => b.parsed.y - a.parsed.y,
-              filter: item => item.parsed.y > 0,
-              callbacks: {
-                title: items => `Semana · ${items[0].label}`,
-                label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.y} commits`
-              }
-            }
-          },
-          scales: {
-            x: { stacked: true, grid: { display: false }, border: { color: pal.border }, ticks: { maxRotation: 0, padding: 8, color: pal.muted, font: { family: "'JetBrains Mono', monospace", size: 11 } } },
-            y: {
-              stacked: true,
-              beginAtZero: true,
-              grid: { color: pal.grid },
-              border: { display: false },
-              ticks: { padding: 8, precision: 0, color: pal.muted, font: { family: "'JetBrains Mono', monospace", size: 11 } },
-              title: { display: true, text: 'commits / semana', color: pal.muted, font: { family: "'JetBrains Mono', monospace", size: 11 } }
+              labels: { usePointStyle: true, pointStyle: 'circle', boxWidth: 8, padding: 14, color: '#242424', font: { size: 11.5 } }
             }
           }
         }
@@ -2651,7 +2230,7 @@
     }
 
     // ========================================================================
-    // RENDER TABLE, MEMBERS & TERMINAL TIMELINE
+    // TABLE & TIMELINE
     // ========================================================================
     function renderContribTable() {
       const tbody = document.getElementById('contribTableBody');
@@ -2663,106 +2242,43 @@
               <div class="user-cell">
                 ${avatarHtml(m)}
                 <div>
-                  <div style="font-weight:500;color:var(--ink-white);">${escapeHtml(m.name)}</div>
-                  <div class="handle-violet">@${escapeHtml(m.id)}</div>
+                  <div style="font-weight:500;color:var(--color-off-black);">${escapeHtml(m.name)}</div>
+                  <div style="font-size:11.5px;color:var(--color-smoke);">@${escapeHtml(m.id)}</div>
                 </div>
               </div>
             </td>
-            <td data-label="rol" style="font-size:12.5px;color:var(--ink-muted);">${escapeHtml(m.role)}</td>
-            <td data-label="commits" class="mono" style="color:var(--ink-white);font-weight:500;">${m.commits}</td>
-            <td data-label="lineas" class="mono">
-              <span class="num-add">+${m.additions.toLocaleString('es-MX')}</span>
-              <span style="color:var(--ink-dim);"> / </span>
+            <td data-label="Rol" style="font-size:12px;color:var(--color-graphite);">${escapeHtml(m.role)}</td>
+            <td data-label="Commits" style="font-weight:600;">${m.commits}</td>
+            <td data-label="Líneas">
+              <span class="num-add">+${m.additions.toLocaleString('es-MX')}</span> /
               <span class="num-del">-${m.deletions.toLocaleString('es-MX')}</span>
             </td>
-            <td data-label="% codigo">
+            <td data-label="% Código">
               <div class="inline-bar-wrap">
                 <div class="inline-bar-track">
                   <div class="inline-bar-fill" style="width:${Math.max(m.codeShare, 1.5)}%;background:${m.color};"></div>
                 </div>
-                <span class="mono" style="color:var(--ink-body);min-width:44px;text-align:right;">${pctLabel}</span>
+                <span style="min-width:42px;text-align:right;">${pctLabel}</span>
               </div>
             </td>
-            <td data-label="ultima" class="mono" style="color:var(--ink-muted);white-space:nowrap;">${formatShortDate(m.lastDate)}</td>
-            <td data-label="estado">
-              <span class="status-inline">
-                <span class="dot" style="background:${m.statusDot};"></span>
-                <span>${m.statusLabel}</span>
-              </span>
-            </td>
-          </tr>
-        `;
+            <td data-label="Última" style="color:var(--color-smoke);white-space:nowrap;">${formatShortDate(m.lastDate)}</td>
+            <td data-label="Nivel"><span class="status-tag ${m.statusCls}">${m.statusLabel}</span></td>
+          </tr>`;
       }).join('');
-    }
-
-    function renderMembersGrid() {
-      const grid = document.getElementById('membersGrid');
-      grid.innerHTML = currentMembers.map(m => `
-        <article class="rs-card member-card ${selectedAuthor === m.key ? 'active-filter' : ''}" data-member="${m.key}">
-          <div>
-            <div class="member-top">
-              <div class="member-id-block">
-                ${avatarHtml(m, 'lg')}
-                <div>
-                  <div class="member-name">${escapeHtml(m.name)}</div>
-                  <div class="handle-violet">@${escapeHtml(m.id)}</div>
-                </div>
-              </div>
-              <span class="status-inline">
-                <span class="dot" style="background:${m.statusDot};"></span>
-                <span style="font-size:11px;color:var(--ink-muted);">${m.statusLabel}</span>
-              </span>
-            </div>
-            <div class="member-role">${escapeHtml(m.role)}</div>
-          </div>
-
-          <div>
-            <div class="metrics-row">
-              <div class="metric-col">
-                <div class="metric-num">${m.commits}</div>
-                <div class="metric-lbl">commits</div>
-              </div>
-              <div class="metric-col">
-                <div class="metric-num num-add">+${m.additions.toLocaleString('es-MX')}</div>
-                <div class="metric-lbl">agregadas</div>
-              </div>
-              <div class="metric-col">
-                <div class="metric-num num-del">-${m.deletions.toLocaleString('es-MX')}</div>
-                <div class="metric-lbl">eliminadas</div>
-              </div>
-            </div>
-            <p class="member-summary">${escapeHtml(m.summary)}</p>
-          </div>
-        </article>
-      `).join('');
-
-      grid.querySelectorAll('.member-card').forEach(card => {
-        card.addEventListener('click', () => {
-          const key = card.getAttribute('data-member');
-          selectedAuthor = (selectedAuthor === key) ? 'all' : key;
-          syncFilterUI();
-          renderMembersGrid();
-          renderTimeline();
-          if (selectedAuthor !== 'all') {
-            document.getElementById('bitacora').scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        });
-      });
     }
 
     function renderAuthorFilterButtons() {
       const wrap = document.getElementById('authorFilters');
-      const allBtn = `<button type="button" class="chip-btn active" data-author="all">todos (${currentMembers.length})</button>`;
+      const allBtn = `<button type="button" class="chip-btn active" data-author="all">Todos (${currentMembers.length})</button>`;
       const memberBtns = currentMembers.map(m =>
-        `<button type="button" class="chip-btn" data-author="${m.key}">${escapeHtml(m.name.split(' ')[0].toLowerCase())}</button>`
+        `<button type="button" class="chip-btn" data-author="${m.key}">${escapeHtml(m.shortName)}</button>`
       ).join('');
-      wrap.innerHTML = `<span class="filter-label">autor:</span>${allBtn}${memberBtns}`;
+      wrap.innerHTML = allBtn + memberBtns;
 
       wrap.querySelectorAll('.chip-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           selectedAuthor = btn.getAttribute('data-author');
           syncFilterUI();
-          renderMembersGrid();
           renderTimeline();
         });
       });
@@ -2784,8 +2300,7 @@
 
       const filtered = currentCommits.filter(c => {
         if (selectedAuthor !== 'all' && c.authorKey !== selectedAuthor) return false;
-        const tipo = classifyCommit(c.message);
-        if (selectedType !== 'all' && tipo !== selectedType) return false;
+        if (selectedType !== 'all' && classifyCommit(c.message) !== selectedType) return false;
         if (q) {
           const m = mapByKey[c.authorKey];
           const text = `${c.message} ${c.sha} ${formatDateEs(c.dateIso)} ${m ? m.name : ''}`.toLowerCase();
@@ -2794,11 +2309,11 @@
         return true;
       });
 
-      const who = selectedAuthor === 'all' ? 'equipo vigente' : (mapByKey[selectedAuthor]?.shortName || selectedAuthor);
-      document.getElementById('commitCountText').textContent = `${filtered.length} commit(s) · ${who}`;
+      const who = selectedAuthor === 'all' ? 'EQUIPO VIGENTE' : (mapByKey[selectedAuthor]?.shortName.toUpperCase() || selectedAuthor);
+      document.getElementById('commitCountText').textContent = `MOSTRANDO ${filtered.length} COMMIT(S) · ${who}`;
 
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="empty-state">// sin resultados para el filtro actual</div>`;
+        container.innerHTML = `<div class="empty-state">No hay commits que coincidan con el filtro seleccionado.</div>`;
         return;
       }
 
@@ -2823,9 +2338,6 @@
           <div class="commit-list">
             ${g.items.map(c => {
               const m = mapByKey[c.authorKey];
-              const tipo = classifyCommit(c.message);
-              const t = TYPE_META[tipo];
-              const shortSha = c.sha.slice(0, 7);
               const firstLine = c.message.split('\n')[0];
               const url = `https://github.com/${REPO_OWNER}/${REPO_NAME}/commit/${c.sha}`;
               return `
@@ -2833,24 +2345,15 @@
                   <div>
                     <div class="commit-title">${escapeHtml(firstLine)}</div>
                     <div class="commit-meta">
-                      <span class="commit-author">
-                        <span class="mini-dot" style="background:${m.color};"></span>
-                        <span>${escapeHtml(m.name)}</span>
-                        <span class="handle-violet">@${escapeHtml(m.id)}</span>
-                      </span>
-                      <span class="commit-type">
-                        <span class="mini-dot" style="background:${t.dot};"></span>
-                        <span>${t.label}</span>
-                      </span>
+                      <span class="dot-swatch" style="background:${m.color};width:10px;height:10px;"></span>
+                      <strong>${escapeHtml(m.name)}</strong> (@${escapeHtml(m.id)})
                     </div>
                   </div>
-                  <a class="hash-link" href="${url}" target="_blank" rel="noopener">${shortSha} ↗</a>
-                </div>
-              `;
+                  <a class="hash-link" href="${url}" target="_blank" rel="noopener">${c.sha.slice(0, 7)} →</a>
+                </div>`;
             }).join('')}
           </div>
-        </div>
-      `).join('');
+        </div>`).join('');
     }
 
     function setLiveStatus(state, text) {
@@ -2859,11 +2362,12 @@
       document.getElementById('liveText').textContent = text;
     }
 
-    function renderAll(animateKpi = false) {
-      renderKPIs(animateKpi);
+    function renderAll() {
+      renderKPIs();
+      renderCalendarLegend();
+      renderCalendar();
       renderCharts(true);
       renderContribTable();
-      renderMembersGrid();
       renderAuthorFilterButtons();
       syncFilterUI();
       renderTimeline();
@@ -2890,7 +2394,7 @@
     }
 
     async function loadFromGitHub(manual = false) {
-      setLiveStatus('loading', manual ? 'Actualizando desde GitHub' : 'Sincronizando con GitHub');
+      setLiveStatus('loading', manual ? 'ACTUALIZANDO DESDE GITHUB...' : 'SINCRONIZANDO CON GITHUB...');
       try {
         const [p1Res, p2Res, relRes, contribStats] = await Promise.all([
           fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/commits?per_page=100&page=1`),
@@ -2912,9 +2416,7 @@
         for (const item of rawCommits) {
           const authorKey = resolveAuthorKey(item);
           if (!authorKey) continue;
-          if (item.author && item.author.avatar_url) {
-            avatarMap[authorKey] = item.author.avatar_url;
-          }
+          if (item.author && item.author.avatar_url) avatarMap[authorKey] = item.author.avatar_url;
           const msg = (item.commit && item.commit.message) ? item.commit.message : '';
           if (NOISE_REGEX.test(msg)) continue;
           const dateIso = (item.commit && item.commit.author && item.commit.author.date) || '';
@@ -2940,14 +2442,9 @@
           for (const entry of contribStats) {
             const login = (entry.author && entry.author.login) ? entry.author.login.toLowerCase() : '';
             if (!MEMBER_PROFILES[login]) continue;
-            if (entry.author && entry.author.avatar_url) {
-              avatarMap[login] = entry.author.avatar_url;
-            }
+            if (entry.author && entry.author.avatar_url) avatarMap[login] = entry.author.avatar_url;
             let add = 0, del = 0;
-            for (const w of (entry.weeks || [])) {
-              add += (w.a || 0);
-              del += (w.d || 0);
-            }
+            for (const w of (entry.weeks || [])) { add += (w.a || 0); del += (w.d || 0); }
             mergedStats[login].commits = entry.total || mergedStats[login].commits;
             mergedStats[login].additions = add;
             mergedStats[login].deletions = del;
@@ -2957,7 +2454,7 @@
         if (relRes && relRes.ok) {
           const rel = await relRes.json();
           if (rel && rel.tag_name) {
-            document.getElementById('heroVersion').textContent = rel.tag_name;
+            document.getElementById('heroVersion').textContent = `${rel.tag_name} ▸`;
             document.getElementById('kpiVersion').textContent = rel.tag_name;
           }
         }
@@ -2966,57 +2463,28 @@
         currentCommits = cleanCommits.length > 0 ? cleanCommits : FALLBACK_COMMITS;
         currentWeekly = buildWeeklyFromCommits(currentCommits);
 
+        // Posicionar calendario en el mes del último commit
+        if (currentCommits.length > 0) {
+          const latest = new Date(currentCommits[0].dateIso);
+          if (!isNaN(latest.getTime())) {
+            calYear = latest.getFullYear();
+            calMonth = latest.getMonth();
+            selectedDayKey = toIsoDate(latest);
+          }
+        }
+
         const nowStr = new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
-        document.getElementById('heroUpdated').textContent = `hoy, ${nowStr}`;
-        setLiveStatus('live', 'Conectado en vivo');
-        renderAll(false);
+        document.getElementById('heroUpdated').textContent = `HOY, ${nowStr}`;
+        setLiveStatus('live', 'CONECTADO EN VIVO A GITHUB');
+        renderAll();
       } catch (_) {
         currentMembers = buildMembersFromStats(FALLBACK_STATS);
         currentCommits = FALLBACK_COMMITS;
-        currentWeekly = FALLBACK_WEEKLY;
-        document.getElementById('heroUpdated').textContent = 'respaldo · 6 dic 2026';
-        setLiveStatus('fallback', 'Modo respaldo');
-        renderAll(false);
+        currentWeekly = buildWeeklyFromCommits(currentCommits);
+        document.getElementById('heroUpdated').textContent = 'RESPALDO · 6 DIC 2026';
+        setLiveStatus('fallback', 'MODO RESPALDO');
+        renderAll();
       }
-    }
-
-    // ========================================================================
-    // INTERACTIVE 3D TILT ON HERO LOGO STAGE + SCROLL REVEAL
-    // ========================================================================
-    function initLogo3DTilt() {
-      const stage = document.getElementById('logoStage');
-      const frame = document.getElementById('logo3dFrame');
-      if (!stage || !frame) return;
-      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduce) return;
-
-      stage.addEventListener('pointermove', e => {
-        const rect = stage.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        frame.style.transform = `rotateX(${(-y * 16).toFixed(2)}deg) rotateY(${(x * 16).toFixed(2)}deg)`;
-      });
-
-      stage.addEventListener('pointerleave', () => {
-        frame.style.transform = 'rotateX(0deg) rotateY(0deg)';
-      });
-    }
-
-    function initScrollReveal() {
-      const els = document.querySelectorAll('.reveal');
-      if (!('IntersectionObserver' in window)) {
-        els.forEach(el => el.classList.add('visible'));
-        return;
-      }
-      const io = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            io.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0, rootMargin: '0px 0px -20px 0px' });
-      els.forEach(el => io.observe(el));
     }
 
     // Bind controls
@@ -3045,28 +2513,17 @@
       const chip = e.target.closest('.series-chip');
       if (!chip) return;
       const key = chip.getAttribute('data-key');
-      if (stockHidden.has(key)) {
-        stockHidden.delete(key);
-      } else {
-        const visible = (1 + currentMembers.length) - stockHidden.size;
-        if (visible <= 1) return;
-        stockHidden.add(key);
-      }
+      if (stockHidden.has(key)) stockHidden.delete(key);
+      else if ((1 + currentMembers.length) - stockHidden.size > 1) stockHidden.add(key);
       renderStockChips();
       renderStockChart(false);
     });
 
-    // Restore theme if saved
-    try {
-      const saved = localStorage.getItem('tese_resend_theme');
-      if (saved === 'light' || saved === 'dark') applyThemeUI(saved);
-    } catch (_) {}
-
+    // Init
     currentMembers = buildMembersFromStats(FALLBACK_STATS);
     currentCommits = FALLBACK_COMMITS;
-    renderAll(true);
-    initLogo3DTilt();
-    initScrollReveal();
+    currentWeekly = buildWeeklyFromCommits(currentCommits);
+    renderAll();
     loadFromGitHub(false);
   </script>
 </body>
